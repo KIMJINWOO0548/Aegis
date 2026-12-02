@@ -7,3 +7,8 @@ License: bundled LICENSE.txt, from
 https://github.com/orioncactus/pretendard/blob/v1.3.9/packages/pretendard/dist/LICENSE.txt
 
 The application embeds these resources; it does not install system fonts or fetch fonts at runtime.
+
+# JetBrains Mono 2.304
+
+Unmodified Regular WOFF2 and its SIL Open Font License from the official release:
+https://github.com/JetBrains/JetBrainsMono/releases/tag/v2.304

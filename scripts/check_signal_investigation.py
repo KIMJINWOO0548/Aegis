@@ -99,7 +99,12 @@ CanvasRenderingContext2D.prototype.clearRect=function(...args){
  return original.apply(this,args);
 };""")
             page.goto(f"http://127.0.0.1:{server.server_port}/", wait_until="networkidle")
-            page.get_by_role("button", name="실시간 신호", exact=True).click()
+            if args.mode == "current":
+                page.get_by_role("navigation", name="Workbench views").get_by_role(
+                    "button", name="Signal Review", exact=True
+                ).click()
+            else:
+                page.get_by_role("button", name="실시간 신호", exact=True).click()
             page.locator(".chart canvas").wait_for()
             assert sockets, "Synthetic SignalR WebSocket was not established"
 
@@ -125,13 +130,16 @@ CanvasRenderingContext2D.prototype.clearRect=function(...args){
                 # edge. Check actual canvas paint, not just retained/table data.
                 marker_pixels = page.evaluate("""() => {
 const host=document.querySelector('.chart');let count=0;
+const trace=getComputedStyle(host).getPropertyValue('--trend-past').trim();
+if(!/^#[0-9a-f]{6}$/i.test(trace))return 0;
+const [red,green,blue]=trace.slice(1).match(/../g).map(channel=>parseInt(channel,16));
 for(const canvas of host.querySelectorAll('canvas')){
  const context=canvas.getContext('2d');const scale=canvas.width/host.clientWidth;
- const x=Math.round((host.clientWidth-27)*scale),y=Math.round(24*scale);
- const width=Math.max(1,Math.round(10*scale)),height=Math.max(1,Math.round((host.clientHeight-56)*scale));
+ const x=Math.round((host.clientWidth-22)*scale),y=Math.round(13*scale);
+ const width=Math.max(1,Math.round(11*scale)),height=Math.max(1,Math.round((host.clientHeight-68)*scale));
  const pixels=context.getImageData(x,y,width,height).data;
  for(let i=0;i<pixels.length;i+=4){
-  if(Math.abs(pixels[i]-113)<9&&Math.abs(pixels[i+1]-131)<9&&Math.abs(pixels[i+2]-157)<9&&pixels[i+3]>220)count++;
+  if(Math.abs(pixels[i]-red)<9&&Math.abs(pixels[i+1]-green)<9&&Math.abs(pixels[i+2]-blue)<9&&pixels[i+3]>220)count++;
  }
 }return count;
 }""")
@@ -156,22 +164,28 @@ for(const canvas of host.querySelectorAll('canvas')){
                 emit(max(8, int(time.time() - origin)), 12)
                 assert table.inner_text() == frozen_table
                 assert page.locator(".chart-window-time").inner_text() == frozen_times
-                assert "FIXTURES" in page.locator(".inspection-state").inner_text()
-                assert "고정된 조사 화면" in page.locator(".inspection-state").inner_text()
+                context = page.locator(".inspection-table caption").inner_text()
+                assert "FIXTURES" in context
+                assert "고정된 조사 화면" in context
                 page.screenshot(path=str(args.output / "desktop-frozen.png"), full_page=True)
                 toggle.focus()
                 page.keyboard.press("Enter")
                 assert table.locator("tr").count() > 5
                 checks.append({"name": "immutable freeze with continuing synthetic collection + resume", "pass": True})
                 toggle.click()
-                page.get_by_role("button", name="공급 압력 차트 선택").click()
+                page.locator('.wb-channel[title="supplyPressureKpa"]').click()
                 assert page.locator(".inspection-toggle").get_attribute("aria-pressed") == "false"
                 assert page.locator(".chart-window select").input_value() == "all"
                 checks.append({"name": "signal change resets snapshot and range", "pass": True})
                 page.locator(".inspection-toggle").click()
-                page.get_by_role("list", name="수집 모듈 목록").get_by_role("button", name="synthetic-2", exact=False).click()
+                page.get_by_label("Sensor module", exact=True).select_option(
+                    "synthetic-2"
+                )
                 assert page.locator(".inspection-toggle").get_attribute("aria-pressed") == "false"
-                assert "synthetic-2" in page.locator(".inspection-state").inner_text()
+                context = page.locator(".inspection-table-scroll").get_attribute(
+                    "aria-label"
+                )
+                assert context and "synthetic-2" in context
                 checks.append({"name": "device change resets snapshot context", "pass": True})
                 page.locator(".inspection-details summary").click()
                 page.set_viewport_size({"width": 390, "height": 844})

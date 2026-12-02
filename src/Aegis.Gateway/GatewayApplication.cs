@@ -198,7 +198,10 @@ public static class GatewayApplication
     }
 }
 
-public sealed class DashboardHub : Hub;
+public sealed class DashboardHub : Hub
+{
+    public void Ping() { }
+}
 
 public sealed class DashboardSessions(GatewaySettings settings)
 {

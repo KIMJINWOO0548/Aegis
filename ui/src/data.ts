@@ -1,4 +1,12 @@
-export interface Observation { observationId:string; signalKey:string; value:number|null; unit:string; observedAtUtc:string; receivedAtUtc?:string; quality:string }
+export interface PacketMetadata {
+  sequenceId?:number;
+  riskScore?:number;
+  bytesBase64?:string;
+  sha256?:string;
+  previousHash?:string;
+  precedingHash?:string;
+}
+export interface Observation { observationId:string; signalKey:string; value:number|null; unit:string; observedAtUtc:string; receivedAtUtc?:string; quality:string; packet?:PacketMetadata; thresholds?:readonly [number,number] }
 export interface ReviewEvent {eventId:number; disposition:'UNRESOLVED'; startAtUtc:string; lastAtUtc:string; peakDeviationLpm:number; sampleCount:number; endReason:string|null; relatedSignalKeys:string[]}
 export interface Review {algorithmVersion:string; state:string; observedAtUtc:string|null; rawErrorLpm:number|null; trendErrorLpm:number|null; contextReason:string|null; eventCount:number; omittedEventCount:number; events:ReviewEvent[]}
 export interface CollectionStatus {
@@ -15,15 +23,44 @@ export interface CollectionStatus {
   workerReason:'ARCHIVE_IDENTITY_MISMATCH'|'WORKER_UNAVAILABLE'|null;
 }
 export interface NativeFlowEvidence {state:'READY'|'WARMING'|'RECOVERING'|'UNAVAILABLE';observedAtUtc:string|null;sampleCount:number;meanAbsoluteDeviationLpm:number|null;reason:'ARCHIVE_UNAVAILABLE'|'NATIVE_HOST_UNAVAILABLE'|'REPLAY_WINDOW_INCOMPLETE'|'SOURCE_RUN_CHANGED'|'SOURCE_STALE'|'UPSTREAM_UNAVAILABLE'|null}
-export interface Device {deviceId:string;equipmentId:string|null;moduleId:string|null;connection:{state:string;lastReceivedAtUtc?:string;acceptedBatches?:number;rejectedBatches?:number;reasonCode?:string;pollLatencyMs?:number}|null;ingestion:{archiveEnabled:boolean;lastCommittedSequence:number|null;lastObservedAtUtc:string|null;pendingBatches:number|null;observedLagMs:number|null;acceptedSignalValues?:number;collectionStatus?:CollectionStatus}|null;observations:Observation[];diagnostics:{evaluation:string;enabled:boolean;issues:{signalKey:string;reasonCode:string;message:string}[]}|null;warnings:{id:string;state:string;createdAtUtc:string}[];review:Review|null;engineState:string;nativeSequence:number|null;nativeFlow?:NativeFlowEvidence|null}
-export interface Snapshot {schemaVersion:'dashboard-1';generatedAtUtc:string;upstreamState:'CONNECTED'|'UNAVAILABLE'|'CONFIGURATION_REQUIRED';sourceMode:'EMULATORS'|'FIXTURES'|'UNKNOWN';message:string|null;devices:Device[];inference:{state:'NOT_REGISTERED';message:string}}
+export interface Device {deviceId:string;equipmentId:string|null;moduleId:string|null;connection:{state:string;lastReceivedAtUtc?:string;acceptedBatches?:number;rejectedBatches?:number;droppedBatches?:number;droppedPackets?:number;reasonCode?:string;pollLatencyMs?:number}|null;ingestion:{archiveEnabled:boolean;lastCommittedSequence:number|null;lastObservedAtUtc:string|null;pendingBatches:number|null;observedLagMs:number|null;acceptedSignalValues?:number;collectionStatus?:CollectionStatus}|null;observations:Observation[];diagnostics:{evaluation:string;enabled:boolean;issues:{signalKey:string;reasonCode:string;message:string}[]}|null;warnings:{id:string;state:string;createdAtUtc:string}[];review:Review|null;engineState:string;nativeSequence:number|null;nativeFlow?:NativeFlowEvidence|null}
+export interface InferenceStatus {
+  state:'NOT_REGISTERED'|'ACTIVE';
+  message:string;
+  latencyMs?:number;
+  confidence?:number;
+  anomalyScore?:number;
+  diagnosis?:{summary:string;tags:string[];attribution:{feature:string;importance:number}[]};
+}
+export interface Snapshot {schemaVersion:'dashboard-1';generatedAtUtc:string;upstreamState:'CONNECTED'|'UNAVAILABLE'|'CONFIGURATION_REQUIRED';sourceMode:'EMULATORS'|'FIXTURES'|'UNKNOWN';message:string|null;devices:Device[];inference:InferenceStatus}
 const record=(v:unknown):v is Record<string,unknown>=>typeof v==='object'&&v!==null&&!Array.isArray(v);
 const text=(v:unknown):v is string=>typeof v==='string'&&v.length<=512;
 const identity=(v:unknown)=>typeof v==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/.test(v);
 const timestamp=(v:unknown):v is string=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(v)&&Number.isFinite(Date.parse(v));
 const nullable=(v:unknown,test:(v:unknown)=>boolean)=>v===null||test(v);
-const number=(v:unknown)=>typeof v==='number'&&Number.isFinite(v);
+const number=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
 const count=(v:unknown)=>number(v)&&Number.isSafeInteger(v)&&Number(v)>=0;
+const ratio=(v:unknown)=>number(v)&&v>=0&&v<=1;
+const hash=(v:unknown)=>typeof v==='string'&&/^[a-f0-9]{64}$/i.test(v);
+
+function validInference(value:unknown):value is InferenceStatus {
+  if(!record(value)||!text(value.message))return false;
+  if(value.state==='NOT_REGISTERED')return true;
+  if(value.state!=='ACTIVE'||('latencyMs' in value&&(!number(value.latencyMs)||value.latencyMs<0))||
+    ('confidence' in value&&!ratio(value.confidence))||('anomalyScore' in value&&!ratio(value.anomalyScore)))return false;
+  if(!('diagnosis' in value))return true;
+  const diagnosis=value.diagnosis;
+  return record(diagnosis)&&text(diagnosis.summary)&&Array.isArray(diagnosis.tags)&&diagnosis.tags.length<=8&&diagnosis.tags.every(text)&&
+    Array.isArray(diagnosis.attribution)&&diagnosis.attribution.length<=32&&
+    diagnosis.attribution.every(item=>record(item)&&text(item.feature)&&ratio(item.importance));
+}
+
+function validPacket(value:unknown):value is PacketMetadata {
+  return record(value)&&(!('sequenceId' in value)||count(value.sequenceId))&&(!('riskScore' in value)||ratio(value.riskScore))&&
+    (!('bytesBase64' in value)||(typeof value.bytesBase64==='string'&&value.bytesBase64.length>0&&
+      value.bytesBase64.length<=5464&&value.bytesBase64.length%4===0&&/^[A-Za-z0-9+/]+={0,2}$/.test(value.bytesBase64)))&&
+    ['sha256','previousHash','precedingHash'].every(key=>!(key in value)||hash(value[key]));
+}
 function validCollection(v:unknown):v is CollectionStatus {
   const oneOf=(value:unknown, choices:string[])=>typeof value==='string'&&choices.includes(value);
   return record(v)&&Object.keys(v).length===11&&
@@ -55,7 +92,7 @@ function parseNativeFlow(value:unknown):NativeFlowEvidence|null {
     reason:value.reason as NativeFlowEvidence['reason']};
 }
 export function parseSnapshot(value:unknown):Snapshot {
-  if(!record(value)||value.schemaVersion!=='dashboard-1'||!timestamp(value.generatedAtUtc)||!nullable(value.message,text)||!['CONNECTED','UNAVAILABLE','CONFIGURATION_REQUIRED'].includes(String(value.upstreamState))||!['EMULATORS','FIXTURES','UNKNOWN'].includes(String(value.sourceMode))||!Array.isArray(value.devices)||value.devices.length>32||!record(value.inference)||value.inference.state!=='NOT_REGISTERED'||!text(value.inference.message)) throw Error('지원하지 않는 대시보드 응답입니다.');
+  if(!record(value)||value.schemaVersion!=='dashboard-1'||!timestamp(value.generatedAtUtc)||!nullable(value.message,text)||!['CONNECTED','UNAVAILABLE','CONFIGURATION_REQUIRED'].includes(String(value.upstreamState))||!['EMULATORS','FIXTURES','UNKNOWN'].includes(String(value.sourceMode))||!Array.isArray(value.devices)||value.devices.length>32||!validInference(value.inference)) throw Error('지원하지 않는 대시보드 응답입니다.');
   const ids=new Set<string>();
   for(const d of value.devices){
     if(!record(d)||typeof d.deviceId!=='string'||!identity(d.deviceId)||ids.has(d.deviceId)||!nullable(d.equipmentId,identity)||!nullable(d.moduleId,identity)||!['RUNNING','UNAVAILABLE','ARCHIVE_NOT_CONFIGURED'].includes(String(d.engineState))||!nullable(d.nativeSequence,count)||!Array.isArray(d.observations)||d.observations.length>8||!Array.isArray(d.warnings)||d.warnings.length>32) throw Error('장비 데이터 형식을 확인할 수 없습니다.');
@@ -65,10 +102,12 @@ export function parseSnapshot(value:unknown):Snapshot {
     for(const o of d.observations) {
       if(!record(o)||!text(o.observationId)||!o.observationId||typeof o.signalKey!=='string'||!Object.hasOwn(units,o.signalKey)||signals.has(o.signalKey)||
         o.unit!==units[o.signalKey]||!quality(o.quality)||!timestamp(o.observedAtUtc)||('receivedAtUtc' in o&&!timestamp(o.receivedAtUtc))||
-        !nullable(o.value,number)||(o.quality==='GOOD'&&o.value===null))throw Error('신호 데이터 형식을 확인할 수 없습니다.');
+        !nullable(o.value,number)||(o.quality==='GOOD'&&o.value===null)||('packet' in o&&!validPacket(o.packet))||
+        ('thresholds' in o&&(!Array.isArray(o.thresholds)||o.thresholds.length!==2||
+          !number(o.thresholds[0])||!number(o.thresholds[1])||o.thresholds[0]>=o.thresholds[1])))throw Error('신호 데이터 형식을 확인할 수 없습니다.');
       signals.add(o.signalKey);
     }
-    if(d.connection!==null&&(!record(d.connection)||!['CONNECTING','CONNECTED','DISCONNECTED','REJECTED','STALE'].includes(String(d.connection.state))||('lastReceivedAtUtc' in d.connection&&!nullable(d.connection.lastReceivedAtUtc,timestamp))))throw Error('연결 상태 형식 오류');
+    if(d.connection!==null&&(!record(d.connection)||!['CONNECTING','CONNECTED','DISCONNECTED','REJECTED','STALE'].includes(String(d.connection.state))||('lastReceivedAtUtc' in d.connection&&!nullable(d.connection.lastReceivedAtUtc,timestamp))||('droppedPackets' in d.connection&&!count(d.connection.droppedPackets))))throw Error('연결 상태 형식 오류');
     if(d.ingestion!==null&&(!record(d.ingestion)||typeof d.ingestion.archiveEnabled!=='boolean'||!nullable(d.ingestion.lastCommittedSequence,count)||!nullable(d.ingestion.lastObservedAtUtc,timestamp)||!nullable(d.ingestion.pendingBatches,count)||!nullable(d.ingestion.observedLagMs,v=>number(v)&&Number(v)>=0)))throw Error('보관 상태 형식 오류');
     if(record(d.ingestion)&&'collectionStatus' in d.ingestion&&!validCollection(d.ingestion.collectionStatus))throw Error('수집 근거 형식 오류');
     if(d.diagnostics!==null&&(!record(d.diagnostics)||typeof d.diagnostics.enabled!=='boolean'||!['INSUFFICIENT_DATA','NORMAL','ANOMALOUS','UNAVAILABLE'].includes(String(d.diagnostics.evaluation))||!Array.isArray(d.diagnostics.issues)||d.diagnostics.issues.length>8||d.diagnostics.issues.some(i=>!record(i)||!text(i.signalKey)||!Object.hasOwn(units,i.signalKey)||!text(i.reasonCode)||!text(i.message))))throw Error('진단 상태 형식 오류');
