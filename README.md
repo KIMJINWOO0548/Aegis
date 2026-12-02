@@ -4,9 +4,11 @@
 
 [Windows x64 다운로드](https://github.com/KIMJINWOO0548/Aegis/releases/latest) · [실행 안내](scripts/windows_release/README.ko.md) · [시연 흐름과 검증 범위](docs/PORTFOLIO_WINDOWS.md)
 
-![Aegis Windows 15초 시연. 합성 수집기 두 대의 상태를 확인하고, 두 번째 모듈의 공급 압력 추세와 원본 관측 시각을 확인한 뒤 오버레이를 연다.](docs/images/windows-workbench/aegis-demo-15s.gif)
+[브라우저 데모 열기](docs/demo/README.md) · [데모 HTML 파일](docs/demo/aegis-insight-demo.html)
 
-*Windows에서 합성 수집기 두 대를 실행한 화면입니다.* [작업대 원본 캡처](docs/images/windows-workbench/aegis-main.png) · [동반 모드](docs/WINDOWS_COMPANION.md)
+[![Aegis Insight 데모 결과. 이상 패킷 04218을 선택하고 이전 해시가 일치하는 것을 확인한다.](docs/demo/aegis-insight-preview.png)](docs/demo/README.md)
+
+공급 압력 이상을 합성 데이터로 재현하고 HEX 바이트와 해시 체인을 확인합니다. 다운로드한 HTML은 브라우저에서 바로 열 수 있습니다. [Windows 작업대 원본 캡처](docs/images/windows-workbench/aegis-main.png) · [동반 모드](docs/WINDOWS_COMPANION.md)
 
 ### 읽기 전용 오버레이
 
