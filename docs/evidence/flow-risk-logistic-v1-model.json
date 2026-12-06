@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "flow-risk-model-1",
+  "modelVersion": "flow-risk-logistic-v1",
+  "featureSchemaVersion": "flow-risk-features-1",
+  "horizonSeconds": 5,
+  "sourceDeclaration": "Aegis deterministic synthetic flow-risk fixture v1; scripted physics and action schedule",
+  "validationReportSchemaVersion": "flow-risk-validation-1",
+  "supportedModeIds": [
+    "PRODUCTION"
+  ],
+  "trainingFingerprint": "6c009344d84d8c3e1f6c496adb7bb0ed9ae4ee64791c6926ed182fe48003f2cd",
+  "features": [
+    {
+      "id": "currentErrorLpm",
+      "unit": "L/min",
+      "mean": -0.08583174306839178,
+      "scale": 0.5272175912776236,
+      "weight": -0.010894766820977135
+    },
+    {
+      "id": "errorSlopeLpmPerSecond",
+      "unit": "L/min/s",
+      "mean": -0.004715809796672823,
+      "scale": 0.07701066400635262,
+      "weight": 0.06974990335921248
+    },
+    {
+      "id": "meanAbsoluteErrorLpm",
+      "unit": "L/min",
+      "mean": 0.1980798630622305,
+      "scale": 0.43746615009006024,
+      "weight": 1.5679115681446638
+    },
+    {
+      "id": "pressureDeltaKpa",
+      "unit": "kPa",
+      "mean": -0.025004027726432725,
+      "scale": 0.7262772360837678,
+      "weight": 0.06843626505750405
+    },
+    {
+      "id": "valveTrackingErrorPct",
+      "unit": "%",
+      "mean": -0.4263718632162661,
+      "scale": 0.19184361953019735,
+      "weight": 0.1013628700417118
+    }
+  ],
+  "intercept": -5.866079698522262,
+  "threshold": 0.3250895439538034
+}

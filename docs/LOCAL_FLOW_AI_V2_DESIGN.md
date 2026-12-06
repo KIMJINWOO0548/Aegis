@@ -73,3 +73,21 @@ flowchart LR
 | 정상 판단 가능 시간 | 174/292초 | 288/292초 | 292/292초 |
 
 v1은 EWMA보다 134초, 동일 입력 주기의 지속 초과 규칙보다 **4초** 빠르게 감지했다. 세 방식이 모두 판단 가능했던 정상 구간은 174초이며, 그 안에서도 오경보는 모두 0건이었다. 동일한 입력으로 두 번 재생해 같은 JSON 결과를 얻었고 원본 SQLite와 사이드카의 SHA-256이 유지됐다. 이 결과의 적용 범위는 합성 사건 1건과 위 정상 구간이다.
+
+## 2단계 오프라인 학습과 검증
+
+1단계 보관본에는 독립적인 조치 시각과 세 집합에 필요한 실행 수가 없었다. 2단계 실험은 별도 합성 RAW_V1 보관본을 사용한다. 1Hz 프레임 1,694개를 장비·실행 단위로 시간순 분리해 학습 6개, 검증 4개, 보류 4개 실행으로 구성했다. 합성 물리 편차가 2.4 L/min 이상에 도달하고 2초간 지속된 시점을 조치 기준으로 사전에 정했다. 정상 설정값 전환과 짧은 스파이크는 정상 구간에 포함하고, 센서 편향과 결측 구간은 미확인으로 남겼다.
+
+학습에는 `PRODUCTION` 모드 최근 3초의 유효 입력을 사용한다. 현재 관측 이후 5초 이내의 독립적인 조치 시각을 양성으로 두고, 5초 전체가 정상 구간에 포함되거나 알려진 조치까지 5초보다 많이 남은 사건 구간을 음성으로 둔다. 미확인 구간과 조치 이후의 사건 프레임은 학습에서 제외한다. 표준화 값과 L2 로지스틱 회귀 계수는 학습셋에서 구하고, 임계치는 검증셋의 F1으로만 고른다. 보류셋으로 별도 조정 없이 평가한다.
+
+합성 보류셋에서 두 사건의 점수가 조치 5초와 3초 전에 임계치 이상이었다. 첫 사건은 예측 범위에 들어오기 전부터 임계치 이상이었고, 둘째 사건은 조치 3초 전에 처음 임계치를 넘었다. 확인된 정상 판단 가능 시간 302초 동안 오경보 시작은 0건이었으며, 사건 구간에는 너무 이른 경보 시작 1건이 있었다. 라벨이 있고 판단 가능했던 프레임의 F1은 0.762였다.
+
+모델 JSON을 다시 읽고 학습 코드와 판단 가능 프레임 1,618개의 점수를 비교했다. 최대 절대 오차는 0이었고 임계치 판정도 모두 일치했다. 결과는 합성 보관본에서 측정했다. 워커·인스펙터 병행 연결은 3단계 범위다. [모델 JSON](evidence/flow-risk-logistic-v1-model.json) · [검증 보고서](evidence/flow-risk-logistic-v1-validation.json)
+
+```powershell
+$fixture = Join-Path $env:TEMP ("aegis-flow-risk-" + [guid]::NewGuid().ToString("N"))
+.venv\Scripts\python.exe -m scripts.build_flow_risk_training_fixture --output-dir $fixture
+.venv\Scripts\python.exe -m scripts.train_flow_risk "$fixture/archive.sqlite3" `
+  --labels "$fixture/labels.json" --splits "$fixture/splits.json" `
+  --model "$fixture/model.json" --report "$fixture/validation.json"
+```

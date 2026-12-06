@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "flow-risk-validation-1",
+  "modelVersion": "flow-risk-logistic-v1",
+  "modelSha256": "1703a1d22e4f78114a8a21ec057f40455251bb56dd7125ba6be04fabb02ccb5b",
+  "trainingFingerprint": "6c009344d84d8c3e1f6c496adb7bb0ed9ae4ee64791c6926ed182fe48003f2cd",
+  "sourceDeclaration": "Aegis deterministic synthetic flow-risk fixture v1; scripted physics and action schedule",
+  "rawV1Source": "SIMULATOR",
+  "archives": [
+    {
+      "file": "archive.sqlite3",
+      "databaseSha256": "e49f8d6f9f774059fe0d72239ce88f0aea4282a2715fec0531619eabd94cc5a8",
+      "walSha256": null
+    }
+  ],
+  "labelsSha256": "3662acd0cafd39dfabadb387dd530866fe29349e41aebb97ee8d49f8a3dfcdaa",
+  "splitManifestSha256": "e5018f1b9d2d417a4740f2e19d18912fe3728e2772bc2283daadcedc15ce3bd9",
+  "horizonSeconds": 5,
+  "training": {
+    "optimizer": "damped Newton",
+    "meanLogLossL2": 0.01,
+    "scaling": "train population mean and standard deviation"
+  },
+  "thresholdSelection": {
+    "split": "validation",
+    "objective": "max F1, then min false positives, then max threshold",
+    "placement": "midpoint between adjacent validation score groups",
+    "threshold": 0.3250895439538034
+  },
+  "splits": {
+    "train": {
+      "runs": [
+        {
+          "deviceId": "FLOW-SYNTH-01",
+          "runId": "4af05588-687c-5a71-9d03-01a1e8211a7f",
+          "firstObservedAtUtc": "2026-01-05T09:00:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:02:00+00:00",
+          "frames": 121,
+          "labelledFrames": 76,
+          "scoredFrames": 112,
+          "sampleMetrics": {
+            "truePositive": 5,
+            "falsePositive": 0,
+            "trueNegative": 65,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.012222222222222223,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [
+            {
+              "onsetAtUtc": "2026-01-05T09:00:38+00:00",
+              "actionAtUtc": "2026-01-05T09:01:00+00:00",
+              "recoveryAtUtc": "2026-01-05T09:01:26+00:00",
+              "eligibleFrames": 5,
+              "leadSecondsObserved": 5.0,
+              "leadSecondsReceived": 4.969,
+              "newAlertLeadSecondsObserved": 5.0
+            }
+          ],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-02",
+          "runId": "cb9a4248-30dc-5c24-a6a0-6e79064a5938",
+          "firstObservedAtUtc": "2026-01-05T09:05:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:07:00+00:00",
+          "frames": 121,
+          "labelledFrames": 115,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 0,
+            "falsePositive": 0,
+            "trueNegative": 111,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.03027777777777769,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-03",
+          "runId": "7a11485e-fc5a-5214-b63d-423000eed0fa",
+          "firstObservedAtUtc": "2026-01-05T09:10:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:12:00+00:00",
+          "frames": 121,
+          "labelledFrames": 79,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 5,
+            "falsePositive": 0,
+            "trueNegative": 70,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.015277777777777779,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [
+            {
+              "onsetAtUtc": "2026-01-05T09:10:43+00:00",
+              "actionAtUtc": "2026-01-05T09:11:00+00:00",
+              "recoveryAtUtc": "2026-01-05T09:11:31+00:00",
+              "eligibleFrames": 5,
+              "leadSecondsObserved": 5.0,
+              "leadSecondsReceived": 4.967,
+              "newAlertLeadSecondsObserved": 5.0
+            }
+          ],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-04",
+          "runId": "344c2063-b9d6-5658-9125-bbf610160550",
+          "firstObservedAtUtc": "2026-01-05T09:15:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:17:00+00:00",
+          "frames": 121,
+          "labelledFrames": 101,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 0,
+            "falsePositive": 0,
+            "trueNegative": 97,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.02611111111111105,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-05",
+          "runId": "b55a5018-7bfc-5192-9ca3-511ba0e2ca17",
+          "firstObservedAtUtc": "2026-01-05T09:20:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:22:00+00:00",
+          "frames": 121,
+          "labelledFrames": 91,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 5,
+            "falsePositive": 3,
+            "trueNegative": 79,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.015277777777777779,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 1,
+          "unlabelledAlertStarts": 0,
+          "events": [
+            {
+              "onsetAtUtc": "2026-01-05T09:20:49+00:00",
+              "actionAtUtc": "2026-01-05T09:21:18+00:00",
+              "recoveryAtUtc": "2026-01-05T09:21:37+00:00",
+              "eligibleFrames": 5,
+              "leadSecondsObserved": 5.0,
+              "leadSecondsReceived": 4.974,
+              "newAlertLeadSecondsObserved": null
+            }
+          ],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-06",
+          "runId": "355c63a8-78f5-5621-a5bb-80024abd6c0c",
+          "firstObservedAtUtc": "2026-01-05T09:25:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:27:00+00:00",
+          "frames": 121,
+          "labelledFrames": 107,
+          "scoredFrames": 112,
+          "sampleMetrics": {
+            "truePositive": 0,
+            "falsePositive": 0,
+            "trueNegative": 101,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.027222222222222155,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [],
+          "eventsWithoutActionLabel": 0
+        }
+      ],
+      "sampleMetrics": {
+        "truePositive": 15,
+        "falsePositive": 3,
+        "trueNegative": 523,
+        "falseNegative": 0,
+        "precision": 0.8333333333333334,
+        "recall": 1.0,
+        "f1": 0.9090909090909091
+      },
+      "events": {
+        "withActionLabel": 3,
+        "missed": 0,
+        "withoutNewAlert": 1,
+        "unscorable": 0
+      },
+      "frameCoverage": {
+        "scored": 692,
+        "archived": 726,
+        "labelledAndScored": 541,
+        "labelled": 569
+      },
+      "normalReadyHours": 0.1263888888888887,
+      "normalAlertStarts": 0,
+      "normalAlertStartsPerHour": 0.0,
+      "preActionEarlyAlertStarts": 1,
+      "unlabelledAlertStarts": 0
+    },
+    "validation": {
+      "runs": [
+        {
+          "deviceId": "FLOW-SYNTH-07",
+          "runId": "44ba3786-80e8-5c54-a85f-26060cec478c",
+          "firstObservedAtUtc": "2026-01-05T09:30:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:32:00+00:00",
+          "frames": 121,
+          "labelledFrames": 68,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 5,
+            "falsePositive": 0,
+            "trueNegative": 59,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.011111111111111112,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [
+            {
+              "onsetAtUtc": "2026-01-05T09:30:41+00:00",
+              "actionAtUtc": "2026-01-05T09:31:01+00:00",
+              "recoveryAtUtc": "2026-01-05T09:31:29+00:00",
+              "eligibleFrames": 5,
+              "leadSecondsObserved": 5.0,
+              "leadSecondsReceived": 4.956,
+              "newAlertLeadSecondsObserved": 5.0
+            }
+          ],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-08",
+          "runId": "9e4b8651-1658-59dc-80f8-3239b2de6ea0",
+          "firstObservedAtUtc": "2026-01-05T09:35:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:37:00+00:00",
+          "frames": 121,
+          "labelledFrames": 115,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 0,
+            "falsePositive": 0,
+            "trueNegative": 111,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.03027777777777769,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-09",
+          "runId": "1755d4bf-d340-58e9-8fc1-1aa02b1e4cdb",
+          "firstObservedAtUtc": "2026-01-05T09:40:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:42:00+00:00",
+          "frames": 121,
+          "labelledFrames": 107,
+          "scoredFrames": 112,
+          "sampleMetrics": {
+            "truePositive": 0,
+            "falsePositive": 0,
+            "trueNegative": 101,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.027222222222222155,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-10",
+          "runId": "0a450563-2700-5920-98a7-bb2ebf27fb16",
+          "firstObservedAtUtc": "2026-01-05T09:45:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:47:00+00:00",
+          "frames": 121,
+          "labelledFrames": 77,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 5,
+            "falsePositive": 0,
+            "trueNegative": 68,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.015277777777777779,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [
+            {
+              "onsetAtUtc": "2026-01-05T09:45:46+00:00",
+              "actionAtUtc": "2026-01-05T09:46:01+00:00",
+              "recoveryAtUtc": "2026-01-05T09:46:34+00:00",
+              "eligibleFrames": 5,
+              "leadSecondsObserved": 5.0,
+              "leadSecondsReceived": 4.953,
+              "newAlertLeadSecondsObserved": 5.0
+            }
+          ],
+          "eventsWithoutActionLabel": 0
+        }
+      ],
+      "sampleMetrics": {
+        "truePositive": 10,
+        "falsePositive": 0,
+        "trueNegative": 339,
+        "falseNegative": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "events": {
+        "withActionLabel": 2,
+        "missed": 0,
+        "withoutNewAlert": 0,
+        "unscorable": 0
+      },
+      "frameCoverage": {
+        "scored": 463,
+        "archived": 484,
+        "labelledAndScored": 349,
+        "labelled": 367
+      },
+      "normalReadyHours": 0.08388888888888874,
+      "normalAlertStarts": 0,
+      "normalAlertStartsPerHour": 0.0,
+      "preActionEarlyAlertStarts": 0,
+      "unlabelledAlertStarts": 0
+    },
+    "holdout": {
+      "runs": [
+        {
+          "deviceId": "FLOW-SYNTH-11",
+          "runId": "989b19e5-02a8-5132-b57a-5bae649e55ea",
+          "firstObservedAtUtc": "2026-01-05T09:50:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:52:00+00:00",
+          "frames": 121,
+          "labelledFrames": 101,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 0,
+            "falsePositive": 0,
+            "trueNegative": 97,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.02611111111111105,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-12",
+          "runId": "f6d78f67-5542-5695-98c9-c84111958f4c",
+          "firstObservedAtUtc": "2026-01-05T09:55:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T09:57:00+00:00",
+          "frames": 121,
+          "labelledFrames": 79,
+          "scoredFrames": 112,
+          "sampleMetrics": {
+            "truePositive": 5,
+            "falsePositive": 3,
+            "trueNegative": 65,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.012222222222222223,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 1,
+          "unlabelledAlertStarts": 0,
+          "events": [
+            {
+              "onsetAtUtc": "2026-01-05T09:55:38+00:00",
+              "actionAtUtc": "2026-01-05T09:56:03+00:00",
+              "recoveryAtUtc": "2026-01-05T09:56:26+00:00",
+              "eligibleFrames": 5,
+              "leadSecondsObserved": 5.0,
+              "leadSecondsReceived": 4.937,
+              "newAlertLeadSecondsObserved": null
+            }
+          ],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-13",
+          "runId": "3350ae08-2d03-596c-a5d4-aa3e83e6cbd8",
+          "firstObservedAtUtc": "2026-01-05T10:00:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T10:02:00+00:00",
+          "frames": 121,
+          "labelledFrames": 115,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 0,
+            "falsePositive": 0,
+            "trueNegative": 111,
+            "falseNegative": 0
+          },
+          "normalReadyHours": 0.03027777777777769,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [],
+          "eventsWithoutActionLabel": 0
+        },
+        {
+          "deviceId": "FLOW-SYNTH-14",
+          "runId": "16fe958d-ed4a-5f9b-a6fd-49c0897d68ae",
+          "firstObservedAtUtc": "2026-01-05T10:05:00+00:00",
+          "lastObservedAtUtc": "2026-01-05T10:07:00+00:00",
+          "frames": 121,
+          "labelledFrames": 78,
+          "scoredFrames": 117,
+          "sampleMetrics": {
+            "truePositive": 3,
+            "falsePositive": 0,
+            "trueNegative": 69,
+            "falseNegative": 2
+          },
+          "normalReadyHours": 0.015277777777777779,
+          "normalAlertStarts": 0,
+          "preActionEarlyAlertStarts": 0,
+          "unlabelledAlertStarts": 0,
+          "events": [
+            {
+              "onsetAtUtc": "2026-01-05T10:05:48+00:00",
+              "actionAtUtc": "2026-01-05T10:06:04+00:00",
+              "recoveryAtUtc": "2026-01-05T10:06:36+00:00",
+              "eligibleFrames": 5,
+              "leadSecondsObserved": 3.0,
+              "leadSecondsReceived": 2.959,
+              "newAlertLeadSecondsObserved": 3.0
+            }
+          ],
+          "eventsWithoutActionLabel": 0
+        }
+      ],
+      "sampleMetrics": {
+        "truePositive": 8,
+        "falsePositive": 3,
+        "trueNegative": 342,
+        "falseNegative": 2,
+        "precision": 0.7272727272727273,
+        "recall": 0.8,
+        "f1": 0.7619047619047619
+      },
+      "events": {
+        "withActionLabel": 2,
+        "missed": 0,
+        "withoutNewAlert": 1,
+        "unscorable": 0
+      },
+      "frameCoverage": {
+        "scored": 463,
+        "archived": 484,
+        "labelledAndScored": 355,
+        "labelled": 373
+      },
+      "normalReadyHours": 0.08388888888888875,
+      "normalAlertStarts": 0,
+      "normalAlertStartsPerHour": 0.0,
+      "preActionEarlyAlertStarts": 1,
+      "unlabelledAlertStarts": 0
+    }
+  },
+  "scoreParity": {
+    "comparedScores": 1618,
+    "maxAbsoluteError": 0.0,
+    "absoluteTolerance": 1e-12,
+    "thresholdDecisionMismatches": 0
+  }
+}
