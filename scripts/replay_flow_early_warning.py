@@ -200,7 +200,11 @@ def read_archive(path: Path) -> Iterator[ArchiveBatch]:
 
 def read_labels(path: Path) -> dict[RunKey, Labels]:
     """Read independent half-open label intervals."""
-    data = json.loads(path.read_text(encoding="utf-8"))
+    return parse_labels(json.loads(path.read_text(encoding="utf-8")))
+
+
+def parse_labels(data: object) -> dict[RunKey, Labels]:
+    """Validate label intervals in an already-decoded document."""
     legacy = "flow-early-warning-labels-1"
     explicit = "flow-early-warning-labels-2"
     if not isinstance(data, dict) or data.get("schemaVersion") not in (

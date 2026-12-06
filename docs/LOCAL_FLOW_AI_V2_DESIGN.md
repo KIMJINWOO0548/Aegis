@@ -122,4 +122,4 @@ SHADOW에서 브라우저로 도착한 스냅샷 10개 중 9개가 `READY`였다
 
 ## 4단계 현장 승격 검토
 
-승인된 독립 현장 보류셋을 확보할 때까지 승격을 보류하고 SHADOW를 유지한다. [현장 승격 검토 보고서](LOCAL_FLOW_AI_STAGE4_PROMOTION_REVIEW.md)
+승인된 독립 현장 보류셋을 확보할 때까지 승격을 보류하고 SHADOW를 유지한다. [현장 승격 검토 보고서](LOCAL_FLOW_AI_STAGE4_PROMOTION_REVIEW.md) · [현장 보류셋 평가 실행 안내](LOCAL_FLOW_AI_FIELD_HOLDOUT_RUNBOOK.md)
