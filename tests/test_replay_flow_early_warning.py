@@ -7,10 +7,14 @@ from pathlib import Path
 import pytest
 
 from aegis.archive import SCHEMA
+from aegis.collector import SIGNAL_UNITS
+from aegis.contracts import VERSION, Observation
 from scripts.replay_flow_early_warning import (
     Alarm,
+    ArchiveBatch,
     Episode,
     Labels,
+    compare_run,
     read_archive,
     score_alarms,
 )
@@ -24,6 +28,53 @@ def at(second):
 
 def alarm(second):
     return Alarm(at(second), at(second + 1))
+
+
+def flow_batch(second, error=0.0):
+    values = {"actualFlowLpm": 10.0 + error, "setpointFlowLpm": 10.0}
+    rows = tuple(
+        Observation(
+            schemaVersion=VERSION,
+            observationId=f"{second}:{signal}",
+            deviceId="dev",
+            signalKey=signal,
+            value=values.get(signal, 0.0),
+            unit=unit,
+            quality="GOOD",
+            observedAtUtc=at(second),
+            receivedAtUtc=at(second + 1),
+            deviceStateVersion=1,
+            modeId="PRODUCTION",
+        )
+        for signal, unit in SIGNAL_UNITS.items()
+    )
+    return ArchiveBatch("dev", "run", second, at(second), at(second + 1), rows)
+
+
+def test_replay_feeds_three_comparators_and_labels_do_not_change_alerts():
+    frames = [flow_batch(second, 2.0 if second >= 2 else 0) for second in range(8)]
+    labels = Labels(at(0), at(7), (Episode(at(2), at(7)),))
+    result = compare_run(("dev", "run"), frames, labels)
+    unlabeled = compare_run(("dev", "run"), frames, None)
+    models = result["models"]
+
+    assert set(models) == {"ewma", "earlyWarning", "sustainedExceedance"}
+    for name, model in models.items():
+        assert model["alertOnsets"] == unlabeled["models"][name]["alertOnsets"]
+    sustained = models["sustainedExceedance"]
+    assert sustained["alertOnsets"] == [alarm(4).as_json()]
+    assert sustained["labeledMetrics"]["episodes"][0]["detectionDelaySeconds"] == 2
+    assert models["ewma"]["labeledMetrics"]["episodesMissed"] == 1
+
+
+def test_ready_normal_time_does_not_bridge_missing_sequences():
+    frames = [flow_batch(second) for second in (0, 1, 4, 5)]
+    result = compare_run(("dev", "run"), frames, Labels(at(0), at(5), ()))
+    metrics = result["models"]["sustainedExceedance"]["labeledMetrics"]
+    assert metrics["labeledNegativeSeconds"] == 5
+    assert metrics["labeledNegativeReadySeconds"] == 2
+    assert metrics["falseAlarmsPerReadyHour"] == 0
+    assert result["commonReadyNormal"]["seconds"] == 0
 
 
 def test_reports_labeled_false_alarms_first_detection_and_misses():

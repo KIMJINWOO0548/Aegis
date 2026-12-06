@@ -1,0 +1,36 @@
+{
+  "schemaVersion": "flow-early-warning-labels-2",
+  "runs": [
+    {
+      "deviceId": "EQ-SUPPLY-01",
+      "runId": "3c5e0663-c00c-42a4-bfed-905872daeddd",
+      "fromUtc": "2026-12-06T14:03:23.926000+00:00",
+      "toUtc": "2026-12-06T14:07:15.926000+00:00",
+      "normalIntervals": [
+        {
+          "startAtUtc": "2026-12-06T14:03:23.926000+00:00",
+          "endAtUtc": "2026-12-06T14:04:23.926000+00:00"
+        }
+      ],
+      "episodes": [
+        {
+          "startAtUtc": "2026-12-06T14:04:23.926000+00:00",
+          "endAtUtc": "2026-12-06T14:07:15.926000+00:00"
+        }
+      ]
+    },
+    {
+      "deviceId": "EQ-SUPPLY-02",
+      "runId": "81cdbaf6-6c57-4a01-8685-0e2197e1ca6a",
+      "fromUtc": "2026-12-06T14:03:23.991000+00:00",
+      "toUtc": "2026-12-06T14:07:15.991000+00:00",
+      "normalIntervals": [
+        {
+          "startAtUtc": "2026-12-06T14:03:23.991000+00:00",
+          "endAtUtc": "2026-12-06T14:07:15.991000+00:00"
+        }
+      ],
+      "episodes": []
+    }
+  ]
+}

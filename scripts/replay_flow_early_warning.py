@@ -11,6 +11,7 @@ from contextlib import closing
 from dataclasses import dataclass
 from datetime import datetime
 from itertools import groupby, pairwise
+from operator import attrgetter
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -18,7 +19,12 @@ from aegis.archive_backup import MAX_DATABASE_BYTES, MAX_RAW_ROWS
 from aegis.collector import SIGNAL_UNITS
 from aegis.contracts import VERSION, Observation
 from aegis.evaluation import MODEL_VERSION, Evaluator
-from aegis.flow_early_warning import FLOW_MODEL_VERSION
+from aegis.flow_early_warning import (
+    FLOW_MODEL_VERSION,
+    LIMIT_LPM,
+    MAX_GAP_SECONDS,
+    SETPOINT_STEP_LPM,
+)
 from aegis.raw_history import (
     MAX_PAYLOAD_BYTES,
     RawQueryError,
@@ -26,6 +32,11 @@ from aegis.raw_history import (
     _schema,
     _timestamp,
 )
+
+if __package__:
+    from .flow_persistence_baseline import PERSISTENCE_SECONDS, SustainedExceedance
+else:
+    from flow_persistence_baseline import PERSISTENCE_SECONDS, SustainedExceedance
 
 type RunKey = tuple[str, str]
 
@@ -53,9 +64,14 @@ class Alarm:
 
 
 @dataclass(frozen=True)
-class Episode:
+class Interval:
     start: datetime
     end: datetime
+
+
+@dataclass(frozen=True)
+class Episode(Interval):
+    action_at: datetime | None = None
 
 
 @dataclass(frozen=True)
@@ -63,6 +79,46 @@ class Labels:
     start: datetime
     end: datetime
     episodes: tuple[Episode, ...]
+    normal_intervals: tuple[Interval, ...] | None = None
+
+
+def _normal_intervals(labels: Labels) -> tuple[Interval, ...]:
+    if labels.normal_intervals is not None:
+        return labels.normal_intervals
+    # The legacy label format declares the whole exposure outside events normal.
+    intervals = []
+    start = labels.start
+    for event in labels.episodes:
+        if start < event.start:
+            intervals.append(Interval(start, event.start))
+        start = event.end
+    if start < labels.end:
+        intervals.append(Interval(start, labels.end))
+    return tuple(intervals)
+
+
+def _interval_index(intervals: tuple[Interval, ...], stamp: datetime) -> int | None:
+    index = bisect_right(intervals, stamp, key=attrgetter("start")) - 1
+    return index if index >= 0 and stamp < intervals[index].end else None
+
+
+def _covered_seconds(intervals: tuple[Interval, ...], start: datetime, end: datetime):
+    first = bisect_right(intervals, start, key=attrgetter("end"))
+    seconds = 0.0
+    for index in range(first, len(intervals)):
+        interval = intervals[index]
+        if interval.start >= end:
+            break
+        seconds += (min(interval.end, end) - max(interval.start, start)).total_seconds()
+    return seconds
+
+
+def _false_alarm_rate(alarms: int | None, ready_seconds: float) -> float | None:
+    return (
+        alarms * 3600 / ready_seconds
+        if alarms is not None and ready_seconds > 0
+        else None
+    )
 
 
 def _file_identity(path: Path):
@@ -143,34 +199,76 @@ def read_archive(path: Path) -> Iterator[ArchiveBatch]:
 
 
 def read_labels(path: Path) -> dict[RunKey, Labels]:
-    """Read explicit labeled exposure and disjoint positive episodes, all half-open."""
+    """Read independent half-open label intervals."""
     data = json.loads(path.read_text(encoding="utf-8"))
-    if (
-        not isinstance(data, dict)
-        or data.get("schemaVersion") != "flow-early-warning-labels-1"
+    legacy = "flow-early-warning-labels-1"
+    explicit = "flow-early-warning-labels-2"
+    if not isinstance(data, dict) or data.get("schemaVersion") not in (
+        legacy,
+        explicit,
     ):
-        raise ValueError("Expected flow-early-warning-labels-1 labels.")
+        raise ValueError(
+            "Expected flow-early-warning-labels-1 or flow-early-warning-labels-2 labels."
+        )
+    if not isinstance(data.get("runs"), list):
+        raise TypeError("Label runs must be an array.")
+
     result = {}
     for run in data["runs"]:
         key = run["deviceId"], run["runId"]
         start, end = _timestamp(run["fromUtc"]), _timestamp(run["toUtc"])
+        events = run["episodes"]
+        normals = (
+            run.get("normalIntervals") if data["schemaVersion"] == explicit else None
+        )
+        if not isinstance(events, list) or (
+            data["schemaVersion"] == explicit and not isinstance(normals, list)
+        ):
+            raise ValueError("Episodes and v2 normalIntervals must be explicit arrays.")
+
         episodes = tuple(
-            Episode(_timestamp(event["startAtUtc"]), _timestamp(event["endAtUtc"]))
-            for event in run["episodes"]
+            Episode(
+                _timestamp(event["startAtUtc"]),
+                _timestamp(event["endAtUtc"]),
+                _timestamp(action)
+                if (action := event.get("actionAtUtc")) is not None
+                else None,
+            )
+            for event in events
+        )
+        verified_normal = (
+            tuple(
+                Interval(_timestamp(item["startAtUtc"]), _timestamp(item["endAtUtc"]))
+                for item in normals
+            )
+            if normals is not None
+            else None
+        )
+        intervals = sorted(
+            (*episodes, *(verified_normal or ())), key=attrgetter("start")
         )
         if (
             any(not isinstance(part, str) or not part for part in key)
             or key in result
             or start >= end
-            or any(
-                not start <= episode.start < episode.end <= end for episode in episodes
-            )
+            or any(not start <= item.start < item.end <= end for item in intervals)
             or any(first.end > second.start for first, second in pairwise(episodes))
+            or any(
+                first.end > second.start
+                for first, second in pairwise(verified_normal or ())
+            )
+            or any(first.end > second.start for first, second in pairwise(intervals))
         ):
             raise ValueError(
-                "Label runs must be unique, with ordered, nonoverlapping episodes inside their exposure."
+                "Label runs must be unique, with ordered, nonoverlapping intervals inside their exposure."
             )
-        result[key] = Labels(start, end, episodes)
+        if any(
+            event.action_at is not None
+            and not event.start <= event.action_at < event.end
+            for event in episodes
+        ):
+            raise ValueError("Action time must lie within its event interval.")
+        result[key] = Labels(start, end, episodes, verified_normal)
     return result
 
 
@@ -180,70 +278,101 @@ def score_alarms(
     if labels is None:
         return None
 
-    onsets = tuple(episode.start for episode in labels.episodes)
-
-    def episode_index_at(stamp: datetime):
-        index = bisect_right(onsets, stamp) - 1
-        return index if index >= 0 and stamp < labels.episodes[index].end else None
-
+    normals = _normal_intervals(labels)
     groups = [[] for _ in labels.episodes]
-    false_alarms = 0
+    false_alarms = ignored_unlabeled = 0
     for alarm in alarms:
-        if not labels.start <= alarm.observed_at < labels.end:
+        stamp = alarm.observed_at
+        if not labels.start <= stamp < labels.end:
             continue
-        index = episode_index_at(alarm.observed_at)
-        if index is None:
+        index = _interval_index(labels.episodes, stamp)
+        if index is not None:
+            groups[index].append(alarm)
+        elif _interval_index(normals, stamp) is not None:
             false_alarms += 1
         else:
-            groups[index].append(alarm)
+            ignored_unlabeled += 1
 
-    ready = Counter(
-        episode_index_at(stamp)
-        for stamp in ready_at
-        if labels.start <= stamp < labels.end
-    )
+    ready = Counter()
+    ready_normal = 0
+    for stamp in ready_at:
+        index = _interval_index(labels.episodes, stamp)
+        if index is not None:
+            ready[index] += 1
+        elif _interval_index(normals, stamp) is not None:
+            ready_normal += 1
 
     detected = sum(bool(group) for group in groups)
-    negative_seconds = (labels.end - labels.start).total_seconds() - sum(
-        (episode.end - episode.start).total_seconds() for episode in labels.episodes
-    )
+    negative_seconds = _covered_seconds(normals, labels.start, labels.end)
+    positive_seconds = _covered_seconds(labels.episodes, labels.start, labels.end)
+    episode_metrics = []
+    for index, (episode, group) in enumerate(zip(labels.episodes, groups, strict=True)):
+        first = group[0] if group else None
+        action = episode.action_at
+        episode_metrics.append(
+            {
+                "startAtUtc": episode.start.isoformat(),
+                "endAtUtc": episode.end.isoformat(),
+                "actionAtUtc": action.isoformat() if action else None,
+                "readyBatches": ready[index],
+                "firstAlarm": first.as_json() if first else None,
+                "detectionDelaySeconds": (
+                    first.observed_at - episode.start
+                ).total_seconds()
+                if first
+                else None,
+                "receiptDetectionDelaySeconds": (
+                    first.received_at - episode.start
+                ).total_seconds()
+                if first
+                else None,
+                "leadBeforeActionSeconds": (action - first.observed_at).total_seconds()
+                if action and first
+                else None,
+                "receiptLeadBeforeActionSeconds": (
+                    action - first.received_at
+                ).total_seconds()
+                if action and first
+                else None,
+            }
+        )
     return {
         "fromUtc": labels.start.isoformat(),
         "toUtc": labels.end.isoformat(),
         "labeledNegativeSeconds": negative_seconds,
-        "labeledNegativeReadyBatches": ready[None],
-        "falseAlarms": false_alarms if ready[None] else None,
+        "labeledNegativeReadyBatches": ready_normal,
+        "unlabeledSeconds": max(
+            0.0,
+            (labels.end - labels.start).total_seconds()
+            - negative_seconds
+            - positive_seconds,
+        ),
+        "falseAlarms": false_alarms if ready_normal else None,
+        "ignoredUnlabeledAlerts": ignored_unlabeled,
         "episodesDetected": detected,
         "episodesMissed": len(groups) - detected,
         "duplicateAlarmsDuringEpisodes": sum(
             max(0, len(group) - 1) for group in groups
         ),
-        "episodes": [
-            {
-                "startAtUtc": episode.start.isoformat(),
-                "endAtUtc": episode.end.isoformat(),
-                "readyBatches": ready[index],
-                "firstAlarm": group[0].as_json() if group else None,
-                "detectionDelaySeconds": (
-                    group[0].observed_at - episode.start
-                ).total_seconds()
-                if group
-                else None,
-            }
-            for index, (episode, group) in enumerate(
-                zip(labels.episodes, groups, strict=True)
-            )
-        ],
+        "episodes": episode_metrics,
     }
 
 
 def compare_run(key: RunKey, batches: Iterable[ArchiveBatch], labels: Labels | None):
     evaluator = Evaluator(key[0])
-    alarms = {"ewma": [], "earlyWarning": []}
+    sustained = SustainedExceedance()
+    alarms = {"ewma": [], "earlyWarning": [], "sustainedExceedance": []}
     states = {name: Counter() for name in alarms}
     ready = {name: [] for name in alarms}
+    ready_counts = Counter()
+    normal_intervals = _normal_intervals(labels) if labels else ()
+    normal_ready_seconds = dict.fromkeys(alarms, 0.0)
+    common_normal_seconds = 0.0
+    common_normal_ready = set()
+    previous_ready = set()
     last_warning_id = None
-    early_active = False
+    early_active = sustained_active = False
+    previous_context = None
     first = previous = None
     batch_count = skipped_sequences = 0
 
@@ -255,17 +384,29 @@ def compare_run(key: RunKey, batches: Iterable[ArchiveBatch], labels: Labels | N
         continuous = previous is None or batch.sequence == previous.sequence + 1
         if not continuous:
             skipped_sequences += batch.sequence - previous.sequence - 1
+        if (
+            labels is not None
+            and previous is not None
+            and continuous
+            and (batch.observed_at - previous.observed_at).total_seconds()
+            <= MAX_GAP_SECONDS
+        ):
+            normal_seconds = _covered_seconds(
+                normal_intervals, previous.observed_at, batch.observed_at
+            )
+            for name in previous_ready:
+                normal_ready_seconds[name] += normal_seconds
+            if len(previous_ready) == len(alarms):
+                common_normal_seconds += normal_seconds
+
         first = first or batch
         previous = batch
         batch_count += 1
-
         evaluator.accept(list(batch.rows), continuous=continuous)
         diagnostics = evaluator.diagnostics()
         alarm = Alarm(batch.observed_at, batch.received_at)
         state = diagnostics["evaluation"]
         states["ewma"][state] += 1
-        if labels is not None and state in {"NORMAL", "ANOMALOUS"}:
-            ready["ewma"].append(batch.observed_at)
         if state == "ANOMALOUS":
             warning = evaluator.warnings()[-1]
             if warning.id != last_warning_id:
@@ -274,16 +415,56 @@ def compare_run(key: RunKey, batches: Iterable[ArchiveBatch], labels: Labels | N
 
         early = diagnostics["earlyWarning"]
         states["earlyWarning"][early["state"]] += 1
-        if labels is not None and early["state"] == "READY":
-            ready["earlyWarning"].append(batch.observed_at)
         if early["warning"] and not early_active:
             alarms["earlyWarning"].append(alarm)
         early_active = bool(early["warning"])
 
+        # The EWMA evaluator has already validated the frame. GAP alone means
+        # the new frame is valid but must start a new persistence window.
+        residual = context = None
+        if all(issue["reasonCode"] == "GAP" for issue in diagnostics["issues"]):
+            by_key = {row.signalKey: row for row in batch.rows}
+            actual, target = by_key["actualFlowLpm"], by_key["setpointFlowLpm"]
+            if actual.value is not None and target.value is not None:
+                residual = actual.value - target.value
+                context = (target.modeId, target.deviceStateVersion, target.value)
+        same_context = context is not None and (
+            previous_context is None
+            or (
+                context[:2] == previous_context[:2]
+                and abs(context[2] - previous_context[2]) < SETPOINT_STEP_LPM
+            )
+        )
+        active = sustained.accept(
+            batch.observed_at, residual, continuous=continuous and same_context
+        )
+        if active and not sustained_active:
+            alarms["sustainedExceedance"].append(alarm)
+        sustained_active = active
+        previous_context = context
+        states["sustainedExceedance"][
+            "READY" if residual is not None else "UNAVAILABLE"
+        ] += 1
+
+        decisions = {
+            "ewma": state in {"NORMAL", "ANOMALOUS"},
+            "earlyWarning": early["state"] == "READY",
+            "sustainedExceedance": residual is not None,
+        }
+        previous_ready = {name for name, judgeable in decisions.items() if judgeable}
+        ready_counts.update(previous_ready)
+        if labels is not None:
+            for name in previous_ready:
+                ready[name].append(batch.observed_at)
+            if (
+                len(previous_ready) == len(alarms)
+                and _interval_index(normal_intervals, batch.observed_at) is not None
+            ):
+                common_normal_ready.add(batch.observed_at)
+
     if first is None or previous is None:
         raise ValueError("Cannot evaluate an empty run.")
 
-    # A label outside acquired coverage cannot support either a miss or normal exposure.
     if (
         labels is not None
         and not first.observed_at <= labels.start < labels.end <= previous.observed_at
@@ -292,22 +473,46 @@ def compare_run(key: RunKey, batches: Iterable[ArchiveBatch], labels: Labels | N
             "The labeled exposure must lie within the observed span of its archive run."
         )
 
-    metrics = {
-        name: score_alarms(alerts, labels, ready[name])
-        for name, alerts in alarms.items()
-    }
-    baseline, candidate = metrics["ewma"], metrics["earlyWarning"]
-    if baseline is not None and candidate is not None:
-        for before, after in zip(
-            baseline["episodes"], candidate["episodes"], strict=True
-        ):
-            baseline_delay = before["detectionDelaySeconds"]
-            candidate_delay = after["detectionDelaySeconds"]
-            after["leadVsEwmaSeconds"] = (
-                baseline_delay - candidate_delay
-                if baseline_delay is not None and candidate_delay is not None
+    metrics = {}
+    common_metrics = {}
+    for name, alerts in alarms.items():
+        result = score_alarms(alerts, labels, ready[name])
+        metrics[name] = result
+        if result is not None:
+            exposure = normal_ready_seconds[name]
+            result["labeledNegativeReadySeconds"] = exposure
+            result["falseAlarmsPerReadyHour"] = _false_alarm_rate(
+                result["falseAlarms"], exposure
+            )
+            count = (
+                sum(alarm.observed_at in common_normal_ready for alarm in alerts)
+                if common_normal_ready
                 else None
             )
+            common_metrics[name] = {
+                "falseAlarms": count,
+                "falseAlarmsPerReadyHour": _false_alarm_rate(
+                    count, common_normal_seconds
+                ),
+            }
+
+    candidate = metrics["earlyWarning"]
+    if candidate is not None:
+        for reference, field in (
+            ("ewma", "leadVsEwmaSeconds"),
+            ("sustainedExceedance", "leadVsSustainedExceedanceSeconds"),
+        ):
+            reference_result = metrics[reference]
+            for before, after in zip(
+                reference_result["episodes"], candidate["episodes"], strict=True
+            ):
+                baseline_delay = before["detectionDelaySeconds"]
+                candidate_delay = after["detectionDelaySeconds"]
+                after[field] = (
+                    baseline_delay - candidate_delay
+                    if baseline_delay is not None and candidate_delay is not None
+                    else None
+                )
 
     return {
         "deviceId": key[0],
@@ -318,9 +523,18 @@ def compare_run(key: RunKey, batches: Iterable[ArchiveBatch], labels: Labels | N
         "lastSequence": previous.sequence,
         "batches": batch_count,
         "missingSequences": skipped_sequences,
+        "commonReadyNormal": {
+            "seconds": common_normal_seconds,
+            "readyBatches": len(common_normal_ready),
+            "models": common_metrics,
+        }
+        if labels is not None
+        else None,
         "models": {
             name: {
                 "states": dict(states[name]),
+                "readyBatches": ready_counts[name],
+                "readyFraction": ready_counts[name] / batch_count,
                 "alertOnsets": [alarm.as_json() for alarm in alerts],
                 "labeledMetrics": metrics[name],
             }
@@ -345,14 +559,19 @@ def compare(archives: Iterable[Path], labels: dict[RunKey, Labels]):
     if labels.keys() - runs.keys():
         raise ValueError("Labels reference device/run pairs absent from the archives.")
     return {
-        "schemaVersion": "flow-early-warning-replay-1",
+        "schemaVersion": "flow-early-warning-replay-2",
         "archiveFormat": "RAW_V1",
         "sourceDeclaration": "SIMULATOR",
         "baseline": MODEL_VERSION,
         "candidate": FLOW_MODEL_VERSION,
+        "sameCadenceBaseline": {
+            "modelVersion": "sustained-flow-limit-dev-1",
+            "limitLpm": LIMIT_LPM,
+            "persistenceSeconds": PERSISTENCE_SECONDS,
+        },
         "ordering": "Source sequence within each independent device/run; no fitting across runs.",
-        "scoring": "First new alert onset inside each half-open episode. Delays use observation time.",
-        "coverage": "False alarms are unknown without evaluated batches in labeled negative exposure.",
+        "scoring": "First new alert onset inside each half-open episode. Observation and receipt delays are separate.",
+        "coverage": "False alarms count only during labeled normal intervals. Ready exposure excludes gaps and missing sequences.",
         "runs": list(runs.values()),
     }
 
@@ -369,7 +588,7 @@ def main():
     parser.add_argument(
         "--labels",
         type=Path,
-        help="Independent flow-early-warning-labels-1 JSON. Without it label metrics are null.",
+        help="Independent labels v2 JSON with explicit normal intervals. Legacy v1 labels are accepted.",
     )
     args = parser.parse_args()
     try:
