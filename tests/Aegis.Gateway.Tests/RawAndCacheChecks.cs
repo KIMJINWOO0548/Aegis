@@ -63,6 +63,7 @@ static class RawAndCacheChecks
         check(cache.Latest.Devices.Count == 1 && cache.Latest.Devices[0].Observations.Count == 8
             && cache.Latest.Devices[0].Connection!["state"]!.GetValue<string>() != "CONNECTED",
             "upstream interruption retains explicitly stale history");
+        await CheckFlowForecast(check, settings, hub);
         const string runEvidence = """
             {"records":[],"runEvidence":{"state":"recorded","scope":"SELECTED_RUN_SEQUENCE_ONLY","storeId":"stored",
               "deviceId":"device-1","runId":"run-1","storedRowsInReceivedWindow":0,
@@ -123,6 +124,87 @@ static class RawAndCacheChecks
         finally { Directory.Delete(directory, true); }
     }
 
+    private static async Task CheckFlowForecast(Action<bool, string> check, GatewaySettings settings, IHubContext<DashboardHub> hub)
+    {
+        var observedAt = DateTimeOffset.UtcNow;
+        var stamp = observedAt.ToString("O");
+        const string sourceRun = "b8e088cc-712a-4b43-ae5a-9fc49b98ab6b";
+        var observations = JsonSerializer.SerializeToNode(WireValidation.Units.Select(pair => new
+        {
+            schemaVersion = Aegis.Contracts.Contract.Version, observationId = $"{sourceRun}:599:{pair.Key}",
+            deviceId = "device-1", signalKey = pair.Key, value = 1d, unit = pair.Value,
+            observedAtUtc = stamp, receivedAtUtc = stamp, quality = "GOOD", deviceStateVersion = 1, modeId = "PRODUCTION"
+        }).ToArray())!.AsArray();
+        JsonObject Input(string key) => observations.Single(row => row?["signalKey"]?.GetValue<string>() == key)!.AsObject();
+        var source = new SnapshotFactory { ObservationOverride = observations, SnapshotTime = observedAt };
+        var cache = new DashboardCache(settings, source, new(settings), hub);
+        async Task<JsonNode?> Refresh()
+        {
+            await cache.RefreshAsync(CancellationToken.None);
+            return cache.Latest.Devices[0].Diagnostics?["flowForecast"];
+        }
+        void Inactive(JsonNode? forecast, string name, string upstreamState = "CONNECTED") => check(cache.Latest.UpstreamState == upstreamState
+            && forecast?["state"]?.GetValue<string>() == "UNAVAILABLE"
+            && forecast["reason"]?.GetValue<string>() == "INACTIVE" && forecast["riskScore"] is null
+            && forecast["evidence"] is JsonArray { Count: 0 }, name);
+
+        check(await Refresh() is null, "legacy diagnostics omit optional shadow forecast");
+        var live = new JsonObject { ["schemaVersion"] = "flow-forecast-1", ["modelVersion"] = "flow-risk-logistic-v1",
+            ["mode"] = "SHADOW", ["state"] = "READY", ["observedAtUtc"] = stamp, ["riskScore"] = 0d, ["threshold"] = .55d,
+            ["evidence"] = new JsonArray(new JsonObject { ["featureId"] = "pressureDeltaKpa", ["value"] = -.5d,
+                ["unit"] = "kPa", ["contribution"] = -.75d }), ["reason"] = null };
+        source.FlowForecast = live;
+        check(JsonNode.DeepEquals(await Refresh(), live), "fresh coherent shadow forecast retains zero risk and signed evidence");
+        check(JsonSerializer.Serialize(cache.Latest.Inference).Contains("NOT_REGISTERED"), "shadow forecast does not activate generic inference");
+
+        var pressure = Input("supplyPressureKpa");
+        pressure["quality"] = "BAD";
+        Inactive(await Refresh(), "bad required signal masks READY forecast");
+        pressure["quality"] = "GOOD";
+        pressure["value"] = 2001d;
+        Inactive(await Refresh(), "out-of-contract input masks READY forecast");
+        pressure["value"] = 1d;
+        observations.Remove(pressure);
+        Inactive(await Refresh(), "missing required signal masks READY forecast");
+        observations.Add(pressure);
+        pressure["modeId"] = "MAINTENANCE";
+        Inactive(await Refresh(), "mixed operating modes mask READY forecast");
+        pressure["modeId"] = "PRODUCTION";
+        pressure["deviceStateVersion"] = 2;
+        Inactive(await Refresh(), "mixed device state versions mask READY forecast");
+        pressure["deviceStateVersion"] = 1;
+        pressure["receivedAtUtc"] = observedAt.AddMilliseconds(-1).ToString("O");
+        Inactive(await Refresh(), "mixed receipt timestamps mask READY forecast");
+        pressure["receivedAtUtc"] = stamp;
+        pressure["observationId"] = $"{sourceRun}:598:supplyPressureKpa";
+        Inactive(await Refresh(), "mixed batch sequences mask READY forecast");
+        pressure["observationId"] = $"{sourceRun}:599:supplyPressureKpa";
+        source.CommittedRun = "1d168303-b32f-4cb3-b840-b7b7d8a7df26";
+        Inactive(await Refresh(), "changed committed source run masks READY forecast");
+        source.CommittedRun = sourceRun;
+
+        live["observedAtUtc"] = observedAt.AddMilliseconds(-1).ToString("O");
+        Inactive(await Refresh(), "forecast must describe the exact observed frame");
+        live["observedAtUtc"] = stamp;
+        source.Stale = true;
+        Inactive(await Refresh(), "stale receipt masks READY forecast");
+        source.Stale = false;
+        source.InvalidCollection = true;
+        Inactive(await Refresh(), "invalid collection evidence masks READY forecast");
+        source.InvalidCollection = false;
+
+        live["evidence"]![0]!["unit"] = "L/min";
+        check(await Refresh() is null && cache.Latest.UpstreamState == "CONNECTED" && cache.Latest.Devices[0].Observations.Count == 8,
+            "malformed optional forecast does not hide legacy diagnostics or observations");
+        live["evidence"]![0]!["unit"] = "kPa";
+        check(JsonNode.DeepEquals(await Refresh(), live), "coherent forecast returns after isolated advisory failures");
+
+        source.UpstreamOffline = true;
+        Inactive(await Refresh(), "upstream outage removes a previously published shadow score", "UNAVAILABLE");
+        check(cache.Latest.UpstreamState == "UNAVAILABLE" && cache.Latest.Devices[0].Observations.Count == 8,
+            "upstream outage retains observation history");
+    }
+
     private static void Insert(SqliteConnection database, SqliteTransaction? transaction, string run, int sequence, DateTimeOffset at, double actual, bool expanded)
     {
         var signals = WireValidation.Units.Select(pair => new { signalKey = pair.Key, value = pair.Key switch
@@ -139,26 +221,30 @@ static class RawAndCacheChecks
 
 sealed class SnapshotFactory : IHttpClientFactory
 {
-    public bool Stale, BadUnit, BadDevice, InvalidCollection;
-    public JsonObject? EarlyWarning;
+    public bool Stale, BadUnit, BadDevice, InvalidCollection, UpstreamOffline;
+    public JsonObject? EarlyWarning, FlowForecast;
+    public JsonArray? ObservationOverride;
+    public DateTimeOffset? SnapshotTime;
+    public string CommittedRun = "b8e088cc-712a-4b43-ae5a-9fc49b98ab6b";
     public HttpClient CreateClient(string name) => new(new Handler(this));
     private sealed class Handler(SnapshotFactory owner) : HttpMessageHandler
     {
         protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
         {
-            var at = DateTimeOffset.UtcNow.AddSeconds(owner.Stale ? -4 : 0).ToString("O");
+            if (owner.UpstreamOffline) return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.ServiceUnavailable));
+            var at = (owner.SnapshotTime ?? DateTimeOffset.UtcNow).AddSeconds(owner.Stale ? -4 : 0).ToString("O");
             object result = request.RequestUri!.AbsolutePath switch
             {
                 "/v1/health" => new { mode = "EMULATORS" },
                 "/v1/devices" => new[] { new { deviceId = "device-1", readOnly = true, source = "SIMULATOR" } },
                 "/v1/connections" => new[] { new { deviceId = "device-1", state = "CONNECTED", lastReceivedAtUtc = at, lastSequence = 599, acceptedBatches = 600, rejectedBatches = 0, droppedBatches = 0, pollLatencyMs = .1, reasonCode = (string?)null } },
-                "/v1/ingestion" => new[] { new { deviceId = "device-1", equipmentId = "equipment-1", moduleId = "module-1", transport = "replay", archiveEnabled = true, signalCount = 512, acceptedSignalValues = 307200, archiveCommitMs = .1, latestAvailableSequence = 599, pendingBatches = 0, observedLagMs = 0, lastObservedAtUtc = at, lastCommittedRunId = "b8e088cc-712a-4b43-ae5a-9fc49b98ab6b", lastCommittedSequence = 599,
+                "/v1/ingestion" => new[] { new { deviceId = "device-1", equipmentId = "equipment-1", moduleId = "module-1", transport = "replay", archiveEnabled = true, signalCount = 512, acceptedSignalValues = 307200, archiveCommitMs = .1, latestAvailableSequence = 599, pendingBatches = 0, observedLagMs = 0, lastObservedAtUtc = at, lastCommittedRunId = owner.CommittedRun, lastCommittedSequence = 599,
                     collectionStatus = new { collectorMode = "ISOLATED", declaredOrigin = "SYNTHETIC", receiptProvenance = "ACCEPTED",
                         lastReceivedAtUtc = at, receivedAgeMs = 0, freshness = "CURRENT", validUntilUtc = DateTimeOffset.UtcNow.AddSeconds(3).ToString("O"),
                         lastCommittedAtUtc = at, pendingBatches = owner.InvalidCollection ? (object)true : 0, workerStatus = "RUNNING", workerReason = (string?)null } } },
                 "/v1/warnings" => Array.Empty<object>(),
-                "/v1/devices/device-1/diagnostics" => Diagnostics(owner.EarlyWarning),
-                "/v1/devices/device-1/observations" => WireValidation.Units.Select(pair => new { schemaVersion = Aegis.Contracts.Contract.Version,
+                "/v1/devices/device-1/diagnostics" => Diagnostics(owner.EarlyWarning, owner.FlowForecast),
+                "/v1/devices/device-1/observations" => (object?)owner.ObservationOverride ?? WireValidation.Units.Select(pair => new { schemaVersion = Aegis.Contracts.Contract.Version,
                     observationId = new string('a', 200), deviceId = owner.BadDevice ? "device-2" : "device-1", signalKey = pair.Key, value = 1d,
                     unit = owner.BadUnit ? "wrong" : pair.Value, observedAtUtc = at, receivedAtUtc = at, quality = "GOOD", deviceStateVersion = 1, modeId = "PRODUCTION" }).ToArray(),
                 _ => throw new InvalidOperationException("Unexpected upstream route.")
@@ -167,11 +253,12 @@ sealed class SnapshotFactory : IHttpClientFactory
             { Content = new StringContent(JsonSerializer.Serialize(result), Encoding.UTF8, "application/json") });
         }
 
-        private static JsonObject Diagnostics(JsonObject? earlyWarning)
+        private static JsonObject Diagnostics(JsonObject? earlyWarning, JsonObject? flowForecast)
         {
             var fields = new JsonObject { ["deviceId"] = "device-1", ["enabled"] = false, ["modelVersion"] = null,
                 ["evaluation"] = "INSUFFICIENT_DATA", ["sampleCount"] = 0, ["flowErrorEwmaLpm"] = null, ["issues"] = new JsonArray() };
             if (earlyWarning is not null) fields["earlyWarning"] = earlyWarning.DeepClone();
+            if (flowForecast is not null) fields["flowForecast"] = flowForecast.DeepClone();
             return fields;
         }
     }

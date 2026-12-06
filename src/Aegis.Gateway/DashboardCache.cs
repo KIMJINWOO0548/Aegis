@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using System.Text.Json.Nodes;
@@ -17,6 +18,18 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
     IHubContext<DashboardHub> hub, ProductWorkspace? workspace = null) : BackgroundService
 {
     private const int MaxWarningsPerDevice = 32;
+    private const string ForecastModelVersion = "flow-risk-logistic-v1";
+    private const string ForecastSchemaVersion = "flow-forecast-1";
+    private static readonly IReadOnlyDictionary<string, double> ForecastInputLimits = new Dictionary<string, double>(StringComparer.Ordinal)
+    {
+        ["actualFlowLpm"] = 100, ["setpointFlowLpm"] = 100, ["supplyPressureKpa"] = 2000,
+        ["valveCommandPct"] = 100, ["valveFeedbackPct"] = 100
+    };
+    private static readonly IReadOnlyDictionary<string, string> ForecastFeatureUnits = new Dictionary<string, string>(StringComparer.Ordinal)
+    {
+        ["currentErrorLpm"] = "L/min", ["errorSlopeLpmPerSecond"] = "L/min/s", ["meanAbsoluteErrorLpm"] = "L/min",
+        ["pressureDeltaKpa"] = "kPa", ["valveTrackingErrorPct"] = "%"
+    };
     private static readonly object Inference = new { state = "NOT_REGISTERED", message = "No validated ONNX model is registered." };
     private DashboardSnapshot _latest = Empty("CONFIGURATION_REQUIRED");
     private readonly SemaphoreSlim _refresh = new(1, 1);
@@ -91,6 +104,7 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                 var diagnostics = await GetAsync($"v1/devices/{Uri.EscapeDataString(id)}/diagnostics", deadline.Token);
                 if (WireValidation.String(diagnostics, "deviceId") != id) throw new InvalidDataException();
                 var earlyWarning = diagnostics["earlyWarning"];
+                var flowForecast = diagnostics["flowForecast"];
                 diagnostics = WireValidation.Project(diagnostics, ["deviceId", "enabled", "modelVersion", "evaluation", "sampleCount", "flowErrorEwmaLpm", "issues"]);
                 if (!Enum.GetNames<ObservationEvaluation>().Contains(WireValidation.String(diagnostics, "evaluation")) || diagnostics["sampleCount"]!.GetValue<long>() < 0) throw new InvalidDataException();
                 _ = diagnostics["enabled"]!.GetValue<bool>();
@@ -105,6 +119,7 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                     if (connection["pollLatencyMs"] is { } latency && latency.GetValue<double>() < 0) throw new InvalidDataException();
                 }
                 ingestions.TryGetValue(id, out var ingestion);
+                var collectionSupplied = ingestion?["collectionStatus"] is not null;
                 string? equipment = null, module = null;
                 if (ingestion is not null)
                 {
@@ -132,18 +147,24 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                     if (!CurrentTimestamp(observed, now) || !CurrentTimestamp(received, now))
                     { if (observation!["quality"]!.GetValue<string>() == "GOOD") observation["quality"] = "STALE"; if (connection?["state"]?.GetValue<string>() == "CONNECTED") connection["state"] = "STALE"; }
                 }
-                if (earlyWarning is not null)
+                if (earlyWarning is not null || flowForecast is not null)
                 {
                     var collection = ingestion?["collectionStatus"];
                     var sourceCurrent = mode == "EMULATORS" && connection?["state"]?.GetValue<string>() == "CONNECTED"
                         && connection["lastReceivedAtUtc"] is { } receipt && CurrentTimestamp(WireValidation.Timestamp(receipt.GetValue<string>()), now)
                         && (collection is null || collection["freshness"]?.GetValue<string>() == "CURRENT"
                             && WireValidation.Timestamp(WireValidation.String(collection, "validUntilUtc")) > now);
-                    var flowInputsCurrent = observations.Count(observation =>
-                        (observation?["signalKey"]?.GetValue<string>() is "actualFlowLpm" or "setpointFlowLpm")
-                        && observation["quality"]?.GetValue<string>() == "GOOD") == 2;
-                    if (ProjectEarlyWarning(earlyWarning, sourceCurrent, flowInputsCurrent, now) is { } warning)
-                        diagnostics["earlyWarning"] = warning;
+                    if (earlyWarning is not null)
+                    {
+                        var flowInputsCurrent = observations.Count(observation =>
+                            (observation?["signalKey"]?.GetValue<string>() is "actualFlowLpm" or "setpointFlowLpm")
+                            && observation["quality"]?.GetValue<string>() == "GOOD") == 2;
+                        if (ProjectEarlyWarning(earlyWarning, sourceCurrent, flowInputsCurrent, now) is { } warning)
+                            diagnostics["earlyWarning"] = warning;
+                    }
+                    if (flowForecast is not null && ProjectFlowForecast(flowForecast,
+                        sourceCurrent && (!collectionSupplied || collection is not null), observations, ingestion, now) is { } forecast)
+                        diagnostics["flowForecast"] = forecast;
                 }
                 var native = archive.Read(id, equipment, module, nativeAllowed: mode == "EMULATORS");
                 if (native.NativeFlow is { State: "READY" } flow
@@ -194,6 +215,8 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                     if (observation?["quality"]?.GetValue<string>() == "GOOD") observation["quality"] = "STALE";
                 if (device.Diagnostics?["earlyWarning"] is { } warning)
                     device.Diagnostics["earlyWarning"] = InactiveEarlyWarning(warning["observedAtUtc"]);
+                if (device.Diagnostics?["flowForecast"] is { } forecast)
+                    device.Diagnostics["flowForecast"] = InactiveFlowForecast(forecast["observedAtUtc"], forecast["threshold"]);
                 var unavailable = archive.Snapshot(device.DeviceId);
                 return device with { Review = unavailable ?? device.Review, EngineState = "UNAVAILABLE",
                     NativeFlow = device.NativeFlow is { } native
@@ -211,6 +234,92 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
         ["modelVersion"] = "flow-trend-v1", ["state"] = "UNAVAILABLE", ["observedAtUtc"] = stamp?.DeepClone(),
         ["sampleCount"] = 0, ["score"] = null, ["warning"] = false, ["reason"] = "INACTIVE", ["evidence"] = null
     };
+
+    private static JsonObject InactiveFlowForecast(JsonNode? stamp, JsonNode? threshold) => new()
+    {
+        ["schemaVersion"] = ForecastSchemaVersion, ["modelVersion"] = ForecastModelVersion, ["mode"] = "SHADOW",
+        ["state"] = "UNAVAILABLE", ["observedAtUtc"] = stamp?.DeepClone(), ["riskScore"] = null,
+        ["threshold"] = threshold?.DeepClone(), ["evidence"] = new JsonArray(), ["reason"] = "INACTIVE"
+    };
+
+    private static JsonObject? ProjectFlowForecast(JsonNode value, bool sourceCurrent, JsonArray observations,
+        JsonNode? ingestion, DateTimeOffset now)
+    {
+        try
+        {
+            if (value is not JsonObject forecast || forecast.Count != 9
+                || JsonText(forecast["schemaVersion"]) != ForecastSchemaVersion || JsonText(forecast["modelVersion"]) != ForecastModelVersion
+                || JsonText(forecast["mode"]) != "SHADOW" || JsonText(forecast["state"]) is not ("READY" or "WARMING" or "UNAVAILABLE")
+                || !forecast.TryGetPropertyValue("observedAtUtc", out var stamp) || !forecast.TryGetPropertyValue("riskScore", out var score)
+                || !forecast.TryGetPropertyValue("threshold", out var threshold) || !forecast.TryGetPropertyValue("reason", out var reason)
+                || forecast["evidence"] is not JsonArray evidence || threshold is not null && !ForecastRatio(threshold))
+                return null;
+
+            DateTimeOffset? observed = stamp is null ? null : WireValidation.Timestamp(JsonText(stamp) ?? string.Empty);
+            var ready = JsonText(forecast["state"]) == "READY";
+            if (ready)
+            {
+                if (observed is null || !ForecastRatio(score) || threshold is null || reason is not null || !ValidForecastEvidence(evidence))
+                    return null;
+                if (!CurrentForecastFrame(observations, observed.Value, ingestion))
+                    return InactiveFlowForecast(stamp, threshold);
+            }
+            else if (score is not null || evidence.Count != 0 || JsonText(reason) is not
+                ("WARMUP" or "INVALID_INPUT" or "INACTIVE" or "CONFIGURATION_INVALID" or "MODEL_UNAVAILABLE"
+                    or "MODEL_HASH_MISMATCH" or "MODEL_INVALID" or "SCORING_FAILED"))
+                return null;
+
+            return sourceCurrent && (observed is null || CurrentTimestamp(observed.Value, now))
+                ? (JsonObject)forecast.DeepClone() : InactiveFlowForecast(stamp, threshold);
+        }
+        catch (Exception error) when (error is InvalidDataException or ArgumentException)
+        {
+            return null;
+        }
+    }
+
+    private static bool ForecastRatio(JsonNode? value) => FiniteNumber(value, out var number) && number is >= 0 and <= 1;
+
+    private static bool ValidForecastEvidence(JsonArray evidence)
+    {
+        if (evidence.Count is < 1 or > 3) return false;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var item in evidence)
+        {
+            if (item is not JsonObject entry || entry.Count != 4 || JsonText(entry["featureId"]) is not { } id
+                || !ForecastFeatureUnits.TryGetValue(id, out var unit) || JsonText(entry["unit"]) != unit
+                || !seen.Add(id) || !FiniteNumber(entry["value"], out _) || !FiniteNumber(entry["contribution"], out _))
+                return false;
+        }
+        return true;
+    }
+
+    private static bool CurrentForecastFrame(JsonArray observations, DateTimeOffset forecastAt, JsonNode? ingestion)
+    {
+        (Guid Run, long Sequence, int Version, DateTimeOffset ReceivedAt)? frame = null;
+        var count = 0;
+        foreach (var node in observations)
+        {
+            if (node is not JsonObject row || JsonText(row["signalKey"]) is not { } key
+                || !ForecastInputLimits.TryGetValue(key, out var maximum)) continue;
+            var id = JsonText(row["observationId"])?.Split(':');
+            if (JsonText(row["modeId"]) != "PRODUCTION" || JsonText(row["quality"]) != "GOOD"
+                || !FiniteNumber(row["value"], out var number) || number < 0 || number > maximum
+                || WireValidation.Timestamp(WireValidation.String(row, "observedAtUtc")) != forecastAt
+                || id is not { Length: 3 } || id[2] != key || !Guid.TryParseExact(id[0], "D", out var run)
+                || !long.TryParse(id[1], NumberStyles.None, CultureInfo.InvariantCulture, out var sequence))
+                return false;
+            var input = (run, sequence, row["deviceStateVersion"]!.GetValue<int>(),
+                WireValidation.Timestamp(WireValidation.String(row, "receivedAtUtc")));
+            if (frame is { } expected && expected != input) return false;
+            frame = input;
+            count++;
+        }
+        if (count != ForecastInputLimits.Count || frame is not { } coherent) return false;
+        if (JsonText(ingestion?["lastCommittedRunId"]) is { } committed
+            && (!Guid.TryParse(committed, out var committedRun) || committedRun != coherent.Run)) return false;
+        return ingestion?["lastCommittedSequence"] is not { } cursor || coherent.Sequence >= cursor.GetValue<long>();
+    }
 
     private static JsonObject? ProjectEarlyWarning(JsonNode value, bool sourceCurrent, bool flowInputsCurrent, DateTimeOffset now)
     {

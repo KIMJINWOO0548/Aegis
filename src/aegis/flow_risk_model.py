@@ -37,7 +37,8 @@ _INPUTS = {
     "valveCommandPct": ("%", 100.0),
     "valveFeedbackPct": ("%", 100.0),
 }
-_MAX_MODEL_BYTES = 64 * 1024
+REQUIRED_SIGNAL_KEYS = tuple(_INPUTS)
+MAX_MODEL_BYTES = 64 * 1024
 _REQUIRED_MODEL_FIELDS = {
     "schemaVersion",
     "modelVersion",
@@ -109,6 +110,10 @@ class FlowRiskFeatures:
     def __init__(self):
         self._last_at: datetime | None = None
         self._samples: deque[_Frame] = deque(maxlen=MAX_SAMPLES)
+
+    @property
+    def has_samples(self) -> bool:
+        return bool(self._samples)
 
     def accept(
         self, rows: list[Observation], *, continuous: bool = True
@@ -210,7 +215,7 @@ class FlowRiskModel:
     @classmethod
     def from_json(cls, data: dict | str | bytes) -> "FlowRiskModel":
         if isinstance(data, (str, bytes)):
-            if len(data) > _MAX_MODEL_BYTES:
+            if len(data) > MAX_MODEL_BYTES:
                 raise ValueError("Risk model JSON exceeds its size limit.")
             data = json.loads(
                 data,
@@ -289,24 +294,28 @@ class FlowRiskModel:
     @classmethod
     def load(cls, path: Path | str) -> "FlowRiskModel":
         with Path(path).open("rb") as model:
-            return cls.from_json(model.read(_MAX_MODEL_BYTES + 1))
+            return cls.from_json(model.read(MAX_MODEL_BYTES + 1))
 
     def score(self, raw_tuple: tuple[float, ...]) -> float:
+        return self.score_with_contributions(raw_tuple)[0]
+
+    def score_with_contributions(
+        self, raw_tuple: tuple[float, ...]
+    ) -> tuple[float, tuple[float, ...]]:
         if not isinstance(raw_tuple, tuple) or len(raw_tuple) != len(FEATURES):
             raise ValueError("Risk score requires a complete feature tuple.")
         values = (
             _finite_number(raw, identifier)
             for raw, (identifier, _) in zip(raw_tuple, FEATURES, strict=True)
         )
-        terms = [self.intercept]
-        terms.extend(
+        terms = tuple(
             (value - item.mean) / item.scale * item.weight
             for value, item in zip(values, self._parameters, strict=True)
         )
-        logit = sum(terms)
+        logit = sum((self.intercept, *terms))
         if not isfinite(logit):
             raise ValueError("Risk model arithmetic exceeds its numeric range.")
         if logit >= 0:
-            return 1.0 / (1.0 + exp(-logit))
+            return 1.0 / (1.0 + exp(-logit)), terms
         odds = exp(logit)
-        return odds / (1.0 + odds)
+        return odds / (1.0 + odds), terms

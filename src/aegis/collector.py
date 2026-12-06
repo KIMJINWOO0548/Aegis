@@ -20,6 +20,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from aegis.contracts import (VERSION, DeviceHealth, ModeId, Number, Observation,
                              ObservationEvaluation, ObservationQuality, SignalKey, UtcTimestamp)
 from aegis.flow_early_warning import inactive_early_warning
+from aegis.flow_forecast import FORECAST_STALE_SECONDS, ShadowFlowForecast, configured_model
 from aegis.observability import make_event, write_event
 
 
@@ -251,6 +252,12 @@ class Collector:
         self._log_path = log_path
         self._trace = str(uuid4())
         self.logging_degraded = False
+        flow_sources = [source for source in sources if source.analysisProfile == "flow"]
+        forecast_settings = configured_model(environment) if flow_sources else None
+        self._forecasts = {
+            source.deviceId: ShadowFlowForecast(*forecast_settings)
+            for source in flow_sources
+        } if forecast_settings is not None else {}
         if evaluate:
             from aegis.evaluation import Evaluator
             self._evaluators = {source.deviceId: Evaluator(source.deviceId) for source in sources if source.analysisProfile == "flow"}
@@ -273,6 +280,8 @@ class Collector:
                                      received=datetime.fromisoformat(saved[1].replace("Z", "+00:00")))
                         self._states[index] = replace(self._states[index], state="DISCONNECTED",
                             reason="RESTORED_HISTORY", accepted=0, accepted_values=0, accepted_at=None)
+                        if (forecast := self._forecasts.get(source.deviceId)) is not None:
+                            forecast.unavailable()
                         self._cursors[index] = (str(snapshot.runId), snapshot.sequence)
             except BaseException:
                 await self._archive.close()
@@ -381,8 +390,11 @@ class Collector:
             state = self._states[index]
             self._states[index] = replace(state, latency_ms=round((time.perf_counter() - started) * 1000, 3))
         state = self._states[index]
-        if self._effective(state) != "CONNECTED" and source.deviceId in self._evaluators:
-            self._evaluators[source.deviceId].unavailable()
+        if self._effective(state) != "CONNECTED":
+            if source.deviceId in self._evaluators:
+                self._evaluators[source.deviceId].unavailable()
+            if (forecast := self._forecasts.get(source.deviceId)) is not None:
+                forecast.unavailable()
         if (state.state, state.reason) != (previous.state, previous.reason):
             if state.state in {"DISCONNECTED", "REJECTED"}:
                 self._event("STORAGE_WRITE_FAILED" if state.reason in {"ARCHIVE_UNAVAILABLE", "ARCHIVE_FULL"} else "POLL_TIMEOUT",
@@ -488,6 +500,13 @@ class Collector:
             signalKey=row.signalKey, value=row.value, unit=row.unit, observedAtUtc=snapshot.observedAtUtc,
             receivedAtUtc=now, quality=row.quality, deviceStateVersion=snapshot.deviceStateVersion, modeId=snapshot.modeId)
             for row in snapshot.signals if row.signalKey in SIGNAL_UNITS)
+        continuous = old is None or old.runId != snapshot.runId or snapshot.sequence == old.sequence + 1
+        if (forecast := self._forecasts.get(source.deviceId)) is not None:
+            age = (self._now() - snapshot.observedAtUtc).total_seconds()
+            if -1 <= age <= min(self.stale_after, FORECAST_STALE_SECONDS):
+                forecast.accept(list(rows), snapshot.runId, snapshot.observedAtUtc, continuous=continuous)
+            else:
+                forecast.unavailable()
         if source.deviceId in self._evaluators:
             evaluator = self._evaluators[source.deviceId]
             old_warnings = {warning.id: warning.state for warning in evaluator.warnings()} if self._log_path else {}
@@ -497,8 +516,7 @@ class Collector:
             if history and (self._now() - snapshot.observedAtUtc).total_seconds() > self.stale_after:
                 evaluator.unavailable()
             else:
-                evaluator.accept(list(rows), continuous=(old is None or old.runId != snapshot.runId
-                    or snapshot.sequence == old.sequence + 1))
+                evaluator.accept(list(rows), continuous=continuous)
             if self._log_path:
                 issues = evaluator.diagnostics()["issues"]
                 if issues != old_issues:
@@ -619,10 +637,13 @@ class Collector:
             if not current:
                 result.update(evaluation="UNAVAILABLE",
                               earlyWarning=inactive_early_warning(result["earlyWarning"]))
-            return result
-        return {"deviceId": device_id, "enabled": False, "modelVersion": None,
-            "evaluation": "INSUFFICIENT_DATA" if current else "UNAVAILABLE", "sampleCount": 0,
-            "flowErrorEwmaLpm": None, "issues": []}
+        else:
+            result = {"deviceId": device_id, "enabled": False, "modelVersion": None,
+                "evaluation": "INSUFFICIENT_DATA" if current else "UNAVAILABLE", "sampleCount": 0,
+                "flowErrorEwmaLpm": None, "issues": []}
+        if (forecast := self._forecasts.get(device_id)) is not None:
+            result["flowForecast"] = forecast.diagnostics(current=current, now=self._now())
+        return result
 
     def warnings(self):
         return [warning for evaluator in self._evaluators.values() for warning in evaluator.warnings()]

@@ -1,6 +1,6 @@
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {HubConnectionBuilder,LogLevel} from '@microsoft/signalr';
-import {appendHistory,interruptHistory,parseSnapshot,type Snapshot,type History} from './data';
+import {advanceForecastSources,appendHistory,emptyForecastSources,interruptHistory,parseSnapshot,type ForecastSources,type Snapshot,type History} from './data';
 import {readSession} from './session';
 import {appendPackets,type PacketBuffers} from './workbench-data';
 
@@ -8,11 +8,11 @@ const RATE_SAMPLE_MS=1000;
 const PING_SAMPLE_MS=5000;
 const PUBLISH_INTERVAL_MS=125;
 
-type DashboardView={snapshot:Snapshot|null;history:History;packets:PacketBuffers};
+type DashboardView={snapshot:Snapshot|null;history:History;packets:PacketBuffers;forecastSources:ForecastSources};
 
 export function useDashboard(){
  const [auth,setAuth]=useState<'checking'|'locked'|'ready'>('checking');const [error,setError]=useState<string|null>(null);const [transport,setTransport]=useState('연결 대기');const [connected,setConnected]=useState(false);const [now,setNow]=useState(Date.now());const [revision,setRevision]=useState(0);
- const [view,setView]=useState<DashboardView>({snapshot:null,history:{},packets:{}});
+ const [view,setView]=useState<DashboardView>({snapshot:null,history:{},packets:{},forecastSources:emptyForecastSources});
  const liveView=useRef(view);
  const liveHistoryListeners=useRef(new Set<() => void>());
  const publishedAt=useRef(-Infinity);
@@ -20,6 +20,7 @@ export function useDashboard(){
  const [signalRLatencyMs,setSignalRLatencyMs]=useState<number|null>(null);
  const [messagesPerSecond,setMessagesPerSecond]=useState(0);
  const [gatewayConnected,setGatewayConnected]=useState(false);
+ const [streamEpoch,setStreamEpoch]=useState(0);
  const latest=useRef(-Infinity);
  const clock=useRef({utc:Date.now(),tick:performance.now()});
  const readNow=useCallback(()=>{
@@ -54,7 +55,7 @@ export function useDashboard(){
  },[clearPublication,readNow]);
  const interruptLiveHistory=useCallback(()=>{
   const current=liveView.current;
-  liveView.current={...current,history:interruptHistory(current.history)};
+  liveView.current={...current,history:interruptHistory(current.history),forecastSources:emptyForecastSources};
   notifyLiveHistory();
   publish();
   publishedAt.current=-Infinity;
@@ -62,6 +63,7 @@ export function useDashboard(){
  const receive=useCallback((raw:unknown,floor:number)=>{
   let snapshot:Snapshot;
   try{snapshot=parseSnapshot(raw);}catch{
+   liveView.current={...liveView.current,forecastSources:emptyForecastSources};
    setError('데이터 형식을 확인할 수 없습니다. 마지막 수신 이력을 표시합니다.');
    setTransport('데이터 오류');
    return false;
@@ -70,7 +72,8 @@ export function useDashboard(){
   if(stamp<latest.current||stamp<=floor)return false;
   const current=liveView.current;
   latest.current=stamp;
-  liveView.current={snapshot,history:appendHistory(current.history,snapshot),packets:appendPackets(current.packets,snapshot)};
+  liveView.current={snapshot,history:appendHistory(current.history,snapshot),packets:appendPackets(current.packets,snapshot),
+   forecastSources:advanceForecastSources(current.forecastSources,snapshot,stamp)};
   notifyLiveHistory();
   const delay=PUBLISH_INTERVAL_MS-(performance.now()-publishedAt.current);
   if(delay<=0)publish();
@@ -100,6 +103,7 @@ export function useDashboard(){
   if(auth!=='ready')return;
   let active=true;
   setConnected(false);
+  setStreamEpoch(value=>value+1);
   setGatewayConnected(false);
   setSignalRLatencyMs(null);
   setMessagesPerSecond(0);
@@ -151,6 +155,7 @@ export function useDashboard(){
   const interrupt=(label:string)=>{
    generation++;streaming=false;floor=latest.current;
    setConnected(false);
+   setStreamEpoch(value=>value+1);
    setGatewayConnected(false);
    setSignalRLatencyMs(null);
    setMessagesPerSecond(0);
@@ -191,7 +196,7 @@ export function useDashboard(){
    setSessionUnavailable(false);setError(null);setAuth('ready');
   }finally{if(sessionRequest.current===controller)sessionRequest.current=null;}
  };
- return {auth,...view,getLiveHistory,subscribeLiveHistory,error,transport,connected,now,refresh,unlock,recheckSession,sessionUnavailable,
+ return {auth,...view,getLiveHistory,subscribeLiveHistory,error,transport,connected,streamEpoch,now,refresh,unlock,recheckSession,sessionUnavailable,
   signalRLatencyMs:auth==='ready'?signalRLatencyMs:null,
   messagesPerSecond:auth==='ready'?messagesPerSecond:0,
   gatewayConnected:auth==='ready'&&gatewayConnected};

@@ -91,3 +91,31 @@ $fixture = Join-Path $env:TEMP ("aegis-flow-risk-" + [guid]::NewGuid().ToString(
   --labels "$fixture/labels.json" --splits "$fixture/splits.json" `
   --model "$fixture/model.json" --report "$fixture/validation.json"
 ```
+
+## 3단계 SHADOW 실행
+
+Release 게이트웨이와 웹 UI를 빌드한 뒤 로컬 실행 환경에 승인된 모델 경로와 SHA-256을 함께 지정한다. 아래 구성은 2단계 합성 검증에 사용한 모델을 연다. 브라우저는 로컬 주소의 접속 화면에서 같은 터미널의 대시보드 토큰으로 접속한다. [대시보드 빌드와 실행](HYBRID_DASHBOARD.md)
+
+```powershell
+$env:AEGIS_FLOW_FORECAST_MODEL = (Resolve-Path docs/evidence/flow-risk-logistic-v1-model.json).Path
+$env:AEGIS_FLOW_FORECAST_SHA256 = '1703a1d22e4f78114a8a21ec057f40455251bb56dd7125ba6be04fabb02ccb5b'
+$env:AEGIS_DASHBOARD_TOKEN = [Convert]::ToHexString([Security.Cryptography.RandomNumberGenerator]::GetBytes(32))
+.venv\Scripts\python.exe scripts\run_hybrid_demo.py --headless --count 1 --signal-count 256 --scenario NORMAL --interval-ms 16 --seconds 120
+```
+
+인스펙터는 선택 모듈의 5초 위험 점수와 기여도 절댓값 상위 세 개의 관측값을 표시한다. 양의 기여는 점수를 높이고 음의 기여는 낮춘다. 점수의 시각은 근거 프레임의 관측 UTC다. 일시정지는 캡처 시각의 점수를 보여준다. 모듈이나 SignalR 연결이 끊기면 캡처된 점수도 지우며, 재연결 후 스트림을 재개해야 새 점수가 표시된다. 모델 경로와 SHA-256 환경변수를 지우고 재시작하면 SHADOW가 꺼진다. 롤백하려면 승인된 모델 경로와 체크섬을 함께 되돌린 뒤 재시작한다.
+
+### 3단계 실기 검증
+
+같은 Release 빌드에서 SHADOW만 껐다 켰다. 합성 모듈 1개가 256개 태그를 16ms 간격(62.5Hz)으로 생성했고, 게이트웨이는 기존 1Hz 주기로 SignalR 스냅샷을 전송했다. 수집이 안정된 뒤 Chrome 158의 1440×900 작업대에서 각 10초간 `requestAnimationFrame` 간격을 측정했다.
+
+| 측정 | 비활성 | SHADOW |
+| --- | ---: | ---: |
+| 브라우저 프레임률 | 60.00fps | 60.00fps |
+| 프레임 간격 p95 | 16.8ms | 16.8ms |
+| 25ms를 초과한 프레임 간격 | 0 | 0 |
+| 측정 중 수집 누락 및 거부 배치 | 0 / 0 | 0 / 0 |
+
+SHADOW에서 브라우저로 도착한 스냅샷 10개 중 9개가 `READY`였다. 점수가 표시된 상태에서 브라우저를 일시 정지하고 실제 합성 소스 프로세스를 중단하자 1.55초 후 점수가 지워졌다. 소스 복구 후에도 빈 상태가 유지됐고, 재개한 뒤 최신 점수가 표시됐다. 다시 일시 정지하고 Gateway 프로세스를 종료했을 때 점수는 96ms 후 지워졌다.
+
+별도 Lighthouse 13.6 데스크톱 측정에서는 8개 태그와 50ms 소스 간격을 사용했다. 초기 화면의 CLS는 0.0082였고, 성능과 접근성 점수는 각각 100이었다. 페이지 로드 제한 시간 경고가 기록되어 이 수치는 참고값으로 남긴다.

@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {appendHistory,collectionEvidence,formatValue,interruptHistory,isCurrent,observationCurrent,parseSnapshot,selectDevice,tagState,type Snapshot,type Device} from './data';
+import {advanceForecastSources,appendHistory,collectionEvidence,emptyForecastSources,formatValue,interruptHistory,isCurrent,observationCurrent,parseSnapshot,selectDevice,tagState,type FlowForecast,type Snapshot,type Device} from './data';
 const stamp='2026-10-22T00:00:00Z';
 const device:Device={deviceId:'d1',equipmentId:'eq',moduleId:'m1',connection:{state:'CONNECTED'},ingestion:null,observations:[{observationId:'o1',signalKey:'actualFlowLpm',value:10,unit:'L/min',quality:'GOOD',observedAtUtc:stamp}],diagnostics:null,warnings:[],review:null,engineState:'ARCHIVE_NOT_CONFIGURED',nativeSequence:null};
 const snapshot:Snapshot={schemaVersion:'dashboard-1',generatedAtUtc:stamp,upstreamState:'CONNECTED',sourceMode:'EMULATORS',message:null,devices:[device],inference:{state:'NOT_REGISTERED',message:'No model'}};
@@ -62,6 +62,63 @@ describe('honest bounded UI data',()=>{
    {...ready,evidence:{...evidence,horizonSeconds:Infinity}},{...ready,extra:true},
    {...warming,score:0},{...warming,warning:true},{...warming,reason:'UNKNOWN_CAUSE'},
   ])expect(()=>parseWarning(invalid)).toThrow('유량 조기 경보 형식 오류');
+ });
+ it('validates and bounds SHADOW forecasts without discarding legacy device data',()=>{
+  const ready={schemaVersion:'flow-forecast-1',modelVersion:'flow-risk-logistic-v1',mode:'SHADOW',state:'READY',
+   observedAtUtc:stamp,riskScore:0,threshold:0.65,reason:null,evidence:[
+    {featureId:'pressureDeltaKpa',value:-5,unit:'kPa',contribution:0.25},
+    {featureId:'currentErrorLpm',value:0,unit:'L/min',contribution:-0.5},
+   ]};
+  const warming={...ready,state:'WARMING',observedAtUtc:null,riskScore:null,threshold:0.65,evidence:[],reason:'WARMUP'};
+  const earlyWarning={modelVersion:'flow-trend-v1',state:'WARMING',observedAtUtc:null,sampleCount:0,
+   score:null,warning:false,reason:'WARMUP',evidence:null};
+  const diagnostics={evaluation:'NORMAL',enabled:true,issues:[],earlyWarning};
+  function parseForecast(flowForecast: unknown){
+   return parseSnapshot({...snapshot,devices:[{...device,diagnostics:{...diagnostics,flowForecast}}]}).devices[0];
+  }
+  expect(parseForecast(ready).diagnostics).toEqual({...diagnostics,flowForecast:ready});
+  expect(parseForecast(warming).diagnostics).toEqual({...diagnostics,flowForecast:warming});
+  for(const invalid of [null,{...ready,modelVersion:'unknown'},{...ready,mode:'ACTIVE'},
+   {...ready,observedAtUtc:null},{...ready,riskScore:NaN},{...ready,threshold:1.01},
+   {...ready,evidence:[]},{...ready,evidence:[ready.evidence[0],ready.evidence[0]]},
+   {...ready,evidence:[{...ready.evidence[0],unit:'bar'}]},
+   {...ready,evidence:[{...ready.evidence[0],contribution:Infinity}]},
+   {...warming,evidence:ready.evidence},{...warming,riskScore:0},{...warming,reason:null},
+  ]){
+   const parsed=parseForecast(invalid);
+   expect(parsed.diagnostics).toEqual(diagnostics);
+   expect(parsed.observations).toEqual(device.observations);
+  }
+ });
+ it('revokes only the captured SHADOW source that stopped before another ready snapshot',()=>{
+  const ready:FlowForecast={schemaVersion:'flow-forecast-1',modelVersion:'flow-risk-logistic-v1',mode:'SHADOW',
+   state:'READY',observedAtUtc:stamp,riskScore:0.34,threshold:0.6,reason:null,
+   evidence:[{featureId:'currentErrorLpm',value:0.1,unit:'L/min',contribution:0.3}]};
+  const source=(deviceId:string,run:number):Device=>({...device,deviceId,
+   observations:[{...device.observations[0],observationId:`00000000-0000-0000-0000-00000000000${run}:1:actualFlowLpm`}],
+   diagnostics:{evaluation:'NORMAL',enabled:true,issues:[],flowForecast:ready}});
+  const first=source('d1',1),other=source('d2',2),replacement=source('d1',3);
+  const connected={...snapshot,devices:[first,other]};
+  const now=Date.parse(stamp);
+  const captured=advanceForecastSources(emptyForecastSources,connected,now);
+  expect(captured.get('d1')).toBeDefined();
+  expect(advanceForecastSources(captured,connected,now).get('d1')).toBe(captured.get('d1'));
+
+  const sourceOffline={...connected,devices:[{...first,connection:{state:'DISCONNECTED'}},other]};
+  const interrupted=advanceForecastSources(captured,sourceOffline,now);
+  const recovered=advanceForecastSources(interrupted,connected,now);
+  expect(interrupted.has('d1')).toBe(false);
+  expect(recovered.get('d1')).toBeDefined();
+  expect(recovered.get('d1')).not.toBe(captured.get('d1'));
+  expect(recovered.get('d2')).toBe(captured.get('d2'));
+  expect(advanceForecastSources(captured,{...connected,devices:[replacement,other]},now).get('d1'))
+   .not.toBe(captured.get('d1'));
+
+  const invalid:FlowForecast={...ready,state:'UNAVAILABLE',riskScore:null,reason:'INVALID_INPUT',evidence:[]};
+  const withoutScore={...first,diagnostics:{evaluation:'NORMAL',enabled:true,issues:[],flowForecast:invalid}};
+  const blocked=advanceForecastSources(captured,{...connected,devices:[withoutScore,other]},now);
+  expect(advanceForecastSources(blocked,connected,now).get('d1')).not.toBe(captured.get('d1'));
+  expect(blocked.get('d2')).toBe(captured.get('d2'));
  });
  it('keeps device histories isolated even when observation IDs match',()=>{const other={...device,deviceId:'d2',observations:[{...device.observations[0],value:99}]};const h=appendHistory({}, {...snapshot,devices:[device,other]});expect(h.d1.actualFlowLpm[0].v).toBe(10);expect(h.d2.actualFlowLpm[0].v).toBe(99);expect(parseSnapshot({...snapshot,devices:[{...device,diagnostics:{enabled:true,evaluation:'INSUFFICIENT_DATA',issues:[{signalKey:'actualFlowLpm',reasonCode:'GAP',message:'수신 간격'}]}}]}).devices[0].diagnostics?.evaluation).toBe('INSUFFICIENT_DATA');});
  it('rejects unsupported schemas and unbounded or nonnumeric data',()=>{expect(parseSnapshot(snapshot)).toEqual(snapshot);expect(()=>parseSnapshot({...snapshot,schemaVersion:'bad'})).toThrow();expect(()=>parseSnapshot({...snapshot,devices:Array(65).fill(device)})).toThrow();expect(()=>parseSnapshot({...snapshot,devices:[{...device,observations:[{...device.observations[0],value:Infinity}]}]})).toThrow();});

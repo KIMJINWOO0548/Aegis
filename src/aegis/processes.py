@@ -10,6 +10,7 @@ import sys
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
@@ -23,6 +24,8 @@ from aegis.contracts import (DeviceHealth, Observation, ObservationEvaluation, O
                              UtcTimestamp,
                              VERSION, Warning, WarningTimeline)
 from aegis.flow_early_warning import FLOW_MODEL_VERSION, inactive_early_warning
+from aegis.flow_forecast import FEATURE_UNITS, FORECAST_SCHEMA_VERSION, FORECAST_STALE_SECONDS, inactive_forecast
+from aegis.flow_risk_model import MODEL_VERSION as FORECAST_MODEL_VERSION, REQUIRED_SIGNAL_KEYS, SUPPORTED_MODE_IDS
 from aegis.signal_review import FlowReview, unavailable_review
 
 
@@ -66,6 +69,78 @@ def _valid_early_warning(value):
     return (all(type(number) in (int, float) and -sys.float_info.max <= number <= sys.float_info.max
                 for number in evidence.values())
             and evidence["limitLpm"] > 0 and evidence["horizonSeconds"] > 0)
+
+
+def _valid_flow_forecast(value):
+    if not isinstance(value, dict) or set(value) != {
+        "schemaVersion", "modelVersion", "mode", "state", "observedAtUtc", "riskScore",
+        "threshold", "evidence", "reason",
+    }:
+        return False
+    stamp, threshold, score, evidence = (value[key] for key in ("observedAtUtc", "threshold", "riskScore", "evidence"))
+    if (
+        value["schemaVersion"] != FORECAST_SCHEMA_VERSION
+        or value["modelVersion"] != FORECAST_MODEL_VERSION
+        or value["mode"] != "SHADOW"
+        or value["state"] not in ("WARMING", "READY", "UNAVAILABLE")
+        or (threshold is not None and (not _finite_nonnegative(threshold) or threshold > 1))
+        or not isinstance(evidence, list)
+    ):
+        return False
+    if stamp is not None:
+        if not isinstance(stamp, str):
+            return False
+        try:
+            _UTC_TIMESTAMP.validate_python(stamp)
+        except (ValueError, OverflowError):
+            return False
+    if value["state"] != "READY":
+        return score is None and not evidence and value["reason"] is not None and _valid_reason(value["reason"])
+    if (stamp is None or threshold is None or value["reason"] is not None
+            or not _finite_nonnegative(score) or score > 1 or not 1 <= len(evidence) <= 3):
+        return False
+
+    seen = set()
+    for item in evidence:
+        if not isinstance(item, dict) or set(item) != {"featureId", "value", "unit", "contribution"}:
+            return False
+        feature = item["featureId"]
+        if (not isinstance(feature, str) or feature in seen or feature not in FEATURE_UNITS
+                or item["unit"] != FEATURE_UNITS[feature]
+                or any(type(item[key]) not in (int, float) or not -sys.float_info.max <= item[key] <= sys.float_info.max
+                       for key in ("value", "contribution"))):
+            return False
+        seen.add(feature)
+    return True
+
+
+def _forecast_matches_frame(forecast, connection, ingestion, observations):
+    if forecast["state"] != "READY":
+        return True
+    if (connection["state"] != "CONNECTED" or connection["lastSequence"] is None
+            or connection["lastReceivedAtUtc"] is None or ingestion["lastObservedAtUtc"] is None):
+        return False
+    observed = _UTC_TIMESTAMP.validate_python(forecast["observedAtUtc"])
+    if observed != _UTC_TIMESTAMP.validate_python(ingestion["lastObservedAtUtc"]):
+        return False
+    received = _UTC_TIMESTAMP.validate_python(connection["lastReceivedAtUtc"])
+    rows = [row for row in observations if row.signalKey in REQUIRED_SIGNAL_KEYS]
+    if len(rows) != len(REQUIRED_SIGNAL_KEYS):
+        return False
+    first = rows[0]
+    run_id = first.observationId.partition(":")[0]
+    sequence = connection["lastSequence"]
+    if first.modeId not in SUPPORTED_MODE_IDS or not _valid_uuid(run_id) or (ingestion["lastCommittedRunId"] is not None and (
+        run_id != ingestion["lastCommittedRunId"] or sequence != ingestion["lastCommittedSequence"]
+    )):
+        return False
+    return all(
+        row.observedAtUtc == observed and row.receivedAtUtc == received and row.quality == "GOOD"
+        and row.unit == SIGNAL_UNITS[row.signalKey]
+        and row.modeId == first.modeId and row.deviceStateVersion == first.deviceStateVersion
+        and row.observationId == f"{run_id}:{sequence}:{row.signalKey}"
+        for row in rows
+    )
 
 
 def _valid_identifier(value):
@@ -135,7 +210,7 @@ class WorkerFrame(BaseModel):
                 or set(self.ingestion) - {"collectionStatus"} != {"deviceId", "equipmentId", "moduleId", "transport", "archiveEnabled",
                 "signalCount", "acceptedSignalValues", "archiveCommitMs", "observedLagMs", "lastObservedAtUtc",
                 "lastCommittedRunId", "lastCommittedSequence", "latestAvailableSequence", "pendingBatches"}
-                or set(self.diagnostics) - {"earlyWarning"} != {"deviceId", "enabled", "modelVersion", "evaluation", "sampleCount",
+                or set(self.diagnostics) - {"earlyWarning", "flowForecast"} != {"deviceId", "enabled", "modelVersion", "evaluation", "sampleCount",
                 "flowErrorEwmaLpm", "issues"}):
             raise ValueError("Unexpected worker summary fields.")
         connection, ingestion, diagnostics = self.connection, self.ingestion, self.diagnostics
@@ -195,6 +270,10 @@ class WorkerFrame(BaseModel):
             raise ValueError("Invalid worker diagnostics metadata.")
         if "earlyWarning" in diagnostics and not _valid_early_warning(diagnostics["earlyWarning"]):
             raise ValueError("Invalid flow early warning metadata.")
+        if "flowForecast" in diagnostics:
+            forecast = diagnostics["flowForecast"]
+            if not _valid_flow_forecast(forecast) or not _forecast_matches_frame(forecast, connection, ingestion, self.observations):
+                diagnostics.pop("flowForecast")
         return self
 
 
@@ -609,6 +688,12 @@ class ProcessCollector:
             ).total_seconds() <= SUMMARY_STALE_SECONDS
             if not current or not fresh:
                 result["earlyWarning"] = inactive_early_warning(warning)
+        if (forecast := result.get("flowForecast")) is not None:
+            stamp = forecast["observedAtUtc"]
+            fresh = stamp is None or -1 <= (
+                datetime.now(UTC) - _UTC_TIMESTAMP.validate_python(stamp)
+            ).total_seconds() <= FORECAST_STALE_SECONDS
+            result["flowForecast"] = deepcopy(forecast if current and fresh else inactive_forecast(forecast))
         return result
 
     def warnings(self):

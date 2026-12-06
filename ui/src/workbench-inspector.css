@@ -124,7 +124,8 @@
   color: var(--text-secondary, #a1a1aa);
 }
 
-.wb-flow-alarm {
+.wb-flow-alarm,
+.wb-flow-threshold {
   text-align: right;
 }
 
@@ -132,6 +133,10 @@
   color: var(--status-warn, #f59e0b);
   font-size: 12px;
   font-weight: 650;
+}
+
+.wb-flow-threshold dd {
+  font-size: 14px;
 }
 
 .wb-flow-evidence {
@@ -144,6 +149,14 @@
   margin: 0;
   font-size: 11px;
   text-align: right;
+}
+
+.wb-flow-forecast-evidence dd small {
+  display: inline-block;
+  min-width: 5ch;
+  margin-left: 8px;
+  color: var(--text-secondary, #a1a1aa);
+  font-size: inherit;
 }
 
 .wb-inspector-muted,

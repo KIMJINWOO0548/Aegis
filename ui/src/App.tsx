@@ -209,7 +209,7 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
   const [selectedDevice,setSelectedDevice] = useState('');
   const [signal,setSignal] = useState('actualFlowLpm');
   const [selection,setSelection] = useState<{deviceId:string;row:PacketRow}>();
-  const [frozen,setFrozen] = useState<Pick<Dashboard,'snapshot'|'history'|'packets'|'now'> & {available:boolean}>();
+  const [frozen,setFrozen] = useState<Pick<Dashboard,'snapshot'|'history'|'packets'|'now'|'streamEpoch'|'forecastSources'> & {available:boolean}>();
   const [archive,setArchive] = useState<{signal?:string;incident?:IncidentArchiveTarget;returnView:View}>();
   const [lastIncident,setLastIncident] = useState<string>();
   const [mobileNav,setMobileNav] = useState(false);
@@ -220,8 +220,18 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
   const deviceId = device?.deviceId;
   const available = dashboard.connected && !dashboard.error;
   const warningAt = device?.diagnostics?.earlyWarning?.observedAtUtc;
-  const flowAvailable = isCurrent(snapshot,device,now,frozen?.available ?? available)
-    && (!warningAt || fresh(warningAt,now));
+  const snapshotCurrent = isCurrent(snapshot,device,now,frozen?.available ?? available);
+  const flowAvailable = snapshotCurrent && (!warningAt || fresh(warningAt,now));
+  const forecast = device?.diagnostics?.flowForecast;
+  const liveDevice = frozen && forecast ? dashboard.snapshot?.devices.find(item=>item.deviceId===deviceId) : device;
+  const liveForecast = liveDevice?.diagnostics?.flowForecast;
+  const capturedSource = deviceId && frozen?.forecastSources.get(deviceId);
+  const currentSource = deviceId && dashboard.forecastSources.get(deviceId);
+  const forecastAvailable = !!forecast && available && snapshotCurrent
+    && (forecast.state !== 'READY' || fresh(forecast.observedAtUtc,now))
+    && (!frozen || (frozen.streamEpoch===dashboard.streamEpoch && dashboard.snapshot?.upstreamState==='CONNECTED'
+      && liveDevice?.connection?.state==='CONNECTED' && liveForecast?.modelVersion===forecast.modelVersion
+      && (forecast.state!=='READY' || (!!capturedSource && capturedSource===currentSource))));
   const received = deviceId ? packets[deviceId] ?? emptyPackets : emptyPackets;
   const {rows,pending,showLatest} = usePacketWindow(deviceId,received);
   const pinned = selection?.deviceId === device?.deviceId ? selection?.row : undefined;
@@ -284,7 +294,8 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
     show('archive');
   }
   function toggleLive() {
-    setFrozen(frozen ? undefined : {snapshot,history:getLiveHistory(),packets,now,available});
+    setFrozen(frozen ? undefined : {snapshot,history:getLiveHistory(),packets,now,available,
+      streamEpoch:dashboard.streamEpoch,forecastSources:dashboard.forecastSources});
   }
 
   return <div className="worksheet-shell workbench-shell">
@@ -408,7 +419,8 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
         </div>}
       </main>
       {view === 'signals' && <WorkbenchInspector device={device} observation={selected?.observation}
-        evidence={inspected} inference={snapshot?.inference} flowAvailable={flowAvailable} flowPaused={!!frozen}/>}
+        evidence={inspected} inference={snapshot?.inference} flowAvailable={flowAvailable}
+        forecastAvailable={forecastAvailable} flowPaused={!!frozen}/>}
     </div>
 
     <footer className="wb-status" aria-label="Runtime status">

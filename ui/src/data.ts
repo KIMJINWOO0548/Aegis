@@ -35,7 +35,22 @@ export type FlowEarlyWarning = {modelVersion:'flow-trend-v1';sampleCount:number}
   | {state:'READY';observedAtUtc:string;score:number;warning:boolean;reason:null;evidence:FlowEarlyWarningEvidence}
   | {state:'WARMING'|'UNAVAILABLE';observedAtUtc:string|null;score:null;warning:false;reason:FlowEarlyWarningReason|null;evidence:null}
 );
-export interface Device {deviceId:string;equipmentId:string|null;moduleId:string|null;connection:{state:string;lastReceivedAtUtc?:string;acceptedBatches?:number;rejectedBatches?:number;droppedBatches?:number;droppedPackets?:number;reasonCode?:string;pollLatencyMs?:number}|null;ingestion:{archiveEnabled:boolean;lastCommittedSequence:number|null;lastObservedAtUtc:string|null;pendingBatches:number|null;observedLagMs:number|null;acceptedSignalValues?:number;collectionStatus?:CollectionStatus}|null;observations:Observation[];diagnostics:{evaluation:string;enabled:boolean;issues:{signalKey:string;reasonCode:string;message:string}[];earlyWarning?:FlowEarlyWarning}|null;warnings:{id:string;state:string;createdAtUtc:string}[];review:Review|null;engineState:string;nativeSequence:number|null;nativeFlow?:NativeFlowEvidence|null}
+export const flowForecastFeatures = {
+  currentErrorLpm:{unit:'L/min',label:'현재 유량 편차'},
+  errorSlopeLpmPerSecond:{unit:'L/min/s',label:'편차 변화율'},
+  meanAbsoluteErrorLpm:{unit:'L/min',label:'평균 절대 편차'},
+  pressureDeltaKpa:{unit:'kPa',label:'공급 압력 변화'},
+  valveTrackingErrorPct:{unit:'%',label:'밸브 추종 편차'},
+} as const;
+const flowForecastReasons = ['WARMUP','INVALID_INPUT','INACTIVE','CONFIGURATION_INVALID',
+  'MODEL_UNAVAILABLE','MODEL_HASH_MISMATCH','MODEL_INVALID','SCORING_FAILED'] as const;
+export type FlowForecastReason = typeof flowForecastReasons[number];
+type FlowForecastEvidence = {featureId:keyof typeof flowForecastFeatures;value:number;unit:string;contribution:number};
+export type FlowForecast = {schemaVersion:'flow-forecast-1';modelVersion:'flow-risk-logistic-v1';mode:'SHADOW'} & (
+  | {state:'READY';observedAtUtc:string;riskScore:number;threshold:number;reason:null;evidence:FlowForecastEvidence[]}
+  | {state:'WARMING'|'UNAVAILABLE';observedAtUtc:string|null;riskScore:null;threshold?:number|null;reason:FlowForecastReason;evidence:[]}
+);
+export interface Device {deviceId:string;equipmentId:string|null;moduleId:string|null;connection:{state:string;lastReceivedAtUtc?:string;acceptedBatches?:number;rejectedBatches?:number;droppedBatches?:number;droppedPackets?:number;reasonCode?:string;pollLatencyMs?:number}|null;ingestion:{archiveEnabled:boolean;lastCommittedSequence:number|null;lastObservedAtUtc:string|null;pendingBatches:number|null;observedLagMs:number|null;acceptedSignalValues?:number;collectionStatus?:CollectionStatus}|null;observations:Observation[];diagnostics:{evaluation:string;enabled:boolean;issues:{signalKey:string;reasonCode:string;message:string}[];earlyWarning?:FlowEarlyWarning;flowForecast?:FlowForecast}|null;warnings:{id:string;state:string;createdAtUtc:string}[];review:Review|null;engineState:string;nativeSequence:number|null;nativeFlow?:NativeFlowEvidence|null}
 export interface InferenceStatus {
   state:'NOT_REGISTERED'|'ACTIVE';
   message:string;
@@ -67,6 +82,27 @@ function validFlowEarlyWarning(value:unknown):value is FlowEarlyWarning {
   }
   return (value.state==='WARMING'||value.state==='UNAVAILABLE')&&value.score===null&&value.evidence===null&&value.warning===false&&
     nullable(value.reason,reason=>reason==='WARMUP'||reason==='INVALID_INPUT'||reason==='DISCONTINUITY'||reason==='INACTIVE');
+}
+
+function validFlowForecast(value:unknown):value is FlowForecast {
+  if(!record(value)||value.schemaVersion!=='flow-forecast-1'||value.modelVersion!=='flow-risk-logistic-v1'||value.mode!=='SHADOW'||
+    !Array.isArray(value.evidence)||!nullable(value.observedAtUtc,timestamp)||
+    Object.keys(value).some(key=>!['schemaVersion','modelVersion','mode','state','observedAtUtc','riskScore','threshold','reason','evidence'].includes(key)))return false;
+  if(value.state!=='READY'){
+    return (value.state==='WARMING'||value.state==='UNAVAILABLE')&&value.riskScore===null&&value.evidence.length===0&&
+      (value.threshold===undefined||nullable(value.threshold,ratio))&&flowForecastReasons.includes(value.reason as FlowForecastReason);
+  }
+  if(!timestamp(value.observedAtUtc)||!ratio(value.riskScore)||!ratio(value.threshold)||value.reason!==null||
+    value.evidence.length<1||value.evidence.length>3)return false;
+  const seen = new Set<string>();
+  return value.evidence.every(item=>{
+    if(!record(item)||Object.keys(item).length!==4||typeof item.featureId!=='string'||
+      !Object.hasOwn(flowForecastFeatures,item.featureId)||seen.has(item.featureId)||
+      item.unit!==flowForecastFeatures[item.featureId as keyof typeof flowForecastFeatures].unit||
+      !number(item.value)||!number(item.contribution))return false;
+    seen.add(item.featureId);
+    return true;
+  });
 }
 
 function validInference(value:unknown):value is InferenceStatus {
@@ -141,8 +177,16 @@ export function parseSnapshot(value:unknown):Snapshot {
     if(d.warnings.some(w=>!record(w)||!text(w.id)||!text(w.state)||!timestamp(w.createdAtUtc)))throw Error('경고 형식 오류');
     if(d.review!==null&&(!record(d.review)||d.review.algorithmVersion!=='flow-review-dotnet-dev-1'||!text(d.review.state)||!nullable(d.review.observedAtUtc,timestamp)||!nullable(d.review.rawErrorLpm,number)||!nullable(d.review.trendErrorLpm,number)||!nullable(d.review.contextReason,text)||!count(d.review.eventCount)||!count(d.review.omittedEventCount)||!Array.isArray(d.review.events)||d.review.events.length>32||d.review.events.some(e=>!record(e)||e.disposition!=='UNRESOLVED'||!count(e.eventId)||!timestamp(e.startAtUtc)||!timestamp(e.lastAtUtc)||!number(e.peakDeviationLpm)||!count(e.sampleCount)||!nullable(e.endReason,text)||!Array.isArray(e.relatedSignalKeys)||e.relatedSignalKeys.length>8||e.relatedSignalKeys.some(k=>typeof k!=='string'||!Object.hasOwn(units,k))))) throw Error('검토 근거 형식을 확인할 수 없습니다.');
   }
-  return {...value,devices:value.devices.map((device:Record<string,unknown>)=>
-    'nativeFlow' in device?{...device,nativeFlow:parseNativeFlow(device.nativeFlow)}:device)} as unknown as Snapshot;
+  const devices = value.devices.map((device:Record<string,unknown>)=>{
+    const projected = 'nativeFlow' in device ? {...device,nativeFlow:parseNativeFlow(device.nativeFlow)} : device;
+    const diagnostics = device.diagnostics;
+    if(record(diagnostics)&&'flowForecast' in diagnostics&&!validFlowForecast(diagnostics.flowForecast)){
+      const {flowForecast: _unsupported, ...legacyDiagnostics} = diagnostics;
+      return {...projected,diagnostics:legacyDiagnostics};
+    }
+    return projected;
+  });
+  return {...value,devices} as unknown as Snapshot;
 }
 export const signalLabels:Record<string,string>={setpointFlowLpm:'설정 유량',actualFlowLpm:'실측 유량',supplyPressureKpa:'공급 압력',valveCommandPct:'밸브 명령',valveFeedbackPct:'밸브 피드백',motorCurrentAmp:'모터 전류',temperatureC:'온도',cycleCount:'사이클 수'};
 export const fresh=(stamp:string,now:number)=>now-Date.parse(stamp)<3000&&now-Date.parse(stamp)>=-1000;
@@ -162,6 +206,24 @@ export function collectionEvidence(snapshot:Snapshot|null,device:Device|undefine
 export function isCurrent(snapshot:Snapshot|null,device:Device|undefined,now=Date.now(),transport=true):boolean {
   return connectedSnapshot(snapshot,now,transport)&&device?.connection?.state==='CONNECTED'&&
     (!device.ingestion?.collectionStatus||collectionEvidence(snapshot,device,now,transport)?.freshness==='CURRENT');
+}
+type ForecastSource = {runId:string|undefined};
+export type ForecastSources = ReadonlyMap<string,ForecastSource>;
+export const emptyForecastSources:ForecastSources = new Map();
+const forecastSourceId = /^([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}):\d+:actualFlowLpm$/i;
+
+export function advanceForecastSources(previous:ForecastSources,snapshot:Snapshot,stamp:number):ForecastSources {
+  let sources:Map<string,ForecastSource>|undefined;
+  for(const device of snapshot.devices){
+    const forecast = device.diagnostics?.flowForecast;
+    if(forecast?.state!=='READY'||!fresh(forecast.observedAtUtc,stamp)||!isCurrent(snapshot,device,stamp))continue;
+    const observation = device.observations.find(item=>item.signalKey==='actualFlowLpm');
+    const runId = observation && forecastSourceId.exec(observation.observationId)?.[1].toLowerCase();
+    const source = previous.get(device.deviceId);
+    sources ??= new Map();
+    sources.set(device.deviceId,source&&source.runId===runId ? source : {runId});
+  }
+  return sources ?? emptyForecastSources;
 }
 export function observationCurrent(snapshot:Snapshot|null,device:Device|undefined,o:Observation,now=Date.now(),transport=true):boolean{return isCurrent(snapshot,device,now,transport)&&o.quality==='GOOD'&&o.value!==null&&fresh(o.observedAtUtc,now);}
 export function tagState(snapshot:Snapshot|null,device:Device|undefined,observation:Observation|undefined,now:number,transport:boolean):

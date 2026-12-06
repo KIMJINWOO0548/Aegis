@@ -1,7 +1,7 @@
 import {memo, useState, type KeyboardEvent} from 'react';
 import {Activity, ChevronLeft, ChevronRight, Fingerprint} from 'lucide-react';
 import {Tabs} from 'radix-ui';
-import {formatValue, signalLabels, type Device, type FlowEarlyWarning, type FlowEarlyWarningReason, type InferenceStatus, type Observation} from './data';
+import {flowForecastFeatures, formatValue, signalLabels, type Device, type FlowEarlyWarning, type FlowEarlyWarningReason, type FlowForecast, type FlowForecastReason, type InferenceStatus, type Observation} from './data';
 import './workbench-inspector.css';
 
 type Evidence = {
@@ -18,6 +18,7 @@ type InspectorProps = {
   inference?: InferenceStatus;
   evidence?: Evidence;
   flowAvailable?: boolean;
+  forecastAvailable?: boolean;
   flowPaused?: boolean;
 };
 
@@ -34,6 +35,59 @@ const flowReasonText: Record<FlowEarlyWarningReason, string> = {
   DISCONTINUITY: '수신이 끊겼거나 운전 설정·상태가 바뀌어 유량 추세를 다시 계산합니다.',
   INACTIVE: '현재 유량 추세 분석을 사용할 수 없습니다.',
 };
+
+const forecastReasonText: Record<FlowForecastReason, string> = {
+  WARMUP: '예측에 필요한 유량 표본을 모으고 있습니다.',
+  INVALID_INPUT: '관측 태그의 값과 품질을 확인하세요.',
+  INACTIVE: '현재 관측에서는 위험을 판단할 수 없습니다.',
+  CONFIGURATION_INVALID: '승인된 모델의 설정을 확인하세요.',
+  MODEL_UNAVAILABLE: '승인된 모델 파일을 읽을 수 없습니다.',
+  MODEL_HASH_MISMATCH: '승인된 모델 체크섬 검증에 실패했습니다.',
+  MODEL_INVALID: '승인된 모델의 파일 형식과 입력 범위를 확인하세요.',
+  SCORING_FAILED: '위험 점수 계산에 실패했습니다.',
+};
+
+function FlowForecastPanel({forecast, moduleName, available, paused}: {
+  forecast: FlowForecast;
+  moduleName: string;
+  available: boolean;
+  paused: boolean;
+}) {
+  const ready = available && forecast.state === 'READY' ? forecast : undefined;
+  const reason = available && forecast.reason ? forecastReasonText[forecast.reason]
+    : '현재 유량 관측에서 예측 점수를 기다리고 있습니다.';
+  return <section className="wb-flow-advisory wb-flow-forecast" aria-labelledby="wb-flow-forecast-heading"
+    lang="ko" data-state={available ? forecast.state : 'UNAVAILABLE'}>
+    <header className="wb-flow-heading">
+      <h3 id="wb-flow-forecast-heading">유량 위험 예측</h3>
+      <span className="wb-flow-calculation">SHADOW · 검증 중</span>
+    </header>
+    <p className="wb-flow-context">
+      <span title={moduleName}>모듈 {moduleName}</span>
+      {ready && <time dateTime={ready.observedAtUtc} title={ready.observedAtUtc}>
+        {new Date(ready.observedAtUtc).toISOString().slice(11, 19)} UTC
+      </time>}
+    </p>
+    <p className="wb-flow-context">
+      <span className="wb-mono">{forecast.modelVersion}</span>
+      {paused && <span className="wb-flow-paused">일시 정지</span>}
+    </p>
+    <dl className="wb-flow-score">
+      <div><dt><span className="wb-mono">5</span>초 위험 점수</dt><dd><strong>{ready?.riskScore.toFixed(2) ?? '—'}</strong>
+        {ready && <small> / 1</small>}</dd></div>
+      {ready && <div className="wb-flow-threshold"><dt>검증 기준</dt><dd className="wb-mono">{ready.threshold.toFixed(2)}</dd></div>}
+    </dl>
+    {ready ? <>
+      <h4 className="wb-inspector-subheading">관측 근거 · 로그 오즈 기여도</h4>
+      <dl className="wb-flow-evidence wb-flow-forecast-evidence">
+        {ready.evidence.map(item=><div key={item.featureId}>
+          <dt>{flowForecastFeatures[item.featureId].label}</dt>
+          <dd>{formatValue(item.value)} {item.unit}<small>{item.contribution>0 ? '+' : ''}{formatValue(item.contribution)}</small></dd>
+        </div>)}
+      </dl>
+    </> : <p className="wb-inspector-muted">{reason}</p>}
+  </section>;
+}
 
 function FlowWarning({advisory, moduleName, available, paused}: {
   advisory: FlowEarlyWarning;
@@ -75,7 +129,7 @@ function FlowWarning({advisory, moduleName, available, paused}: {
   </section>;
 }
 
-function Diagnosis({device, observation, inference, flowAvailable = false, flowPaused = false}: Omit<InspectorProps, 'evidence'>) {
+function Diagnosis({device, observation, inference, flowAvailable = false, forecastAvailable = false, flowPaused = false}: Omit<InspectorProps, 'evidence'>) {
   const diagnosis = inference?.state === 'ACTIVE' ? inference.diagnosis : undefined;
   const attributions = [...(diagnosis?.attribution ?? [])].sort((a, b) => b.importance - a.importance).slice(0, 4);
   const issue = device?.diagnostics?.issues.find(item => item.signalKey === observation?.signalKey);
@@ -90,6 +144,8 @@ function Diagnosis({device, observation, inference, flowAvailable = false, flowP
       <h2 id="wb-ml-heading">ML Diagnostics</h2>
     </header>
     <div className="wb-inspector-body">
+      {device?.diagnostics?.flowForecast && <FlowForecastPanel forecast={device.diagnostics.flowForecast}
+        moduleName={device.moduleId ?? device.deviceId} available={forecastAvailable} paused={flowPaused}/>}
       {device?.diagnostics?.earlyWarning && <FlowWarning advisory={device.diagnostics.earlyWarning}
         moduleName={device.moduleId ?? device.deviceId} available={flowAvailable} paused={flowPaused}/>}
       <h3 className="wb-inspector-subheading">Feature Attribution</h3>
@@ -206,14 +262,14 @@ function HashChain({evidence}: {evidence?: Evidence}) {
   </>;
 }
 
-export default memo(function WorkbenchInspector({device, observation, inference, evidence, flowAvailable, flowPaused}: InspectorProps) {
+export default memo(function WorkbenchInspector({device, observation, inference, evidence, flowAvailable, forecastAvailable, flowPaused}: InspectorProps) {
   const hexKey = observation
     ? `${device?.deviceId}/${observation.signalKey}/${observation.observationId}/${observation.observedAtUtc}`
     : evidence?.source;
 
   return <aside className="wb-inspector" id="wb-packet-inspector" aria-label="Packet inspector" lang="en">
     <Diagnosis device={device} observation={observation} inference={inference}
-      flowAvailable={flowAvailable} flowPaused={flowPaused}/>
+      flowAvailable={flowAvailable} forecastAvailable={forecastAvailable} flowPaused={flowPaused}/>
     <section className="wb-inspector-section" aria-labelledby="wb-evidence-heading">
       <header className="wb-inspector-heading">
         <Fingerprint size={15} aria-hidden="true"/>
