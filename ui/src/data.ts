@@ -50,7 +50,30 @@ export type FlowForecast = {schemaVersion:'flow-forecast-1';modelVersion:'flow-r
   | {state:'READY';observedAtUtc:string;riskScore:number;threshold:number;reason:null;evidence:FlowForecastEvidence[]}
   | {state:'WARMING'|'UNAVAILABLE';observedAtUtc:string|null;riskScore:null;threshold?:number|null;reason:FlowForecastReason;evidence:[]}
 );
-export interface Device {deviceId:string;equipmentId:string|null;moduleId:string|null;connection:{state:string;lastReceivedAtUtc?:string;acceptedBatches?:number;rejectedBatches?:number;droppedBatches?:number;droppedPackets?:number;reasonCode?:string;pollLatencyMs?:number}|null;ingestion:{archiveEnabled:boolean;lastCommittedSequence:number|null;lastObservedAtUtc:string|null;pendingBatches:number|null;observedLagMs:number|null;acceptedSignalValues?:number;collectionStatus?:CollectionStatus}|null;observations:Observation[];diagnostics:{evaluation:string;enabled:boolean;issues:{signalKey:string;reasonCode:string;message:string}[];earlyWarning?:FlowEarlyWarning;flowForecast?:FlowForecast}|null;warnings:{id:string;state:string;createdAtUtc:string}[];review:Review|null;engineState:string;nativeSequence:number|null;nativeFlow?:NativeFlowEvidence|null}
+export const equipmentFaults = ['VALVE_TRACKING_FAULT','SUPPLY_PRESSURE_FAULT','SENSOR_FAULT',
+  'DOWNSTREAM_LOAD_CHANGE','NORMAL_SETPOINT_TRANSIENT','NORMAL_STEADY','UNRESOLVED'] as const;
+export const equipmentFeatures = {
+  flowErrorLpm:{label:'유량 편차',unit:'L/min'},flowDeltaLpm:{label:'유량 변화',unit:'L/min'},
+  pressureDeltaKpa:{label:'공급 압력 변화',unit:'kPa'},valveCommandDeltaPct:{label:'밸브 명령 변화',unit:'%'},
+  valveTrackingErrorPct:{label:'밸브 추종 편차',unit:'%'},setpointDeltaLpm:{label:'설정 유량 변화',unit:'L/min'},
+  badMeasurementCount:{label:'품질 이상 신호 수',unit:'count'},
+} as const;
+export const shadowInspectionKinds = ['INSPECT_VALVE','INSPECT_SUPPLY','VERIFY_SENSOR','CHECK_LOAD'] as const;
+const equipmentReasons = ['WARMUP','DISCONTINUITY','INACTIVE','INVALID_FRAME','MISSING_INPUT','SIGNAL_QUALITY',
+  'UNAPPROVED_SETPOINT','INSUFFICIENT_EXCITATION','AMBIGUOUS'] as const;
+type EquipmentFrameRef = {deviceId:string;runId:string;sequence:string;deviceStateVersion:number;modeId:string;observedAtUtc:string};
+type EquipmentEvidence = {featureId:keyof typeof equipmentFeatures;value:number;unit:string};
+export type EquipmentDiagnosis = {schemaVersion:'equipment-diagnosis-1';diagnosisId:string;modelVersion:'equipment-rca-rules-v1';
+  featureSchemaVersion:'equipment-rca-features-1';frameRef:EquipmentFrameRef;faultConfidence:null} & (
+  | {state:'READY';faultClass:typeof equipmentFaults[number];evidence:EquipmentEvidence[];reason:string|null;validUntilUtc:string}
+  | {state:'WARMING'|'UNAVAILABLE';faultClass:null;evidence:[];reason:string;validUntilUtc:null}
+);
+export type ControlAdvisory = {schemaVersion:'control-advisory-1';mode:'SHADOW';policyVersion:'equipment-guardrails-v1';
+  diagnosisRef:string;frameRef:EquipmentFrameRef;expectedEffect:null;evidence:[];validUntilUtc:string} & (
+  | {state:'EVALUATION_ONLY';proposalId:string;action:{kind:typeof shadowInspectionKinds[number];procedureId:string};reason:'REVIEW_ONLY'}
+  | {state:'NO_ACTION'|'BLOCKED';proposalId:null;action:null;reason:'NORMAL_OPERATION'|'INSUFFICIENT_EVIDENCE'}
+);
+export interface Device {deviceId:string;equipmentId:string|null;moduleId:string|null;connection:{state:string;lastReceivedAtUtc?:string;acceptedBatches?:number;rejectedBatches?:number;droppedBatches?:number;droppedPackets?:number;reasonCode?:string;pollLatencyMs?:number}|null;ingestion:{archiveEnabled:boolean;lastCommittedSequence:number|null;lastObservedAtUtc:string|null;pendingBatches:number|null;observedLagMs:number|null;acceptedSignalValues?:number;collectionStatus?:CollectionStatus}|null;observations:Observation[];diagnostics:{evaluation:string;enabled:boolean;issues:{signalKey:string;reasonCode:string;message:string}[];earlyWarning?:FlowEarlyWarning;flowForecast?:FlowForecast;equipmentDiagnosis?:EquipmentDiagnosis;controlAdvisory?:ControlAdvisory}|null;warnings:{id:string;state:string;createdAtUtc:string}[];review:Review|null;engineState:string;nativeSequence:number|null;nativeFlow?:NativeFlowEvidence|null}
 export interface InferenceStatus {
   state:'NOT_REGISTERED'|'ACTIVE';
   message:string;
@@ -69,6 +92,71 @@ const number=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
 const count=(v:unknown)=>number(v)&&Number.isSafeInteger(v)&&Number(v)>=0;
 const ratio=(v:unknown)=>number(v)&&v>=0&&v<=1;
 const hash=(v:unknown)=>typeof v==='string'&&/^[a-f0-9]{64}$/i.test(v);
+
+const equipmentStamp=(v:unknown):v is string=>timestamp(v)&&v.length<=64&&/(?:Z|[+-]00:00)$/.test(v);
+const equipmentSequence=(v:unknown)=>typeof v==='string'&&/^(?:0|[1-9][0-9]{0,18})$/.test(v)
+  &&(v.length<19||v<='9223372036854775807');
+const sameStamp=(a:unknown,b:string)=>timestamp(a)&&Date.parse(a)===Date.parse(b);
+
+function equipmentFrame(value:unknown):value is EquipmentFrameRef {
+  return record(value)&&Object.keys(value).length===6&&identity(value.deviceId)&&typeof value.runId==='string'
+    &&/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/.test(value.runId)&&equipmentSequence(value.sequence)
+    &&count(value.deviceStateVersion)&&Number(value.deviceStateVersion)<=2147483647&&equipmentStamp(value.observedAtUtc)
+    &&(value.modeId==='PRODUCTION'||value.modeId==='SETUP'||value.modeId==='MAINTENANCE');
+}
+
+function coherentEquipmentFrame(frame:EquipmentFrameRef,device:Record<string,unknown>):boolean {
+  const {connection,ingestion,observations}=device;
+  if(frame.deviceId!==device.deviceId||!record(connection)||connection.state!=='CONNECTED'||!timestamp(connection.lastReceivedAtUtc)
+    ||!Array.isArray(observations)||!observations.length)return false;
+  const receipt=connection.lastReceivedAtUtc;
+  if(Date.parse(receipt)<Date.parse(frame.observedAtUtc)
+    ||Number.isSafeInteger(connection.lastSequence)&&String(connection.lastSequence)!==frame.sequence)return false;
+  if(record(ingestion)&&(ingestion.lastObservedAtUtc!==null&&!sameStamp(ingestion.lastObservedAtUtc,frame.observedAtUtc)
+    ||ingestion.lastCommittedRunId!=null&&(ingestion.lastCommittedRunId!==frame.runId
+      ||String(ingestion.lastCommittedSequence)!==frame.sequence)))return false;
+  return observations.every(row=>record(row)&&row.deviceId===frame.deviceId
+    &&row.observationId===`${frame.runId}:${frame.sequence}:${row.signalKey}`&&row.modeId===frame.modeId
+    &&row.deviceStateVersion===frame.deviceStateVersion&&sameStamp(row.observedAtUtc,frame.observedAtUtc)
+    &&sameStamp(row.receivedAtUtc,receipt));
+}
+
+function validEquipmentDiagnosis(value:unknown,device:Record<string,unknown>,generatedAtUtc:string):value is EquipmentDiagnosis {
+  if(!record(value)||Object.keys(value).length!==11||value.schemaVersion!=='equipment-diagnosis-1'||!identity(value.diagnosisId)
+    ||value.modelVersion!=='equipment-rca-rules-v1'||value.featureSchemaVersion!=='equipment-rca-features-1'
+    ||!equipmentFrame(value.frameRef)||!coherentEquipmentFrame(value.frameRef,device)||value.faultConfidence!==null
+    ||!nullable(value.reason,reason=>equipmentReasons.includes(reason as typeof equipmentReasons[number]))
+    ||!Array.isArray(value.evidence)||value.evidence.length>4)return false;
+  if(value.state==='WARMING'||value.state==='UNAVAILABLE')return value.faultClass===null&&value.evidence.length===0
+    &&value.reason!==null&&value.validUntilUtc===null;
+  if(value.state!=='READY'||!equipmentFaults.includes(value.faultClass as typeof equipmentFaults[number])
+    ||!equipmentStamp(value.validUntilUtc)||!value.evidence.length||value.frameRef.modeId!=='PRODUCTION')return false;
+  const evidenceAge=Date.parse(value.validUntilUtc)-Date.parse(value.frameRef.observedAtUtc);
+  if(evidenceAge<=0||evidenceAge>3000||Date.parse(value.validUntilUtc)<=Date.parse(generatedAtUtc))return false;
+  const seen=new Set<string>();
+  return value.evidence.every(item=>{
+    if(!record(item)||Object.keys(item).length!==3||typeof item.featureId!=='string'||!Object.hasOwn(equipmentFeatures,item.featureId)
+      ||seen.has(item.featureId)||!number(item.value)||item.unit!==equipmentFeatures[item.featureId as keyof typeof equipmentFeatures].unit)return false;
+    seen.add(item.featureId);
+    return true;
+  });
+}
+
+function validControlAdvisory(value:unknown,diagnosis:EquipmentDiagnosis|undefined):value is ControlAdvisory {
+  if(diagnosis?.state!=='READY'||!record(value)||Object.keys(value).length!==12||value.schemaVersion!=='control-advisory-1'
+    ||value.mode!=='SHADOW'||value.policyVersion!=='equipment-guardrails-v1'||value.diagnosisRef!==diagnosis.diagnosisId
+    ||!equipmentFrame(value.frameRef)||value.validUntilUtc!==diagnosis.validUntilUtc||value.expectedEffect!==null
+    ||!Array.isArray(value.evidence)||value.evidence.length!==0)return false;
+  const frame=value.frameRef;
+  if(frame.deviceId!==diagnosis.frameRef.deviceId||frame.runId!==diagnosis.frameRef.runId||frame.sequence!==diagnosis.frameRef.sequence
+    ||frame.deviceStateVersion!==diagnosis.frameRef.deviceStateVersion||frame.modeId!==diagnosis.frameRef.modeId
+    ||frame.observedAtUtc!==diagnosis.frameRef.observedAtUtc)return false;
+  if(value.state==='EVALUATION_ONLY')return frame.modeId==='PRODUCTION'&&value.reason==='REVIEW_ONLY'&&identity(value.proposalId)
+    &&record(value.action)&&Object.keys(value.action).length===2&&identity(value.action.procedureId)
+    &&shadowInspectionKinds.includes(value.action.kind as typeof shadowInspectionKinds[number]);
+  return value.proposalId===null&&value.action===null&&(value.state==='NO_ACTION'&&value.reason==='NORMAL_OPERATION'
+    ||value.state==='BLOCKED'&&value.reason==='INSUFFICIENT_EVIDENCE');
+}
 
 function validFlowEarlyWarning(value:unknown):value is FlowEarlyWarning {
   if(!record(value)||Object.keys(value).length!==8||value.modelVersion!=='flow-trend-v1'||
@@ -177,19 +265,32 @@ export function parseSnapshot(value:unknown):Snapshot {
     if(d.warnings.some(w=>!record(w)||!text(w.id)||!text(w.state)||!timestamp(w.createdAtUtc)))throw Error('경고 형식 오류');
     if(d.review!==null&&(!record(d.review)||d.review.algorithmVersion!=='flow-review-dotnet-dev-1'||!text(d.review.state)||!nullable(d.review.observedAtUtc,timestamp)||!nullable(d.review.rawErrorLpm,number)||!nullable(d.review.trendErrorLpm,number)||!nullable(d.review.contextReason,text)||!count(d.review.eventCount)||!count(d.review.omittedEventCount)||!Array.isArray(d.review.events)||d.review.events.length>32||d.review.events.some(e=>!record(e)||e.disposition!=='UNRESOLVED'||!count(e.eventId)||!timestamp(e.startAtUtc)||!timestamp(e.lastAtUtc)||!number(e.peakDeviationLpm)||!count(e.sampleCount)||!nullable(e.endReason,text)||!Array.isArray(e.relatedSignalKeys)||e.relatedSignalKeys.length>8||e.relatedSignalKeys.some(k=>typeof k!=='string'||!Object.hasOwn(units,k))))) throw Error('검토 근거 형식을 확인할 수 없습니다.');
   }
+  const {generatedAtUtc,sourceMode,upstreamState} = value;
   const devices = value.devices.map((device:Record<string,unknown>)=>{
     const projected = 'nativeFlow' in device ? {...device,nativeFlow:parseNativeFlow(device.nativeFlow)} : device;
     const diagnostics = device.diagnostics;
-    if(record(diagnostics)&&'flowForecast' in diagnostics&&!validFlowForecast(diagnostics.flowForecast)){
-      const {flowForecast: _unsupported, ...legacyDiagnostics} = diagnostics;
-      return {...projected,diagnostics:legacyDiagnostics};
+    if(!record(diagnostics))return projected;
+    const invalidForecast='flowForecast' in diagnostics&&!validFlowForecast(diagnostics.flowForecast);
+    const hasEquipment='equipmentDiagnosis' in diagnostics||'controlAdvisory' in diagnostics;
+    if(!invalidForecast&&!hasEquipment)return projected;
+    const {equipmentDiagnosis,controlAdvisory,...existing}=diagnostics;
+    if(invalidForecast)delete existing.flowForecast;
+    if(hasEquipment&&sourceMode==='EMULATORS'&&upstreamState==='CONNECTED'
+      &&validEquipmentDiagnosis(equipmentDiagnosis,device,generatedAtUtc)){
+      existing.equipmentDiagnosis=equipmentDiagnosis;
+      if(validControlAdvisory(controlAdvisory,equipmentDiagnosis))existing.controlAdvisory=controlAdvisory;
     }
-    return projected;
+    return {...projected,diagnostics:existing};
   });
   return {...value,devices} as unknown as Snapshot;
 }
 export const signalLabels:Record<string,string>={setpointFlowLpm:'설정 유량',actualFlowLpm:'실측 유량',supplyPressureKpa:'공급 압력',valveCommandPct:'밸브 명령',valveFeedbackPct:'밸브 피드백',motorCurrentAmp:'모터 전류',temperatureC:'온도',cycleCount:'사이클 수'};
 export const fresh=(stamp:string,now:number)=>now-Date.parse(stamp)<3000&&now-Date.parse(stamp)>=-1000;
+export function currentEquipmentDiagnosis(snapshot:Snapshot|null,device:Device|undefined,now:number,transport:boolean,paused:boolean) {
+  const diagnosis=device?.diagnostics?.equipmentDiagnosis;
+  return diagnosis&&!paused&&isCurrent(snapshot,device,now,transport)&&fresh(diagnosis.frameRef.observedAtUtc,now)
+    &&(diagnosis.state!=='READY'||now<Date.parse(diagnosis.validUntilUtc)) ? diagnosis : undefined;
+}
 function connectedSnapshot(snapshot:Snapshot|null,now:number,transport:boolean):boolean {
   return transport&&!!snapshot&&snapshot.upstreamState==='CONNECTED'&&snapshot.sourceMode!=='FIXTURES'&&fresh(snapshot.generatedAtUtc,now);
 }

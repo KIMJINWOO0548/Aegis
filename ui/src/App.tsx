@@ -8,7 +8,7 @@ import {Button} from '@/components/ui/button';
 import {Card} from '@/components/ui/card';
 import {Input} from '@/components/ui/input';
 import {useDashboard} from './use-dashboard';
-import {formatValue, fresh, isCurrent, signalLabels, tagState, type Device, type Observation, type Point, type Snapshot} from './data';
+import {currentEquipmentDiagnosis, formatValue, fresh, isCurrent, signalLabels, tagState, type Device, type Observation, type Point, type Snapshot} from './data';
 import LiveSignalChart from './LiveSignalChart';
 import WorkbenchInspector from './WorkbenchInspector';
 import StoredHistory from './StoredHistory';
@@ -221,6 +221,7 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
   const available = dashboard.connected && !dashboard.error;
   const warningAt = device?.diagnostics?.earlyWarning?.observedAtUtc;
   const snapshotCurrent = isCurrent(snapshot,device,now,frozen?.available ?? available);
+  const equipmentDiagnosis = currentEquipmentDiagnosis(snapshot,device,now,available,!!frozen);
   const flowAvailable = snapshotCurrent && (!warningAt || fresh(warningAt,now));
   const forecast = device?.diagnostics?.flowForecast;
   const liveDevice = frozen && forecast ? dashboard.snapshot?.devices.find(item=>item.deviceId===deviceId) : device;
@@ -420,7 +421,7 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
       </main>
       {view === 'signals' && <WorkbenchInspector device={device} observation={selected?.observation}
         evidence={inspected} inference={snapshot?.inference} flowAvailable={flowAvailable}
-        forecastAvailable={forecastAvailable} flowPaused={!!frozen}/>}
+        forecastAvailable={forecastAvailable} flowPaused={!!frozen} equipmentDiagnosis={equipmentDiagnosis}/>}
     </div>
 
     <footer className="wb-status" aria-label="Runtime status">

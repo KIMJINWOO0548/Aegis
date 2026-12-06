@@ -14,7 +14,7 @@ public sealed record DashboardDevice(string DeviceId, string? EquipmentId, strin
     Aegis.SignalProcessing.FlowReviewSnapshot? Review, string EngineState, long? NativeSequence,
     NativeFlowEvidence? NativeFlow = null);
 
-public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory clients, ArchiveReview archive,
+public sealed partial class DashboardCache(GatewaySettings settings, IHttpClientFactory clients, ArchiveReview archive,
     IHubContext<DashboardHub> hub, ProductWorkspace? workspace = null) : BackgroundService
 {
     private const int MaxWarningsPerDevice = 32;
@@ -105,6 +105,8 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                 if (WireValidation.String(diagnostics, "deviceId") != id) throw new InvalidDataException();
                 var earlyWarning = diagnostics["earlyWarning"];
                 var flowForecast = diagnostics["flowForecast"];
+                var equipmentDiagnosis = diagnostics["equipmentDiagnosis"];
+                var controlAdvisory = diagnostics["controlAdvisory"];
                 diagnostics = WireValidation.Project(diagnostics, ["deviceId", "enabled", "modelVersion", "evaluation", "sampleCount", "flowErrorEwmaLpm", "issues"]);
                 if (!Enum.GetNames<ObservationEvaluation>().Contains(WireValidation.String(diagnostics, "evaluation")) || diagnostics["sampleCount"]!.GetValue<long>() < 0) throw new InvalidDataException();
                 _ = diagnostics["enabled"]!.GetValue<bool>();
@@ -147,7 +149,7 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                     if (!CurrentTimestamp(observed, now) || !CurrentTimestamp(received, now))
                     { if (observation!["quality"]!.GetValue<string>() == "GOOD") observation["quality"] = "STALE"; if (connection?["state"]?.GetValue<string>() == "CONNECTED") connection["state"] = "STALE"; }
                 }
-                if (earlyWarning is not null || flowForecast is not null)
+                if (earlyWarning is not null || flowForecast is not null || equipmentDiagnosis is not null)
                 {
                     var collection = ingestion?["collectionStatus"];
                     var sourceCurrent = mode == "EMULATORS" && connection?["state"]?.GetValue<string>() == "CONNECTED"
@@ -165,6 +167,13 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                     if (flowForecast is not null && ProjectFlowForecast(flowForecast,
                         sourceCurrent && (!collectionSupplied || collection is not null), observations, ingestion, now) is { } forecast)
                         diagnostics["flowForecast"] = forecast;
+                    if (sourceCurrent && (!collectionSupplied || collection is not null)
+                        && ProjectEquipmentDiagnosis(equipmentDiagnosis, observations, connection!, ingestion, now) is { } diagnosis)
+                    {
+                        diagnostics["equipmentDiagnosis"] = diagnosis;
+                        if (ProjectControlAdvisory(controlAdvisory, diagnosis) is { } advisory)
+                            diagnostics["controlAdvisory"] = advisory;
+                    }
                 }
                 var native = archive.Read(id, equipment, module, nativeAllowed: mode == "EMULATORS");
                 if (native.NativeFlow is { State: "READY" } flow
@@ -217,6 +226,11 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                     device.Diagnostics["earlyWarning"] = InactiveEarlyWarning(warning["observedAtUtc"]);
                 if (device.Diagnostics?["flowForecast"] is { } forecast)
                     device.Diagnostics["flowForecast"] = InactiveFlowForecast(forecast["observedAtUtc"], forecast["threshold"]);
+                if (device.Diagnostics is JsonObject diagnostics)
+                {
+                    diagnostics.Remove("equipmentDiagnosis");
+                    diagnostics.Remove("controlAdvisory");
+                }
                 var unavailable = archive.Snapshot(device.DeviceId);
                 return device with { Review = unavailable ?? device.Review, EngineState = "UNAVAILABLE",
                     NativeFlow = device.NativeFlow is { } native

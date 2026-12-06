@@ -1,9 +1,41 @@
 import {describe,it,expect} from 'vitest';
-import {advanceForecastSources,appendHistory,collectionEvidence,emptyForecastSources,formatValue,interruptHistory,isCurrent,observationCurrent,parseSnapshot,selectDevice,tagState,type FlowForecast,type Snapshot,type Device} from './data';
+import {advanceForecastSources,appendHistory,collectionEvidence,currentEquipmentDiagnosis,emptyForecastSources,formatValue,interruptHistory,isCurrent,observationCurrent,parseSnapshot,selectDevice,tagState,type FlowForecast,type Snapshot,type Device} from './data';
 const stamp='2026-10-22T00:00:00Z';
 const device:Device={deviceId:'d1',equipmentId:'eq',moduleId:'m1',connection:{state:'CONNECTED'},ingestion:null,observations:[{observationId:'o1',signalKey:'actualFlowLpm',value:10,unit:'L/min',quality:'GOOD',observedAtUtc:stamp}],diagnostics:null,warnings:[],review:null,engineState:'ARCHIVE_NOT_CONFIGURED',nativeSequence:null};
 const snapshot:Snapshot={schemaVersion:'dashboard-1',generatedAtUtc:stamp,upstreamState:'CONNECTED',sourceMode:'EMULATORS',message:null,devices:[device],inference:{state:'NOT_REGISTERED',message:'No model'}};
 describe('honest bounded UI data',()=>{
+ it('projects coherent equipment results and independently rejects an unsafe advisory or mismatched diagnosis',()=>{
+  const runId='b8e088cc-712a-4b43-ae5a-9fc49b98ab6b';
+  const frameRef={deviceId:'d1',runId,sequence:'12',deviceStateVersion:1,modeId:'PRODUCTION',observedAtUtc:stamp};
+  const validUntilUtc='2026-10-22T00:00:03Z';
+  const diagnosis={schemaVersion:'equipment-diagnosis-1',diagnosisId:'d-12',modelVersion:'equipment-rca-rules-v1',
+   featureSchemaVersion:'equipment-rca-features-1',frameRef,state:'READY',faultClass:'SENSOR_FAULT',faultConfidence:null,
+   evidence:[{featureId:'badMeasurementCount',value:1,unit:'count'}],reason:null,validUntilUtc};
+  const advisory={schemaVersion:'control-advisory-1',mode:'SHADOW',policyVersion:'equipment-guardrails-v1',proposalId:'a-12',
+   diagnosisRef:'d-12',frameRef,state:'EVALUATION_ONLY',action:{kind:'VERIFY_SENSOR',procedureId:'sensor-verification'},
+   expectedEffect:null,evidence:[],reason:'REVIEW_ONLY',validUntilUtc};
+  const observations=[{...device.observations[0],observationId:`${runId}:12:actualFlowLpm`,deviceId:'d1',
+   modeId:'PRODUCTION',deviceStateVersion:1,receivedAtUtc:stamp,value:null,quality:'MISSING'}];
+  const base={enabled:false,evaluation:'UNAVAILABLE',issues:[]};
+  function parsed(equipmentDiagnosis:unknown,controlAdvisory:unknown){
+   return parseSnapshot({...snapshot,devices:[{...device,observations,connection:{state:'CONNECTED',lastReceivedAtUtc:stamp,lastSequence:12},
+    diagnostics:{...base,equipmentDiagnosis,controlAdvisory}}]});
+  }
+  const project=(equipmentDiagnosis:unknown,controlAdvisory:unknown)=>parsed(equipmentDiagnosis,controlAdvisory).devices[0].diagnostics;
+  expect(project(diagnosis,advisory)).toEqual({...base,equipmentDiagnosis:diagnosis,controlAdvisory:advisory});
+  expect(project(diagnosis,{...advisory,action:{...advisory.action,delta:1}})).toEqual({...base,equipmentDiagnosis:diagnosis});
+  expect(project(diagnosis,{...advisory,diagnosisRef:'d-11'})).toEqual({...base,equipmentDiagnosis:diagnosis});
+  expect(project({...diagnosis,frameRef:{...frameRef,sequence:'11'}},advisory)).toEqual(base);
+  expect(project({...diagnosis,validUntilUtc:stamp},advisory)).toEqual(base);
+  const warming={...diagnosis,state:'WARMING',validUntilUtc:null,faultClass:null,evidence:[],reason:'WARMUP'};
+  expect(project(warming,advisory)).toEqual({...base,equipmentDiagnosis:warming});
+  const live=parsed(diagnosis,advisory);
+  const [selected]=live.devices;
+  expect(currentEquipmentDiagnosis(live,selected,Date.parse(stamp),true,false)).toEqual(diagnosis);
+  expect(currentEquipmentDiagnosis(live,selected,Date.parse(stamp),false,false)).toBeUndefined();
+  expect(currentEquipmentDiagnosis(live,selected,Date.parse(stamp),true,true)).toBeUndefined();
+  expect(currentEquipmentDiagnosis(live,selected,Date.parse(validUntilUtc),true,false)).toBeUndefined();
+ });
  it('distinguishes an actual zero, missing or absent tags, stale data and restored receipts',()=>{
   const now = Date.parse(stamp);
   const zero = {...device.observations[0], value:0};

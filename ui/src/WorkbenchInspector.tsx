@@ -1,7 +1,7 @@
 import {memo, useState, type KeyboardEvent} from 'react';
 import {Activity, ChevronLeft, ChevronRight, Fingerprint} from 'lucide-react';
 import {Tabs} from 'radix-ui';
-import {flowForecastFeatures, formatValue, signalLabels, type Device, type FlowEarlyWarning, type FlowEarlyWarningReason, type FlowForecast, type FlowForecastReason, type InferenceStatus, type Observation} from './data';
+import {equipmentFeatures, flowForecastFeatures, formatValue, signalLabels, type ControlAdvisory, type Device, type EquipmentDiagnosis, type FlowEarlyWarning, type FlowEarlyWarningReason, type FlowForecast, type FlowForecastReason, type InferenceStatus, type Observation} from './data';
 import './workbench-inspector.css';
 
 type Evidence = {
@@ -20,6 +20,7 @@ type InspectorProps = {
   flowAvailable?: boolean;
   forecastAvailable?: boolean;
   flowPaused?: boolean;
+  equipmentDiagnosis?: EquipmentDiagnosis;
 };
 
 const hexColumns = 8;
@@ -129,7 +130,64 @@ function FlowWarning({advisory, moduleName, available, paused}: {
   </section>;
 }
 
-function Diagnosis({device, observation, inference, flowAvailable = false, forecastAvailable = false, flowPaused = false}: Omit<InspectorProps, 'evidence'>) {
+const faultLabels: Record<Extract<EquipmentDiagnosis, {state:'READY'}>['faultClass'], string> = {
+  VALVE_TRACKING_FAULT: '밸브 추종 이상 가설',
+  SUPPLY_PRESSURE_FAULT: '공급 압력 저하 가설',
+  SENSOR_FAULT: '센서 품질 이상 가설',
+  DOWNSTREAM_LOAD_CHANGE: '하류 부하 변화 가설',
+  NORMAL_SETPOINT_TRANSIENT: '정상 설정값 전환',
+  NORMAL_STEADY: '정상 운전',
+  UNRESOLVED: '원인 판단 보류',
+};
+
+const diagnosisReasons: Record<string, string> = {
+  WARMUP: '진단에 필요한 관측을 모으고 있습니다.',
+  DISCONTINUITY: '관측이 끊겨 진단 근거를 다시 모으고 있습니다.',
+  INACTIVE: '현재 운전 모드에서 진단을 제공하지 않습니다.',
+  INVALID_FRAME: '한 프레임에 속한 관측을 확인할 수 없습니다.',
+  MISSING_INPUT: '진단에 필요한 태그가 없습니다.',
+  SIGNAL_QUALITY: '진단에 사용한 센서의 품질 표기를 확인하세요.',
+  UNAPPROVED_SETPOINT: '설정값 변경의 승인 근거가 없습니다.',
+  INSUFFICIENT_EXCITATION: '밸브 명령 변화가 작아 추종 지연을 가리기 어렵습니다.',
+  AMBIGUOUS: '관측만으로 가능한 원인들을 구분하기 어렵습니다.',
+};
+
+const inspectionLabels: Record<Extract<ControlAdvisory, {state:'EVALUATION_ONLY'}>['action']['kind'], string> = {
+  INSPECT_VALVE: '밸브 위치와 추종 상태 확인',
+  INSPECT_SUPPLY: '공급 압력 확인',
+  VERIFY_SENSOR: '계측값과 센서 품질 확인',
+  CHECK_LOAD: '하류 부하 상태 확인',
+};
+
+function EquipmentDiagnosisPanel({diagnosis, advisory}: {diagnosis:EquipmentDiagnosis;advisory?:ControlAdvisory}) {
+  const stamp=diagnosis.frameRef.observedAtUtc;
+  return <section className="wb-flow-advisory wb-equipment-diagnosis" aria-labelledby="wb-equipment-diagnosis-heading"
+    lang="ko" data-state={diagnosis.state}>
+    <header className="wb-flow-heading">
+      <h3 id="wb-equipment-diagnosis-heading">설비 원인 진단</h3>
+      <span className="wb-flow-calculation">SHADOW · 읽기 전용</span>
+    </header>
+    <p className="wb-flow-context">
+      <strong>{diagnosis.state==='READY' ? faultLabels[diagnosis.faultClass] : diagnosis.state==='WARMING' ? '관측 수집 중' : '진단 대기'}</strong>
+      <time dateTime={stamp} title={stamp}>{new Date(stamp).toISOString().slice(11,19)} UTC</time>
+    </p>
+    {diagnosis.reason && <p className="wb-inspector-muted">{diagnosisReasons[diagnosis.reason]}</p>}
+    {diagnosis.evidence.length>0 && <dl className="wb-flow-evidence" aria-label="원인 판단 근거">
+      {diagnosis.evidence.map(item=><div key={item.featureId}>
+        <dt>{equipmentFeatures[item.featureId].label}</dt>
+        <dd>{formatValue(item.value)} {item.unit==='count' ? '개' : item.unit}</dd>
+      </div>)}
+    </dl>}
+    {advisory && <p className="wb-flow-context wb-control-advisory" data-state={advisory.state}>
+      <strong>점검 권고</strong>
+      <span>{advisory.state==='EVALUATION_ONLY' ? inspectionLabels[advisory.action.kind]
+        : advisory.state==='NO_ACTION' ? '권고 없음' : '근거 부족으로 보류'}</span>
+    </p>}
+  </section>;
+}
+
+function Diagnosis({device, observation, inference, flowAvailable = false, forecastAvailable = false, flowPaused = false,
+  equipmentDiagnosis}: Omit<InspectorProps, 'evidence'>) {
   const diagnosis = inference?.state === 'ACTIVE' ? inference.diagnosis : undefined;
   const attributions = [...(diagnosis?.attribution ?? [])].sort((a, b) => b.importance - a.importance).slice(0, 4);
   const issue = device?.diagnostics?.issues.find(item => item.signalKey === observation?.signalKey);
@@ -144,6 +202,8 @@ function Diagnosis({device, observation, inference, flowAvailable = false, forec
       <h2 id="wb-ml-heading">ML Diagnostics</h2>
     </header>
     <div className="wb-inspector-body">
+      {equipmentDiagnosis && <EquipmentDiagnosisPanel diagnosis={equipmentDiagnosis}
+        advisory={device?.diagnostics?.controlAdvisory}/>}
       {device?.diagnostics?.flowForecast && <FlowForecastPanel forecast={device.diagnostics.flowForecast}
         moduleName={device.moduleId ?? device.deviceId} available={forecastAvailable} paused={flowPaused}/>}
       {device?.diagnostics?.earlyWarning && <FlowWarning advisory={device.diagnostics.earlyWarning}
@@ -262,14 +322,16 @@ function HashChain({evidence}: {evidence?: Evidence}) {
   </>;
 }
 
-export default memo(function WorkbenchInspector({device, observation, inference, evidence, flowAvailable, forecastAvailable, flowPaused}: InspectorProps) {
+export default memo(function WorkbenchInspector({device, observation, inference, evidence, flowAvailable,
+  forecastAvailable, flowPaused, equipmentDiagnosis}: InspectorProps) {
   const hexKey = observation
     ? `${device?.deviceId}/${observation.signalKey}/${observation.observationId}/${observation.observedAtUtc}`
     : evidence?.source;
 
   return <aside className="wb-inspector" id="wb-packet-inspector" aria-label="Packet inspector" lang="en">
     <Diagnosis device={device} observation={observation} inference={inference}
-      flowAvailable={flowAvailable} forecastAvailable={forecastAvailable} flowPaused={flowPaused}/>
+      flowAvailable={flowAvailable} forecastAvailable={forecastAvailable} flowPaused={flowPaused}
+      equipmentDiagnosis={equipmentDiagnosis}/>
     <section className="wb-inspector-section" aria-labelledby="wb-evidence-heading">
       <header className="wb-inspector-heading">
         <Fingerprint size={15} aria-hidden="true"/>

@@ -37,6 +37,22 @@ def build_frame(collector):
         "loggingDegraded": collector.logging_degraded}
 
 
+def encode_frame(frame):
+    def encode(payload):
+        return (json.dumps(payload, separators=(",", ":"), allow_nan=False) + "\n").encode()
+
+    line = encode(frame)
+    optional = {"equipmentDiagnosis", "controlAdvisory"}
+    if len(line) > MAX_FRAME_BYTES and optional.intersection(frame["diagnostics"]):
+        diagnostics = {
+            key: value for key, value in frame["diagnostics"].items() if key not in optional
+        }
+        line = encode({**frame, "diagnostics": diagnostics})
+    if len(line) > MAX_FRAME_BYTES:
+        raise ValueError("Module summary exceeded its bounded protocol.")
+    return line
+
+
 def _write(line):
     sys.stdout.buffer.write(line)
     sys.stdout.buffer.flush()
@@ -70,9 +86,7 @@ async def run(config):
         while not stopped.is_set():
             collector.ensure_live()
             # Only the latest contracted flow rows cross the pipe; raw tags stay in this process.
-            line = json.dumps(build_frame(collector), separators=(",", ":"), allow_nan=False).encode() + b"\n"
-            if len(line) > MAX_FRAME_BYTES:
-                raise ValueError("Module summary exceeded its bounded protocol.")
+            line = encode_frame(build_frame(collector))
             await asyncio.to_thread(_write, line)
             try:
                 await asyncio.wait_for(stopped.wait(), .2)

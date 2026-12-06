@@ -19,6 +19,9 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from aegis.contracts import (VERSION, DeviceHealth, ModeId, Number, Observation,
                              ObservationEvaluation, ObservationQuality, SignalKey, UtcTimestamp)
+from aegis.equipment_advisory import shadow_advisory
+from aegis.equipment_diagnosis import VALID_FOR as EQUIPMENT_DIAGNOSIS_VALID_FOR
+from aegis.equipment_diagnosis import EquipmentDiagnosis
 from aegis.flow_early_warning import inactive_early_warning
 from aegis.flow_forecast import FORECAST_STALE_SECONDS, ShadowFlowForecast, configured_model
 from aegis.observability import make_event, write_event
@@ -258,6 +261,12 @@ class Collector:
             source.deviceId: ShadowFlowForecast(*forecast_settings)
             for source in flow_sources
         } if forecast_settings is not None else {}
+        self._equipment_diagnoses = (
+            {source.deviceId: EquipmentDiagnosis() for source in flow_sources}
+            if environment.get("AEGIS_EQUIPMENT_AI_V3") == "1"
+            else {}
+        )
+        self._equipment_latest: dict[str, dict] = {}
         if evaluate:
             from aegis.evaluation import Evaluator
             self._evaluators = {source.deviceId: Evaluator(source.deviceId) for source in sources if source.analysisProfile == "flow"}
@@ -395,6 +404,7 @@ class Collector:
                 self._evaluators[source.deviceId].unavailable()
             if (forecast := self._forecasts.get(source.deviceId)) is not None:
                 forecast.unavailable()
+            self._clear_equipment_diagnosis(source.deviceId)
         if (state.state, state.reason) != (previous.state, previous.reason):
             if state.state in {"DISCONNECTED", "REJECTED"}:
                 self._event("STORAGE_WRITE_FAILED" if state.reason in {"ARCHIVE_UNAVAILABLE", "ARCHIVE_FULL"} else "POLL_TIMEOUT",
@@ -530,8 +540,48 @@ class Collector:
             accepted_at=self._clock(), accepted=previous.accepted + 1, rejected=previous.rejected,
             accepted_values=previous.accepted_values + len(snapshot.signals),
             dropped=previous.dropped + dropped)
+        self._accept_equipment_diagnosis(source.deviceId, snapshot, rows)
         if dropped:
             self._event("OBSERVATION_GAP_DETECTED", "UNKNOWN", source.deviceId, "SEQUENCE_GAP")
+
+    def _clear_equipment_diagnosis(self, device_id):
+        if (diagnosis := self._equipment_diagnoses.get(device_id)) is not None:
+            diagnosis.invalidate()
+            self._equipment_latest.pop(device_id, None)
+
+    def _accept_equipment_diagnosis(self, device_id, snapshot, rows):
+        scorer = self._equipment_diagnoses.get(device_id)
+        if scorer is None:
+            return
+        age = (self._now() - snapshot.observedAtUtc).total_seconds()
+        if not -1 <= age < min(self.stale_after, EQUIPMENT_DIAGNOSIS_VALID_FOR.total_seconds()):
+            self._clear_equipment_diagnosis(device_id)
+            return
+        try:
+            diagnosis = scorer.accept(
+                rows,
+                frame_ref={
+                    "deviceId": device_id,
+                    "runId": str(snapshot.runId),
+                    "sequence": str(snapshot.sequence),
+                    "deviceStateVersion": snapshot.deviceStateVersion,
+                    "modeId": str(snapshot.modeId),
+                    "observedAtUtc": snapshot.observedAtUtc.isoformat(),
+                },
+            )
+            advisory = shadow_advisory(diagnosis)
+        except Exception:  # noqa: BLE001 - optional observer cannot interrupt acquisition
+            # This optional observer runs after raw acceptance. A scoring failure
+            # must not interrupt collection or the established diagnostics.
+            self._clear_equipment_diagnosis(device_id)
+            return
+        if diagnosis["frameRef"] is None:
+            self._equipment_latest.pop(device_id, None)
+        else:
+            fields = {"equipmentDiagnosis": diagnosis}
+            if advisory is not None:
+                fields["controlAdvisory"] = advisory
+            self._equipment_latest[device_id] = fields
 
     def _effective(self, state):
         if state.state == "CONNECTED" and state.accepted_at is not None and (
@@ -643,6 +693,13 @@ class Collector:
                 "flowErrorEwmaLpm": None, "issues": []}
         if (forecast := self._forecasts.get(device_id)) is not None:
             result["flowForecast"] = forecast.diagnostics(current=current, now=self._now())
+        equipment = self._equipment_latest.get(device_id)
+        if equipment is not None:
+            source_time = state.snapshot.observedAtUtc
+            if current and self._now() < source_time + EQUIPMENT_DIAGNOSIS_VALID_FOR:
+                result.update(equipment)
+            else:
+                self._clear_equipment_diagnosis(device_id)
         return result
 
     def warnings(self):

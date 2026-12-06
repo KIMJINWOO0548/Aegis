@@ -23,6 +23,7 @@ from aegis.collector import SIGNAL_UNITS, SourceConfig, _unique_sources
 from aegis.contracts import (DeviceHealth, Observation, ObservationEvaluation, ObservationQuality,
                              UtcTimestamp,
                              VERSION, Warning, WarningTimeline)
+from aegis.equipment_projection import equipment_result_current, validate_equipment_results
 from aegis.flow_early_warning import FLOW_MODEL_VERSION, inactive_early_warning
 from aegis.flow_forecast import FEATURE_UNITS, FORECAST_SCHEMA_VERSION, FORECAST_STALE_SECONDS, inactive_forecast
 from aegis.flow_risk_model import MODEL_VERSION as FORECAST_MODEL_VERSION, REQUIRED_SIGNAL_KEYS, SUPPORTED_MODE_IDS
@@ -210,7 +211,7 @@ class WorkerFrame(BaseModel):
                 or set(self.ingestion) - {"collectionStatus"} != {"deviceId", "equipmentId", "moduleId", "transport", "archiveEnabled",
                 "signalCount", "acceptedSignalValues", "archiveCommitMs", "observedLagMs", "lastObservedAtUtc",
                 "lastCommittedRunId", "lastCommittedSequence", "latestAvailableSequence", "pendingBatches"}
-                or set(self.diagnostics) - {"earlyWarning", "flowForecast"} != {"deviceId", "enabled", "modelVersion", "evaluation", "sampleCount",
+                or set(self.diagnostics) - {"earlyWarning", "flowForecast", "equipmentDiagnosis", "controlAdvisory"} != {"deviceId", "enabled", "modelVersion", "evaluation", "sampleCount",
                 "flowErrorEwmaLpm", "issues"}):
             raise ValueError("Unexpected worker summary fields.")
         connection, ingestion, diagnostics = self.connection, self.ingestion, self.diagnostics
@@ -274,6 +275,8 @@ class WorkerFrame(BaseModel):
             forecast = diagnostics["flowForecast"]
             if not _valid_flow_forecast(forecast) or not _forecast_matches_frame(forecast, connection, ingestion, self.observations):
                 diagnostics.pop("flowForecast")
+        if "equipmentDiagnosis" in diagnostics or "controlAdvisory" in diagnostics:
+            validate_equipment_results(diagnostics, connection, ingestion, self.observations)
         return self
 
 
@@ -694,6 +697,14 @@ class ProcessCollector:
                 datetime.now(UTC) - _UTC_TIMESTAMP.validate_python(stamp)
             ).total_seconds() <= FORECAST_STALE_SECONDS
             result["flowForecast"] = deepcopy(forecast if current and fresh else inactive_forecast(forecast))
+        if (diagnosis := result.get("equipmentDiagnosis")) is not None:
+            if not current or not equipment_result_current(diagnosis, datetime.now(UTC)):
+                result.pop("equipmentDiagnosis")
+                result.pop("controlAdvisory", None)
+            else:
+                result["equipmentDiagnosis"] = deepcopy(diagnosis)
+                if "controlAdvisory" in result:
+                    result["controlAdvisory"] = deepcopy(result["controlAdvisory"])
         return result
 
     def warnings(self):

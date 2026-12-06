@@ -64,6 +64,7 @@ static class RawAndCacheChecks
             && cache.Latest.Devices[0].Connection!["state"]!.GetValue<string>() != "CONNECTED",
             "upstream interruption retains explicitly stale history");
         await CheckFlowForecast(check, settings, hub);
+        await CheckEquipmentProjection(check, settings, hub);
         const string runEvidence = """
             {"records":[],"runEvidence":{"state":"recorded","scope":"SELECTED_RUN_SEQUENCE_ONLY","storeId":"stored",
               "deviceId":"device-1","runId":"run-1","storedRowsInReceivedWindow":0,
@@ -205,6 +206,73 @@ static class RawAndCacheChecks
             "upstream outage retains observation history");
     }
 
+    private static async Task CheckEquipmentProjection(Action<bool, string> check, GatewaySettings settings, IHubContext<DashboardHub> hub)
+    {
+        const string run = "b8e088cc-712a-4b43-ae5a-9fc49b98ab6b";
+        var now = DateTimeOffset.UtcNow;
+        var stamp = now.ToString("O");
+        var expiry = now.AddSeconds(3).ToString("O");
+        var observations = JsonSerializer.SerializeToNode(WireValidation.Units.Select(pair => new
+        {
+            schemaVersion = Aegis.Contracts.Contract.Version, observationId = $"{run}:599:{pair.Key}",
+            deviceId = "device-1", signalKey = pair.Key, value = pair.Key == "actualFlowLpm" ? (double?)null : 1d, unit = pair.Value,
+            observedAtUtc = stamp, receivedAtUtc = stamp, quality = pair.Key == "actualFlowLpm" ? "MISSING" : "GOOD",
+            deviceStateVersion = 1, modeId = "PRODUCTION"
+        }).ToArray())!.AsArray();
+        var frame = new JsonObject
+        {
+            ["deviceId"] = "device-1", ["runId"] = run, ["sequence"] = "599", ["deviceStateVersion"] = 1,
+            ["modeId"] = "PRODUCTION", ["observedAtUtc"] = stamp
+        };
+        var diagnosis = new JsonObject
+        {
+            ["schemaVersion"] = "equipment-diagnosis-1", ["diagnosisId"] = "d-599", ["modelVersion"] = "equipment-rca-rules-v1",
+            ["featureSchemaVersion"] = "equipment-rca-features-1", ["frameRef"] = frame.DeepClone(), ["state"] = "READY",
+            ["faultClass"] = "SENSOR_FAULT", ["faultConfidence"] = null, ["reason"] = "SIGNAL_QUALITY", ["validUntilUtc"] = expiry,
+            ["evidence"] = new JsonArray(new JsonObject { ["featureId"] = "badMeasurementCount", ["value"] = 1, ["unit"] = "count" })
+        };
+        var advisory = new JsonObject
+        {
+            ["schemaVersion"] = "control-advisory-1", ["mode"] = "SHADOW", ["policyVersion"] = "equipment-guardrails-v1",
+            ["proposalId"] = "shadow-d-599", ["diagnosisRef"] = "d-599", ["frameRef"] = frame.DeepClone(), ["state"] = "EVALUATION_ONLY",
+            ["action"] = new JsonObject { ["kind"] = "VERIFY_SENSOR", ["procedureId"] = "verify-instrument-reading" },
+            ["expectedEffect"] = null, ["evidence"] = new JsonArray(), ["reason"] = "REVIEW_ONLY", ["validUntilUtc"] = expiry
+        };
+        var source = new SnapshotFactory
+        {
+            SnapshotTime = now, ObservationOverride = observations, EquipmentDiagnosis = diagnosis, ControlAdvisory = advisory
+        };
+        var cache = new DashboardCache(settings, source, new(settings), hub);
+        async Task<JsonNode?> Refresh()
+        {
+            await cache.RefreshAsync(CancellationToken.None);
+            return cache.Latest.Devices[0].Diagnostics;
+        }
+
+        var live = await Refresh();
+        check(JsonNode.DeepEquals(live?["equipmentDiagnosis"], diagnosis) && JsonNode.DeepEquals(live?["controlAdvisory"], advisory),
+            "coherent v3 equipment results and named inspection survive a missing measurement");
+        advisory["action"]!["delta"] = 1;
+        var unsafeAdvice = await Refresh();
+        check(cache.Latest.UpstreamState == "CONNECTED" && JsonNode.DeepEquals(unsafeAdvice?["equipmentDiagnosis"], diagnosis)
+            && unsafeAdvice?["controlAdvisory"] is null, "numerical advisory contaminant does not discard diagnosis or disconnect gateway");
+        advisory["action"]!.AsObject().Remove("delta");
+        diagnosis["frameRef"]!["sequence"] = "598";
+        var mixed = await Refresh();
+        check(cache.Latest.UpstreamState == "CONNECTED" && mixed?["equipmentDiagnosis"] is null && mixed?["controlAdvisory"] is null,
+            "split upstream reads cannot display an equipment result from a different accepted frame");
+        diagnosis["frameRef"]!["sequence"] = "599";
+        diagnosis["validUntilUtc"] = stamp;
+        var expired = await Refresh();
+        check(expired?["equipmentDiagnosis"] is null && expired?["controlAdvisory"] is null, "expired v3 result stays hidden");
+        diagnosis["validUntilUtc"] = expiry;
+        await Refresh();
+        source.UpstreamOffline = true;
+        var offline = await Refresh();
+        check(cache.Latest.UpstreamState == "UNAVAILABLE" && offline?["equipmentDiagnosis"] is null && offline?["controlAdvisory"] is null
+            && cache.Latest.Devices[0].Observations.Count == observations.Count, "upstream failure clears v3 and preserves observation history");
+    }
+
     private static void Insert(SqliteConnection database, SqliteTransaction? transaction, string run, int sequence, DateTimeOffset at, double actual, bool expanded)
     {
         var signals = WireValidation.Units.Select(pair => new { signalKey = pair.Key, value = pair.Key switch
@@ -222,7 +290,7 @@ static class RawAndCacheChecks
 sealed class SnapshotFactory : IHttpClientFactory
 {
     public bool Stale, BadUnit, BadDevice, InvalidCollection, UpstreamOffline;
-    public JsonObject? EarlyWarning, FlowForecast;
+    public JsonObject? EarlyWarning, FlowForecast, EquipmentDiagnosis, ControlAdvisory;
     public JsonArray? ObservationOverride;
     public DateTimeOffset? SnapshotTime;
     public string CommittedRun = "b8e088cc-712a-4b43-ae5a-9fc49b98ab6b";
@@ -243,7 +311,7 @@ sealed class SnapshotFactory : IHttpClientFactory
                         lastReceivedAtUtc = at, receivedAgeMs = 0, freshness = "CURRENT", validUntilUtc = DateTimeOffset.UtcNow.AddSeconds(3).ToString("O"),
                         lastCommittedAtUtc = at, pendingBatches = owner.InvalidCollection ? (object)true : 0, workerStatus = "RUNNING", workerReason = (string?)null } } },
                 "/v1/warnings" => Array.Empty<object>(),
-                "/v1/devices/device-1/diagnostics" => Diagnostics(owner.EarlyWarning, owner.FlowForecast),
+                "/v1/devices/device-1/diagnostics" => Diagnostics(owner),
                 "/v1/devices/device-1/observations" => (object?)owner.ObservationOverride ?? WireValidation.Units.Select(pair => new { schemaVersion = Aegis.Contracts.Contract.Version,
                     observationId = new string('a', 200), deviceId = owner.BadDevice ? "device-2" : "device-1", signalKey = pair.Key, value = 1d,
                     unit = owner.BadUnit ? "wrong" : pair.Value, observedAtUtc = at, receivedAtUtc = at, quality = "GOOD", deviceStateVersion = 1, modeId = "PRODUCTION" }).ToArray(),
@@ -253,12 +321,14 @@ sealed class SnapshotFactory : IHttpClientFactory
             { Content = new StringContent(JsonSerializer.Serialize(result), Encoding.UTF8, "application/json") });
         }
 
-        private static JsonObject Diagnostics(JsonObject? earlyWarning, JsonObject? flowForecast)
+        private static JsonObject Diagnostics(SnapshotFactory owner)
         {
             var fields = new JsonObject { ["deviceId"] = "device-1", ["enabled"] = false, ["modelVersion"] = null,
                 ["evaluation"] = "INSUFFICIENT_DATA", ["sampleCount"] = 0, ["flowErrorEwmaLpm"] = null, ["issues"] = new JsonArray() };
-            if (earlyWarning is not null) fields["earlyWarning"] = earlyWarning.DeepClone();
-            if (flowForecast is not null) fields["flowForecast"] = flowForecast.DeepClone();
+            if (owner.EarlyWarning is not null) fields["earlyWarning"] = owner.EarlyWarning.DeepClone();
+            if (owner.FlowForecast is not null) fields["flowForecast"] = owner.FlowForecast.DeepClone();
+            if (owner.EquipmentDiagnosis is not null) fields["equipmentDiagnosis"] = owner.EquipmentDiagnosis.DeepClone();
+            if (owner.ControlAdvisory is not null) fields["controlAdvisory"] = owner.ControlAdvisory.DeepClone();
             return fields;
         }
     }
