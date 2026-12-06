@@ -1,4 +1,4 @@
-"""Opt-in development advisory: fixed flow rules, not a trained or calibrated model."""
+"""Opt-in development advisories for EWMA and local flow trend monitoring."""
 
 from collections import deque
 from datetime import datetime, timezone
@@ -8,6 +8,7 @@ from threading import RLock
 from uuid import uuid4
 
 from .contracts import DeviceHealth, Observation, StructuredEvent, VERSION, Warning, WarningLifecycle, WarningTimeline
+from .flow_early_warning import FlowEarlyWarning
 from .signal_review import FlowReviewMonitor
 
 
@@ -45,6 +46,7 @@ class Evaluator:
         self._active = None
         self._warnings, self._events = deque(maxlen=32), {}
         self._signal_review = FlowReviewMonitor(device_id)
+        self._early_warning = FlowEarlyWarning()
 
     def _reset(self):
         self._samples.clear()
@@ -82,6 +84,7 @@ class Evaluator:
             if reason:
                 self._issues.append(self._issue(key, reason, message))
         if self._issues:
+            self._early_warning.reset("INVALID_INPUT", at)
             self._signal_review.reset("QUALITY", at)
             self._reset()
             self._evidence = []
@@ -101,6 +104,7 @@ class Evaluator:
         self._state_version = rows[0].deviceStateVersion
         self._quality, self._evidence = "GOOD", list(FLOW_SIGNALS)
         self._signal_review.accept(rows)
+        self._early_warning.accept(rows, continuous=continuous)
         if self._score is None:
             self._evaluation = "INSUFFICIENT_DATA"
         # Validate every raw frame; only the advisory window uses a 1 Hz projection.
@@ -147,6 +151,7 @@ class Evaluator:
     @locked
     def unavailable(self):
         self._signal_review.reset("SOURCE_UNAVAILABLE", self._last_seen)
+        self._early_warning.reset("INACTIVE", self._last_seen)
         self._reset()
         self._evaluation = "UNAVAILABLE"
         self._quality = "STALE" if self._last_seen is not None else "MISSING"
@@ -158,7 +163,8 @@ class Evaluator:
     def diagnostics(self):
         return {"deviceId": self.device_id, "enabled": True, "modelVersion": MODEL_VERSION,
                 "evaluation": self._evaluation, "sampleCount": len(self._samples),
-                "flowErrorEwmaLpm": self._score, "issues": [dict(issue) for issue in self._issues]}
+                "flowErrorEwmaLpm": self._score, "issues": [dict(issue) for issue in self._issues],
+                "earlyWarning": self._early_warning.diagnostics()}
 
     @locked
     def signal_review(self):

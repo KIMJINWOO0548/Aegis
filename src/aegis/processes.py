@@ -11,7 +11,7 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Annotated, Literal
 from uuid import UUID
@@ -22,6 +22,7 @@ from aegis.collector import SIGNAL_UNITS, SourceConfig, _unique_sources
 from aegis.contracts import (DeviceHealth, Observation, ObservationEvaluation, ObservationQuality,
                              UtcTimestamp,
                              VERSION, Warning, WarningTimeline)
+from aegis.flow_early_warning import FLOW_MODEL_VERSION, inactive_early_warning
 from aegis.signal_review import FlowReview, unavailable_review
 
 
@@ -38,6 +39,33 @@ def _count(value, maximum=2**63 - 1):
 
 def _finite_nonnegative(value):
     return type(value) in (int, float) and 0 <= value <= sys.float_info.max
+
+
+def _valid_early_warning(value):
+    if not isinstance(value, dict) or set(value) != {
+            "modelVersion", "state", "observedAtUtc", "sampleCount", "score", "warning", "reason", "evidence"}:
+        return False
+    if (value["modelVersion"] != FLOW_MODEL_VERSION or value["state"] not in ("WARMING", "READY", "UNAVAILABLE")
+            or not _count(value["sampleCount"], 64) or type(value["warning"]) is not bool
+            or value["reason"] not in (None, "WARMUP", "INVALID_INPUT", "DISCONTINUITY", "INACTIVE")):
+        return False
+    stamp, score, evidence = value["observedAtUtc"], value["score"], value["evidence"]
+    if stamp is not None:
+        if not isinstance(stamp, str):
+            return False
+        try:
+            _UTC_TIMESTAMP.validate_python(stamp)
+        except ValueError:
+            return False
+    if value["state"] != "READY":
+        return score is None and evidence is None and not value["warning"]
+    if (stamp is None or value["reason"] is not None or not _finite_nonnegative(score) or score > 1
+            or not isinstance(evidence, dict) or set(evidence) != {
+                "currentErrorLpm", "projectedErrorLpm", "slopeLpmPerSecond", "limitLpm", "horizonSeconds"}):
+        return False
+    return (all(type(number) in (int, float) and -sys.float_info.max <= number <= sys.float_info.max
+                for number in evidence.values())
+            and evidence["limitLpm"] > 0 and evidence["horizonSeconds"] > 0)
 
 
 def _valid_identifier(value):
@@ -107,7 +135,7 @@ class WorkerFrame(BaseModel):
                 or set(self.ingestion) - {"collectionStatus"} != {"deviceId", "equipmentId", "moduleId", "transport", "archiveEnabled",
                 "signalCount", "acceptedSignalValues", "archiveCommitMs", "observedLagMs", "lastObservedAtUtc",
                 "lastCommittedRunId", "lastCommittedSequence", "latestAvailableSequence", "pendingBatches"}
-                or set(self.diagnostics) != {"deviceId", "enabled", "modelVersion", "evaluation", "sampleCount",
+                or set(self.diagnostics) - {"earlyWarning"} != {"deviceId", "enabled", "modelVersion", "evaluation", "sampleCount",
                 "flowErrorEwmaLpm", "issues"}):
             raise ValueError("Unexpected worker summary fields.")
         connection, ingestion, diagnostics = self.connection, self.ingestion, self.diagnostics
@@ -165,6 +193,8 @@ class WorkerFrame(BaseModel):
                        or any(ord(char) < 32 or ord(char) == 127 for char in issue["message"])
                        for issue in diagnostics["issues"])):
             raise ValueError("Invalid worker diagnostics metadata.")
+        if "earlyWarning" in diagnostics and not _valid_early_warning(diagnostics["earlyWarning"]):
+            raise ValueError("Invalid flow early warning metadata.")
         return self
 
 
@@ -569,8 +599,16 @@ class ProcessCollector:
             "deviceId": device_id, "enabled": False,
             "modelVersion": None, "evaluation": "UNAVAILABLE", "sampleCount": 0,
             "flowErrorEwmaLpm": None, "issues": []}
-        if not self._current(worker, summary):
+        current = self._current(worker, summary)
+        if not current:
             result.update(evaluation="UNAVAILABLE", flowErrorEwmaLpm=None)
+        if (warning := result.get("earlyWarning")) is not None:
+            stamp = warning["observedAtUtc"]
+            fresh = stamp is None or -1 <= (
+                datetime.now(UTC) - _UTC_TIMESTAMP.validate_python(stamp)
+            ).total_seconds() <= SUMMARY_STALE_SECONDS
+            if not current or not fresh:
+                result["earlyWarning"] = inactive_early_warning(warning)
         return result
 
     def warnings(self):

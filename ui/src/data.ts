@@ -23,7 +23,19 @@ export interface CollectionStatus {
   workerReason:'ARCHIVE_IDENTITY_MISMATCH'|'WORKER_UNAVAILABLE'|null;
 }
 export interface NativeFlowEvidence {state:'READY'|'WARMING'|'RECOVERING'|'UNAVAILABLE';observedAtUtc:string|null;sampleCount:number;meanAbsoluteDeviationLpm:number|null;reason:'ARCHIVE_UNAVAILABLE'|'NATIVE_HOST_UNAVAILABLE'|'REPLAY_WINDOW_INCOMPLETE'|'SOURCE_RUN_CHANGED'|'SOURCE_STALE'|'UPSTREAM_UNAVAILABLE'|null}
-export interface Device {deviceId:string;equipmentId:string|null;moduleId:string|null;connection:{state:string;lastReceivedAtUtc?:string;acceptedBatches?:number;rejectedBatches?:number;droppedBatches?:number;droppedPackets?:number;reasonCode?:string;pollLatencyMs?:number}|null;ingestion:{archiveEnabled:boolean;lastCommittedSequence:number|null;lastObservedAtUtc:string|null;pendingBatches:number|null;observedLagMs:number|null;acceptedSignalValues?:number;collectionStatus?:CollectionStatus}|null;observations:Observation[];diagnostics:{evaluation:string;enabled:boolean;issues:{signalKey:string;reasonCode:string;message:string}[]}|null;warnings:{id:string;state:string;createdAtUtc:string}[];review:Review|null;engineState:string;nativeSequence:number|null;nativeFlow?:NativeFlowEvidence|null}
+export type FlowEarlyWarningReason = 'WARMUP'|'INVALID_INPUT'|'DISCONTINUITY'|'INACTIVE';
+type FlowEarlyWarningEvidence = {
+  currentErrorLpm:number;
+  projectedErrorLpm:number;
+  slopeLpmPerSecond:number;
+  limitLpm:number;
+  horizonSeconds:number;
+};
+export type FlowEarlyWarning = {modelVersion:'flow-trend-v1';sampleCount:number} & (
+  | {state:'READY';observedAtUtc:string;score:number;warning:boolean;reason:null;evidence:FlowEarlyWarningEvidence}
+  | {state:'WARMING'|'UNAVAILABLE';observedAtUtc:string|null;score:null;warning:false;reason:FlowEarlyWarningReason|null;evidence:null}
+);
+export interface Device {deviceId:string;equipmentId:string|null;moduleId:string|null;connection:{state:string;lastReceivedAtUtc?:string;acceptedBatches?:number;rejectedBatches?:number;droppedBatches?:number;droppedPackets?:number;reasonCode?:string;pollLatencyMs?:number}|null;ingestion:{archiveEnabled:boolean;lastCommittedSequence:number|null;lastObservedAtUtc:string|null;pendingBatches:number|null;observedLagMs:number|null;acceptedSignalValues?:number;collectionStatus?:CollectionStatus}|null;observations:Observation[];diagnostics:{evaluation:string;enabled:boolean;issues:{signalKey:string;reasonCode:string;message:string}[];earlyWarning?:FlowEarlyWarning}|null;warnings:{id:string;state:string;createdAtUtc:string}[];review:Review|null;engineState:string;nativeSequence:number|null;nativeFlow?:NativeFlowEvidence|null}
 export interface InferenceStatus {
   state:'NOT_REGISTERED'|'ACTIVE';
   message:string;
@@ -42,6 +54,20 @@ const number=(v:unknown):v is number=>typeof v==='number'&&Number.isFinite(v);
 const count=(v:unknown)=>number(v)&&Number.isSafeInteger(v)&&Number(v)>=0;
 const ratio=(v:unknown)=>number(v)&&v>=0&&v<=1;
 const hash=(v:unknown)=>typeof v==='string'&&/^[a-f0-9]{64}$/i.test(v);
+
+function validFlowEarlyWarning(value:unknown):value is FlowEarlyWarning {
+  if(!record(value)||Object.keys(value).length!==8||value.modelVersion!=='flow-trend-v1'||
+    !count(value.sampleCount)||Number(value.sampleCount)>64||!nullable(value.observedAtUtc,timestamp))return false;
+  if(value.state==='READY'){
+    const evidence=value.evidence;
+    return timestamp(value.observedAtUtc)&&ratio(value.score)&&typeof value.warning==='boolean'&&value.reason===null&&
+      record(evidence)&&Object.keys(evidence).length===5&&
+      number(evidence.currentErrorLpm)&&number(evidence.projectedErrorLpm)&&number(evidence.slopeLpmPerSecond)&&
+      number(evidence.limitLpm)&&evidence.limitLpm>0&&number(evidence.horizonSeconds)&&evidence.horizonSeconds>0;
+  }
+  return (value.state==='WARMING'||value.state==='UNAVAILABLE')&&value.score===null&&value.evidence===null&&value.warning===false&&
+    nullable(value.reason,reason=>reason==='WARMUP'||reason==='INVALID_INPUT'||reason==='DISCONTINUITY'||reason==='INACTIVE');
+}
 
 function validInference(value:unknown):value is InferenceStatus {
   if(!record(value)||!text(value.message))return false;
@@ -111,6 +137,7 @@ export function parseSnapshot(value:unknown):Snapshot {
     if(d.ingestion!==null&&(!record(d.ingestion)||typeof d.ingestion.archiveEnabled!=='boolean'||!nullable(d.ingestion.lastCommittedSequence,count)||!nullable(d.ingestion.lastObservedAtUtc,timestamp)||!nullable(d.ingestion.pendingBatches,count)||!nullable(d.ingestion.observedLagMs,v=>number(v)&&Number(v)>=0)))throw Error('보관 상태 형식 오류');
     if(record(d.ingestion)&&'collectionStatus' in d.ingestion&&!validCollection(d.ingestion.collectionStatus))throw Error('수집 근거 형식 오류');
     if(d.diagnostics!==null&&(!record(d.diagnostics)||typeof d.diagnostics.enabled!=='boolean'||!['INSUFFICIENT_DATA','NORMAL','ANOMALOUS','UNAVAILABLE'].includes(String(d.diagnostics.evaluation))||!Array.isArray(d.diagnostics.issues)||d.diagnostics.issues.length>8||d.diagnostics.issues.some(i=>!record(i)||!text(i.signalKey)||!Object.hasOwn(units,i.signalKey)||!text(i.reasonCode)||!text(i.message))))throw Error('진단 상태 형식 오류');
+    if(record(d.diagnostics)&&'earlyWarning' in d.diagnostics&&!validFlowEarlyWarning(d.diagnostics.earlyWarning))throw Error('유량 조기 경보 형식 오류');
     if(d.warnings.some(w=>!record(w)||!text(w.id)||!text(w.state)||!timestamp(w.createdAtUtc)))throw Error('경고 형식 오류');
     if(d.review!==null&&(!record(d.review)||d.review.algorithmVersion!=='flow-review-dotnet-dev-1'||!text(d.review.state)||!nullable(d.review.observedAtUtc,timestamp)||!nullable(d.review.rawErrorLpm,number)||!nullable(d.review.trendErrorLpm,number)||!nullable(d.review.contextReason,text)||!count(d.review.eventCount)||!count(d.review.omittedEventCount)||!Array.isArray(d.review.events)||d.review.events.length>32||d.review.events.some(e=>!record(e)||e.disposition!=='UNRESOLVED'||!count(e.eventId)||!timestamp(e.startAtUtc)||!timestamp(e.lastAtUtc)||!number(e.peakDeviationLpm)||!count(e.sampleCount)||!nullable(e.endReason,text)||!Array.isArray(e.relatedSignalKeys)||e.relatedSignalKeys.length>8||e.relatedSignalKeys.some(k=>typeof k!=='string'||!Object.hasOwn(units,k))))) throw Error('검토 근거 형식을 확인할 수 없습니다.');
   }

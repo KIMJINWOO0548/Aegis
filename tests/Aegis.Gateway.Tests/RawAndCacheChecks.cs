@@ -20,6 +20,26 @@ static class RawAndCacheChecks
         check(device.Ingestion["collectionStatus"]?["pendingBatches"]?.GetValue<int>() == 0, "collection status preserves a confirmed zero backlog");
         check(device.EngineState == "ARCHIVE_NOT_CONFIGURED" && device.Review is null, "native archive absence honest");
         check(JsonSerializer.Serialize(latest.Inference).Contains("NOT_REGISTERED"), "inference absence honest");
+        check(device.Diagnostics?["earlyWarning"] is null, "legacy diagnostics omit early warning");
+        source.EarlyWarning = new JsonObject { ["modelVersion"] = "flow-trend-v1", ["state"] = "READY",
+            ["observedAtUtc"] = DateTimeOffset.UtcNow.ToString("O"), ["sampleCount"] = 12, ["score"] = .8,
+            ["warning"] = true, ["reason"] = null, ["evidence"] = new JsonObject { ["currentErrorLpm"] = 1.2,
+                ["projectedErrorLpm"] = 3.4, ["slopeLpmPerSecond"] = .2, ["limitLpm"] = 3d, ["horizonSeconds"] = 12d } };
+        await cache.RefreshAsync(CancellationToken.None);
+        check(JsonNode.DeepEquals(cache.Latest.Devices[0].Diagnostics?["earlyWarning"], source.EarlyWarning), "current optional flow warning projected");
+        source.EarlyWarning["score"] = 2d;
+        await cache.RefreshAsync(CancellationToken.None);
+        check(cache.Latest.UpstreamState == "CONNECTED" && cache.Latest.Devices[0].Diagnostics?["earlyWarning"] is null,
+            "invalid optional flow warning omitted without hiding normal data");
+        source.EarlyWarning["score"] = .8;
+        await cache.RefreshAsync(CancellationToken.None);
+        source.BadUnit = true;
+        await cache.RefreshAsync(CancellationToken.None);
+        var historicalWarning = cache.Latest.Devices[0].Diagnostics?["earlyWarning"];
+        check(cache.Latest.UpstreamState == "UNAVAILABLE" && historicalWarning?["state"]?.GetValue<string>() == "UNAVAILABLE"
+            && historicalWarning["score"] is null && historicalWarning["evidence"] is null
+            && !historicalWarning["warning"]!.GetValue<bool>(), "upstream interruption masks a previously live flow warning");
+        source.BadUnit = false;
         device.Observations.Clear(); device.Ingestion["signalCount"] = 0;
         check(cache.Latest.Devices[0].Observations.Count == 8 && cache.Latest.Devices[0].Ingestion!["signalCount"]!.GetValue<int>() == 512, "published snapshot mutation isolated");
         source.InvalidCollection = true;
@@ -31,6 +51,9 @@ static class RawAndCacheChecks
         await cache.RefreshAsync(CancellationToken.None);
         check(cache.Latest.Devices[0].Observations.All(row => row!["quality"]!.GetValue<string>() == "STALE")
             && cache.Latest.Devices[0].Connection!["state"]!.GetValue<string>() == "STALE", "three second stale observations and connection");
+        var staleWarning = cache.Latest.Devices[0].Diagnostics?["earlyWarning"];
+        check(cache.Latest.UpstreamState == "CONNECTED" && staleWarning?["state"]?.GetValue<string>() == "UNAVAILABLE"
+            && staleWarning["score"] is null, "stale source hides the live flow warning without hiding normal data");
         source.BadUnit = true;
         await cache.RefreshAsync(CancellationToken.None);
         check(cache.Latest.UpstreamState == "UNAVAILABLE", "wrong signal unit rejected");
@@ -117,6 +140,7 @@ static class RawAndCacheChecks
 sealed class SnapshotFactory : IHttpClientFactory
 {
     public bool Stale, BadUnit, BadDevice, InvalidCollection;
+    public JsonObject? EarlyWarning;
     public HttpClient CreateClient(string name) => new(new Handler(this));
     private sealed class Handler(SnapshotFactory owner) : HttpMessageHandler
     {
@@ -133,7 +157,7 @@ sealed class SnapshotFactory : IHttpClientFactory
                         lastReceivedAtUtc = at, receivedAgeMs = 0, freshness = "CURRENT", validUntilUtc = DateTimeOffset.UtcNow.AddSeconds(3).ToString("O"),
                         lastCommittedAtUtc = at, pendingBatches = owner.InvalidCollection ? (object)true : 0, workerStatus = "RUNNING", workerReason = (string?)null } } },
                 "/v1/warnings" => Array.Empty<object>(),
-                "/v1/devices/device-1/diagnostics" => new { deviceId = "device-1", enabled = false, modelVersion = (string?)null, evaluation = "INSUFFICIENT_DATA", sampleCount = 0, flowErrorEwmaLpm = (double?)null, issues = Array.Empty<object>() },
+                "/v1/devices/device-1/diagnostics" => Diagnostics(owner.EarlyWarning),
                 "/v1/devices/device-1/observations" => WireValidation.Units.Select(pair => new { schemaVersion = Aegis.Contracts.Contract.Version,
                     observationId = new string('a', 200), deviceId = owner.BadDevice ? "device-2" : "device-1", signalKey = pair.Key, value = 1d,
                     unit = owner.BadUnit ? "wrong" : pair.Value, observedAtUtc = at, receivedAtUtc = at, quality = "GOOD", deviceStateVersion = 1, modeId = "PRODUCTION" }).ToArray(),
@@ -141,6 +165,14 @@ sealed class SnapshotFactory : IHttpClientFactory
             };
             return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK)
             { Content = new StringContent(JsonSerializer.Serialize(result), Encoding.UTF8, "application/json") });
+        }
+
+        private static JsonObject Diagnostics(JsonObject? earlyWarning)
+        {
+            var fields = new JsonObject { ["deviceId"] = "device-1", ["enabled"] = false, ["modelVersion"] = null,
+                ["evaluation"] = "INSUFFICIENT_DATA", ["sampleCount"] = 0, ["flowErrorEwmaLpm"] = null, ["issues"] = new JsonArray() };
+            if (earlyWarning is not null) fields["earlyWarning"] = earlyWarning.DeepClone();
+            return fields;
         }
     }
 }

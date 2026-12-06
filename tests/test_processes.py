@@ -118,6 +118,51 @@ def test_summary_keeps_valid_enabled_diagnostics_unchanged():
     assert decoded.diagnostics == payload["diagnostics"]
 
 
+def ready_early_warning(observed_at):
+    return {"modelVersion": "flow-trend-v1", "state": "READY", "observedAtUtc": observed_at,
+            "sampleCount": 12, "score": 0.8, "warning": True, "reason": None,
+            "evidence": {"currentErrorLpm": 1.2, "projectedErrorLpm": 3.4, "slopeLpmPerSecond": 0.2,
+                         "limitLpm": 3.0, "horizonSeconds": 12}}
+
+
+def test_worker_flow_warning_is_optional_and_loses_live_evidence_on_expiry(tmp_path):
+    payload = frame()
+    assert "earlyWarning" not in decode_frame(json.dumps(payload).encode() + b"\n", source().deviceId).diagnostics
+    warning = ready_early_warning(payload["observations"][0]["observedAtUtc"])
+    payload["diagnostics"]["earlyWarning"] = warning
+    decoded = decode_frame(json.dumps(payload).encode() + b"\n", source().deviceId)
+    assert decoded.diagnostics["earlyWarning"] == warning
+
+    collector = ProcessCollector([source()], tmp_path)
+    worker = collector._workers[0]
+    worker.process = SimpleNamespace(poll=lambda: None)
+    worker.state = "RUNNING"
+    worker.summary = (decoded, time.monotonic())
+    assert collector.diagnostics(source().deviceId)["earlyWarning"] == warning
+    worker.summary = (decoded, time.monotonic() - 4)
+    stale = collector.diagnostics(source().deviceId)
+    assert stale["evaluation"] == "UNAVAILABLE"
+    assert stale["earlyWarning"] == {"modelVersion": "flow-trend-v1", "state": "UNAVAILABLE",
+        "observedAtUtc": warning["observedAtUtc"], "sampleCount": 0, "score": None, "warning": False,
+        "reason": "INACTIVE", "evidence": None}
+    assert decoded.diagnostics["earlyWarning"] == warning
+
+
+@pytest.mark.parametrize("change", [
+    {"extra": 1}, {"modelVersion": "other"}, {"score": 1.1}, {"sampleCount": True}, {"sampleCount": 65},
+    {"observedAtUtc": None}, {"observedAtUtc": "not-a-timestamp"}, {"reason": "WARMUP"},
+    {"state": "WARMING"}, {"warning": "false"},
+    {"evidence": {"currentErrorLpm": 0, "projectedErrorLpm": 1, "slopeLpmPerSecond": float("inf"),
+                  "limitLpm": 2, "horizonSeconds": 1}},
+])
+def test_worker_rejects_invalid_optional_flow_warning(change):
+    payload = frame()
+    warning = ready_early_warning(payload["observations"][0]["observedAtUtc"])
+    payload["diagnostics"]["earlyWarning"] = {**warning, **change}
+    with pytest.raises(ValueError, match="flow early warning"):
+        decode_frame(json.dumps(payload).encode() + b"\n", source().deviceId)
+
+
 def test_summary_accepts_evaluator_issues_for_each_contracted_signal():
     payload = frame()
     evaluator = Evaluator(source().deviceId)

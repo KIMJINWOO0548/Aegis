@@ -48,6 +48,21 @@ describe('honest bounded UI data',()=>{
    {...flow,reason:'C:/private/archive'}, {...flow,observedAtUtc:'yesterday'}, {...flow,sourceRunId:'x'.repeat(129)},
   ])expect(()=>parseSnapshot({...snapshot,devices:[{...device,nativeFlow:invalid}]})).toThrow();
  });
+ it('preserves valid local flow evidence and rejects unusable scores or unbounded fields',()=>{
+  const evidence={currentErrorLpm:0,projectedErrorLpm:0,slopeLpmPerSecond:0,limitLpm:5,horizonSeconds:10};
+  const ready={modelVersion:'flow-trend-v1',state:'READY',observedAtUtc:stamp,sampleCount:8,score:0,warning:false,reason:null,evidence};
+  const warming={...ready,state:'WARMING',observedAtUtc:null,sampleCount:0,score:null,reason:'WARMUP',evidence:null};
+  const parseWarning=(earlyWarning:unknown)=>parseSnapshot({...snapshot,devices:[{...device,
+   diagnostics:{evaluation:'NORMAL',enabled:true,issues:[],earlyWarning}}]}).devices[0].diagnostics?.earlyWarning;
+  expect(parseWarning(ready)).toEqual(ready);
+  expect(parseWarning(warming)).toEqual(warming);
+  for(const invalid of [
+   {...ready,observedAtUtc:null},{...ready,evidence:null},{...ready,score:NaN},{...ready,score:1.01},
+   {...ready,score:-0.01},{...ready,sampleCount:65},{...ready,evidence:{...evidence,limitLpm:0}},
+   {...ready,evidence:{...evidence,horizonSeconds:Infinity}},{...ready,extra:true},
+   {...warming,score:0},{...warming,warning:true},{...warming,reason:'UNKNOWN_CAUSE'},
+  ])expect(()=>parseWarning(invalid)).toThrow('유량 조기 경보 형식 오류');
+ });
  it('keeps device histories isolated even when observation IDs match',()=>{const other={...device,deviceId:'d2',observations:[{...device.observations[0],value:99}]};const h=appendHistory({}, {...snapshot,devices:[device,other]});expect(h.d1.actualFlowLpm[0].v).toBe(10);expect(h.d2.actualFlowLpm[0].v).toBe(99);expect(parseSnapshot({...snapshot,devices:[{...device,diagnostics:{enabled:true,evaluation:'INSUFFICIENT_DATA',issues:[{signalKey:'actualFlowLpm',reasonCode:'GAP',message:'수신 간격'}]}}]}).devices[0].diagnostics?.evaluation).toBe('INSUFFICIENT_DATA');});
  it('rejects unsupported schemas and unbounded or nonnumeric data',()=>{expect(parseSnapshot(snapshot)).toEqual(snapshot);expect(()=>parseSnapshot({...snapshot,schemaVersion:'bad'})).toThrow();expect(()=>parseSnapshot({...snapshot,devices:Array(65).fill(device)})).toThrow();expect(()=>parseSnapshot({...snapshot,devices:[{...device,observations:[{...device.observations[0],value:Infinity}]}]})).toThrow();});
  it('rejects event dispositions that imply resolved causes',()=>{expect(()=>parseSnapshot({...snapshot,devices:[{...device,review:{events:[{disposition:'NORMAL'}]}}]})).toThrow();});

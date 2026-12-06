@@ -90,6 +90,7 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                 var observations = WireValidation.Observations(await GetAsync($"v1/devices/{Uri.EscapeDataString(id)}/observations", deadline.Token), id);
                 var diagnostics = await GetAsync($"v1/devices/{Uri.EscapeDataString(id)}/diagnostics", deadline.Token);
                 if (WireValidation.String(diagnostics, "deviceId") != id) throw new InvalidDataException();
+                var earlyWarning = diagnostics["earlyWarning"];
                 diagnostics = WireValidation.Project(diagnostics, ["deviceId", "enabled", "modelVersion", "evaluation", "sampleCount", "flowErrorEwmaLpm", "issues"]);
                 if (!Enum.GetNames<ObservationEvaluation>().Contains(WireValidation.String(diagnostics, "evaluation")) || diagnostics["sampleCount"]!.GetValue<long>() < 0) throw new InvalidDataException();
                 _ = diagnostics["enabled"]!.GetValue<bool>();
@@ -128,8 +129,21 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                 {
                     var observed = WireValidation.Timestamp(WireValidation.String(observation!, "observedAtUtc"));
                     var received = WireValidation.Timestamp(WireValidation.String(observation!, "receivedAtUtc"));
-                    if (now - observed > TimeSpan.FromSeconds(3) || now - received > TimeSpan.FromSeconds(3) || observed > now.AddSeconds(1) || received > now.AddSeconds(1))
+                    if (!CurrentTimestamp(observed, now) || !CurrentTimestamp(received, now))
                     { if (observation!["quality"]!.GetValue<string>() == "GOOD") observation["quality"] = "STALE"; if (connection?["state"]?.GetValue<string>() == "CONNECTED") connection["state"] = "STALE"; }
+                }
+                if (earlyWarning is not null)
+                {
+                    var collection = ingestion?["collectionStatus"];
+                    var sourceCurrent = mode == "EMULATORS" && connection?["state"]?.GetValue<string>() == "CONNECTED"
+                        && connection["lastReceivedAtUtc"] is { } receipt && CurrentTimestamp(WireValidation.Timestamp(receipt.GetValue<string>()), now)
+                        && (collection is null || collection["freshness"]?.GetValue<string>() == "CURRENT"
+                            && WireValidation.Timestamp(WireValidation.String(collection, "validUntilUtc")) > now);
+                    var flowInputsCurrent = observations.Count(observation =>
+                        (observation?["signalKey"]?.GetValue<string>() is "actualFlowLpm" or "setpointFlowLpm")
+                        && observation["quality"]?.GetValue<string>() == "GOOD") == 2;
+                    if (ProjectEarlyWarning(earlyWarning, sourceCurrent, flowInputsCurrent, now) is { } warning)
+                        diagnostics["earlyWarning"] = warning;
                 }
                 var native = archive.Read(id, equipment, module, nativeAllowed: mode == "EMULATORS");
                 if (native.NativeFlow is { State: "READY" } flow
@@ -178,6 +192,8 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                 }
                 foreach (var observation in device.Observations)
                     if (observation?["quality"]?.GetValue<string>() == "GOOD") observation["quality"] = "STALE";
+                if (device.Diagnostics?["earlyWarning"] is { } warning)
+                    device.Diagnostics["earlyWarning"] = InactiveEarlyWarning(warning["observedAtUtc"]);
                 var unavailable = archive.Snapshot(device.DeviceId);
                 return device with { Review = unavailable ?? device.Review, EngineState = "UNAVAILABLE",
                     NativeFlow = device.NativeFlow is { } native
@@ -187,6 +203,60 @@ public sealed class DashboardCache(GatewaySettings settings, IHttpClientFactory 
                 UpstreamState = "UNAVAILABLE", Message = "Local upstream unavailable; displaying received history.", Devices = history });
         }
     }
+    private static bool CurrentTimestamp(DateTimeOffset timestamp, DateTimeOffset now) =>
+        now - timestamp <= TimeSpan.FromSeconds(3) && timestamp <= now.AddSeconds(1);
+
+    private static JsonObject InactiveEarlyWarning(JsonNode? stamp) => new()
+    {
+        ["modelVersion"] = "flow-trend-v1", ["state"] = "UNAVAILABLE", ["observedAtUtc"] = stamp?.DeepClone(),
+        ["sampleCount"] = 0, ["score"] = null, ["warning"] = false, ["reason"] = "INACTIVE", ["evidence"] = null
+    };
+
+    private static JsonObject? ProjectEarlyWarning(JsonNode value, bool sourceCurrent, bool flowInputsCurrent, DateTimeOffset now)
+    {
+        try
+        {
+            if (value is not JsonObject warning || warning.Count != 8 || JsonText(warning["modelVersion"]) != "flow-trend-v1"
+                || JsonText(warning["state"]) is not ("READY" or "WARMING" or "UNAVAILABLE")
+                || warning["sampleCount"] is not JsonValue sample || !sample.TryGetValue<int>(out var count) || count is < 0 or > 64
+                || warning["warning"] is not JsonValue flag || !flag.TryGetValue<bool>(out var raised)
+                || !warning.TryGetPropertyValue("observedAtUtc", out var stamp)
+                || !warning.TryGetPropertyValue("score", out var score)
+                || !warning.TryGetPropertyValue("reason", out var reason)
+                || !warning.TryGetPropertyValue("evidence", out var evidence)
+                || reason is not null && JsonText(reason) is not ("WARMUP" or "INVALID_INPUT" or "DISCONTINUITY" or "INACTIVE"))
+                return null;
+
+            DateTimeOffset? observed = stamp is null ? null : WireValidation.Timestamp(JsonText(stamp) ?? string.Empty);
+            var ready = JsonText(warning["state"]) == "READY";
+            if (ready ? observed is null || reason is not null || !FiniteNumber(score, out var ratio) || ratio is < 0 or > 1 || !ValidEvidence(evidence)
+                : raised || score is not null || evidence is not null)
+                return null;
+
+            return sourceCurrent && (!ready || flowInputsCurrent) && (observed is null || CurrentTimestamp(observed.Value, now))
+                ? (JsonObject)warning.DeepClone() : InactiveEarlyWarning(stamp);
+        }
+        catch (Exception error) when (error is InvalidDataException or ArgumentException)
+        {
+            return null;
+        }
+    }
+
+    private static string? JsonText(JsonNode? node) =>
+        node is JsonValue value && value.TryGetValue<string>(out var text) ? text : null;
+
+    private static bool FiniteNumber(JsonNode? node, out double number)
+    {
+        number = 0;
+        return node is JsonValue value && value.TryGetValue<double>(out number) && double.IsFinite(number);
+    }
+
+    private static bool ValidEvidence(JsonNode? node) => node is JsonObject evidence && evidence.Count == 5
+        && FiniteNumber(evidence["currentErrorLpm"], out _) && FiniteNumber(evidence["projectedErrorLpm"], out _)
+        && FiniteNumber(evidence["slopeLpmPerSecond"], out _)
+        && FiniteNumber(evidence["limitLpm"], out var limit) && limit > 0
+        && FiniteNumber(evidence["horizonSeconds"], out var horizon) && horizon > 0;
+
     private static Dictionary<string, JsonNode> Index(JsonNode node, ISet<string> ids)
     {
         var result = new Dictionary<string, JsonNode>(StringComparer.Ordinal);

@@ -43,6 +43,85 @@ def feed(engine, start, stop, error=0.0, **kwargs):
         engine.accept(batch(second, error, **kwargs))
 
 
+def test_early_warning_projects_the_observed_flow_trend_before_crossing():
+    engine = evaluator()
+    engine.accept(batch(0))
+    engine.accept(batch(1, error=0.45))
+    assert engine.diagnostics()["earlyWarning"]["state"] == "WARMING"
+
+    engine.accept(batch(2, error=0.90))
+    early = engine.diagnostics()["earlyWarning"]
+    assert early["modelVersion"] == "flow-trend-v1"
+    assert early["state"] == "READY"
+    assert early["warning"] is True
+    assert early["score"] == 1
+    assert early["observedAtUtc"] == (AT + timedelta(seconds=2)).isoformat()
+    assert early["evidence"]["currentErrorLpm"] == pytest.approx(-0.9)
+    assert early["evidence"]["projectedErrorLpm"] == pytest.approx(-1.8)
+    assert early["evidence"]["slopeLpmPerSecond"] == pytest.approx(-0.45)
+    assert engine.diagnostics()["evaluation"] == "INSUFFICIENT_DATA"
+    assert not engine.warnings()
+
+
+def test_early_warning_never_retains_score_across_gaps_bad_inputs_or_disconnect():
+    engine = evaluator()
+    feed(engine, 0, 5, error=2)
+    assert engine.diagnostics()["earlyWarning"]["state"] == "READY"
+    engine.accept(batch(5), continuous=False)
+    early = engine.diagnostics()["earlyWarning"]
+    assert (early["state"], early["reason"], early["score"]) == (
+        "WARMING", "DISCONTINUITY", None
+    )
+    feed(engine, 6, 8)
+    assert engine.diagnostics()["earlyWarning"]["warning"] is False
+    engine.accept(batch(8, change=("actualFlowLpm", {"quality": "MISSING", "value": None})))
+    early = engine.diagnostics()["earlyWarning"]
+    assert (early["state"], early["reason"], early["evidence"]) == (
+        "UNAVAILABLE", "INVALID_INPUT", None
+    )
+    engine.accept(batch(9))
+    assert engine.diagnostics()["earlyWarning"]["sampleCount"] == 1
+    engine.unavailable()
+    early = engine.diagnostics()["earlyWarning"]
+    assert (early["state"], early["reason"], early["warning"], early["score"]) == (
+        "UNAVAILABLE", "INACTIVE", False, None
+    )
+
+
+def test_early_warning_restarts_for_a_changed_setpoint_and_ignores_delayed_batches():
+    engine = evaluator()
+    feed(engine, 0, 4, error=2)
+    before = engine.diagnostics()["earlyWarning"]
+    assert before["warning"]
+    engine.accept(batch(2, error=0))
+    assert engine.diagnostics()["earlyWarning"] == before
+    engine.accept(batch(4, change=("setpointFlowLpm", {"value": 9.0})))
+    early = engine.diagnostics()["earlyWarning"]
+    assert (early["state"], early["sampleCount"], early["evidence"]) == ("WARMING", 1, None)
+
+
+def test_early_warning_remains_ready_across_small_setpoint_fluctuations():
+    engine = evaluator()
+    for second, target in enumerate([10.0, 10.01, 9.99, 10.01]):
+        engine.accept(batch(second, change=("setpointFlowLpm", {"value": target})))
+    early = engine.diagnostics()["earlyWarning"]
+    assert early["state"] == "READY"
+    assert early["sampleCount"] == 4
+    assert early["score"] < 0.1
+    assert early["warning"] is False
+
+
+def test_early_warning_keeps_time_coverage_when_the_source_runs_at_100_hz():
+    engine = evaluator()
+    for step in range(250):
+        engine.accept(batch(step / 100))
+    early = engine.diagnostics()["earlyWarning"]
+    assert early["state"] == "READY"
+    assert 3 <= early["sampleCount"] <= 64
+    assert early["score"] == 0
+    assert early["observedAtUtc"] == (AT + timedelta(seconds=2.49)).isoformat()
+
+
 def test_normal_requires_sixty_consecutive_samples_and_never_invents_a_percentile():
     engine = evaluator()
     feed(engine, 0, 59)
@@ -192,7 +271,7 @@ def test_samples_must_cover_fifty_nine_seconds_and_diagnostics_expose_only_publi
     assert diagnostics["evaluation"] == "INSUFFICIENT_DATA"
     assert diagnostics["flowErrorEwmaLpm"] is None
     assert set(diagnostics) == {"deviceId", "enabled", "modelVersion", "evaluation",
-                                "sampleCount", "flowErrorEwmaLpm", "issues"}
+                                "sampleCount", "flowErrorEwmaLpm", "issues", "earlyWarning"}
     assert diagnostics["enabled"] is True
     assert "scenario" not in json.dumps(diagnostics).lower()
 

@@ -8,7 +8,7 @@ import {Button} from '@/components/ui/button';
 import {Card} from '@/components/ui/card';
 import {Input} from '@/components/ui/input';
 import {useDashboard} from './use-dashboard';
-import {formatValue, signalLabels, tagState, type Device, type Observation, type Point, type Snapshot} from './data';
+import {formatValue, fresh, isCurrent, signalLabels, tagState, type Device, type Observation, type Point, type Snapshot} from './data';
 import LiveSignalChart from './LiveSignalChart';
 import WorkbenchInspector from './WorkbenchInspector';
 import StoredHistory from './StoredHistory';
@@ -209,7 +209,7 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
   const [selectedDevice,setSelectedDevice] = useState('');
   const [signal,setSignal] = useState('actualFlowLpm');
   const [selection,setSelection] = useState<{deviceId:string;row:PacketRow}>();
-  const [frozen,setFrozen] = useState<Pick<Dashboard,'snapshot'|'history'|'packets'|'now'>>();
+  const [frozen,setFrozen] = useState<Pick<Dashboard,'snapshot'|'history'|'packets'|'now'> & {available:boolean}>();
   const [archive,setArchive] = useState<{signal?:string;incident?:IncidentArchiveTarget;returnView:View}>();
   const [lastIncident,setLastIncident] = useState<string>();
   const [mobileNav,setMobileNav] = useState(false);
@@ -219,6 +219,9 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
   const device:Device|undefined = devices.find(item => item.deviceId === selectedDevice) ?? devices[0];
   const deviceId = device?.deviceId;
   const available = dashboard.connected && !dashboard.error;
+  const warningAt = device?.diagnostics?.earlyWarning?.observedAtUtc;
+  const flowAvailable = isCurrent(snapshot,device,now,frozen?.available ?? available)
+    && (!warningAt || fresh(warningAt,now));
   const received = deviceId ? packets[deviceId] ?? emptyPackets : emptyPackets;
   const {rows,pending,showLatest} = usePacketWindow(deviceId,received);
   const pinned = selection?.deviceId === device?.deviceId ? selection?.row : undefined;
@@ -281,7 +284,7 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
     show('archive');
   }
   function toggleLive() {
-    setFrozen(frozen ? undefined : {snapshot,history:getLiveHistory(),packets,now});
+    setFrozen(frozen ? undefined : {snapshot,history:getLiveHistory(),packets,now,available});
   }
 
   return <div className="worksheet-shell workbench-shell">
@@ -405,7 +408,7 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
         </div>}
       </main>
       {view === 'signals' && <WorkbenchInspector device={device} observation={selected?.observation}
-        evidence={inspected} inference={snapshot?.inference}/>}
+        evidence={inspected} inference={snapshot?.inference} flowAvailable={flowAvailable} flowPaused={!!frozen}/>}
     </div>
 
     <footer className="wb-status" aria-label="Runtime status">

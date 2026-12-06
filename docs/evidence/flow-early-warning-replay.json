@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "flow-early-warning-replay-1",
+  "archiveFormat": "RAW_V1",
+  "sourceDeclaration": "SIMULATOR",
+  "baseline": "ewma-flow-dev-1",
+  "candidate": "flow-trend-v1",
+  "ordering": "Source sequence within each independent device/run; no fitting across runs.",
+  "scoring": "First new alert onset inside each half-open episode. Delays use observation time.",
+  "coverage": "False alarms are unknown without evaluated batches in labeled negative exposure.",
+  "runs": [
+    {
+      "deviceId": "EQ-SUPPLY-01",
+      "runId": "3c5e0663-c00c-42a4-bfed-905872daeddd",
+      "firstObservedAtUtc": "2026-12-06T14:03:23.926000+00:00",
+      "lastObservedAtUtc": "2026-12-06T14:07:15.926000+00:00",
+      "firstSequence": 0,
+      "lastSequence": 232,
+      "batches": 233,
+      "missingSequences": 0,
+      "models": {
+        "ewma": {
+          "states": {
+            "INSUFFICIENT_DATA": 59,
+            "NORMAL": 150,
+            "ANOMALOUS": 24
+          },
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-12-06T14:06:52.926000+00:00",
+              "receivedAtUtc": "2026-12-06T14:06:52.933863+00:00"
+            }
+          ],
+          "labeledMetrics": {
+            "fromUtc": "2026-12-06T14:03:23.926000+00:00",
+            "toUtc": "2026-12-06T14:07:15.926000+00:00",
+            "labeledNegativeSeconds": 60.0,
+            "labeledNegativeReadyBatches": 1,
+            "falseAlarms": 0,
+            "episodesDetected": 1,
+            "episodesMissed": 0,
+            "duplicateAlarmsDuringEpisodes": 0,
+            "episodes": [
+              {
+                "startAtUtc": "2026-12-06T14:04:23.926000+00:00",
+                "endAtUtc": "2026-12-06T14:07:15.926000+00:00",
+                "readyBatches": 172,
+                "firstAlarm": {
+                  "observedAtUtc": "2026-12-06T14:06:52.926000+00:00",
+                  "receivedAtUtc": "2026-12-06T14:06:52.933863+00:00"
+                },
+                "detectionDelaySeconds": 149.0
+              }
+            ]
+          }
+        },
+        "earlyWarning": {
+          "states": {
+            "WARMING": 2,
+            "READY": 231
+          },
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-12-06T14:04:38.926000+00:00",
+              "receivedAtUtc": "2026-12-06T14:04:39.004998+00:00"
+            }
+          ],
+          "labeledMetrics": {
+            "fromUtc": "2026-12-06T14:03:23.926000+00:00",
+            "toUtc": "2026-12-06T14:07:15.926000+00:00",
+            "labeledNegativeSeconds": 60.0,
+            "labeledNegativeReadyBatches": 58,
+            "falseAlarms": 0,
+            "episodesDetected": 1,
+            "episodesMissed": 0,
+            "duplicateAlarmsDuringEpisodes": 0,
+            "episodes": [
+              {
+                "startAtUtc": "2026-12-06T14:04:23.926000+00:00",
+                "endAtUtc": "2026-12-06T14:07:15.926000+00:00",
+                "readyBatches": 172,
+                "firstAlarm": {
+                  "observedAtUtc": "2026-12-06T14:04:38.926000+00:00",
+                  "receivedAtUtc": "2026-12-06T14:04:39.004998+00:00"
+                },
+                "detectionDelaySeconds": 15.0,
+                "leadVsEwmaSeconds": 134.0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "deviceId": "EQ-SUPPLY-02",
+      "runId": "81cdbaf6-6c57-4a01-8685-0e2197e1ca6a",
+      "firstObservedAtUtc": "2026-12-06T14:03:23.991000+00:00",
+      "lastObservedAtUtc": "2026-12-06T14:07:15.991000+00:00",
+      "firstSequence": 0,
+      "lastSequence": 232,
+      "batches": 233,
+      "missingSequences": 0,
+      "models": {
+        "ewma": {
+          "states": {
+            "INSUFFICIENT_DATA": 59,
+            "NORMAL": 174
+          },
+          "alertOnsets": [],
+          "labeledMetrics": {
+            "fromUtc": "2026-12-06T14:03:23.991000+00:00",
+            "toUtc": "2026-12-06T14:07:15.991000+00:00",
+            "labeledNegativeSeconds": 232.0,
+            "labeledNegativeReadyBatches": 173,
+            "falseAlarms": 0,
+            "episodesDetected": 0,
+            "episodesMissed": 0,
+            "duplicateAlarmsDuringEpisodes": 0,
+            "episodes": []
+          }
+        },
+        "earlyWarning": {
+          "states": {
+            "WARMING": 2,
+            "READY": 231
+          },
+          "alertOnsets": [],
+          "labeledMetrics": {
+            "fromUtc": "2026-12-06T14:03:23.991000+00:00",
+            "toUtc": "2026-12-06T14:07:15.991000+00:00",
+            "labeledNegativeSeconds": 232.0,
+            "labeledNegativeReadyBatches": 230,
+            "falseAlarms": 0,
+            "episodesDetected": 0,
+            "episodesMissed": 0,
+            "duplicateAlarmsDuringEpisodes": 0,
+            "episodes": []
+          }
+        }
+      }
+    }
+  ]
+}

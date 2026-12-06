@@ -19,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 
 from aegis.contracts import (VERSION, DeviceHealth, ModeId, Number, Observation,
                              ObservationEvaluation, ObservationQuality, SignalKey, UtcTimestamp)
+from aegis.flow_early_warning import inactive_early_warning
 from aegis.observability import make_event, write_event
 
 
@@ -616,7 +617,8 @@ class Collector:
         if device_id in self._evaluators:
             result = self._evaluators[device_id].diagnostics()
             if not current:
-                result.update(evaluation="UNAVAILABLE")
+                result.update(evaluation="UNAVAILABLE",
+                              earlyWarning=inactive_early_warning(result["earlyWarning"]))
             return result
         return {"deviceId": device_id, "enabled": False, "modelVersion": None,
             "evaluation": "INSUFFICIENT_DATA" if current else "UNAVAILABLE", "sampleCount": 0,

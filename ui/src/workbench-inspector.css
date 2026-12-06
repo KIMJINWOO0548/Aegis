@@ -51,6 +51,101 @@
   color: var(--text-secondary, #a1a1aa);
 }
 
+.wb-flow-advisory {
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-subtle, #ffffff14);
+}
+
+.wb-flow-heading,
+.wb-flow-context,
+.wb-flow-score,
+.wb-flow-evidence > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wb-flow-heading {
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.wb-flow-heading h3 {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.wb-flow-context,
+.wb-flow-paused,
+.wb-flow-calculation,
+.wb-flow-score dt,
+.wb-flow-evidence dt {
+  color: var(--text-secondary, #a1a1aa);
+  font-size: 11px;
+}
+
+.wb-flow-context > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wb-flow-context time {
+  flex-shrink: 0;
+}
+
+.wb-flow-paused {
+  margin-left: auto;
+}
+
+.wb-flow-score {
+  align-items: end;
+  padding-top: 8px;
+  margin: 0 0 3px;
+}
+
+.wb-flow-advisory .wb-inspector-subheading {
+  margin-top: 12px;
+}
+
+.wb-flow-score dd,
+.wb-flow-evidence dd {
+  margin: 2px 0 0;
+}
+
+.wb-flow-score strong {
+  font-size: 22px;
+  font-weight: 650;
+}
+
+.wb-flow-score small {
+  color: var(--text-secondary, #a1a1aa);
+}
+
+.wb-flow-alarm {
+  text-align: right;
+}
+
+.wb-flow-alarm dd {
+  color: var(--status-warn, #f59e0b);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.wb-flow-evidence {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+
+.wb-flow-evidence dd {
+  margin: 0;
+  font-size: 11px;
+  text-align: right;
+}
+
 .wb-inspector-muted,
 .wb-inspector-summary {
   font-size: 12px;
@@ -78,6 +173,10 @@
 
 .wb-inspector-context strong,
 .wb-attribution-list strong,
+.wb-flow-context time,
+.wb-flow-score strong,
+.wb-flow-score small,
+.wb-flow-evidence dd,
 .wb-evidence-source strong,
 .wb-hex,
 .wb-hex-pager,
