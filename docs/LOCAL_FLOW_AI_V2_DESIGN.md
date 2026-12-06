@@ -119,3 +119,7 @@ $env:AEGIS_DASHBOARD_TOKEN = [Convert]::ToHexString([Security.Cryptography.Rando
 SHADOW에서 브라우저로 도착한 스냅샷 10개 중 9개가 `READY`였다. 점수가 표시된 상태에서 브라우저를 일시 정지하고 실제 합성 소스 프로세스를 중단하자 1.55초 후 점수가 지워졌다. 소스 복구 후에도 빈 상태가 유지됐고, 재개한 뒤 최신 점수가 표시됐다. 다시 일시 정지하고 Gateway 프로세스를 종료했을 때 점수는 96ms 후 지워졌다.
 
 별도 Lighthouse 13.6 데스크톱 측정에서는 8개 태그와 50ms 소스 간격을 사용했다. 초기 화면의 CLS는 0.0082였고, 성능과 접근성 점수는 각각 100이었다. 페이지 로드 제한 시간 경고가 기록되어 이 수치는 참고값으로 남긴다.
+
+## 4단계 현장 승격 검토
+
+승인된 독립 현장 보류셋을 확보할 때까지 승격을 보류하고 SHADOW를 유지한다. [현장 승격 검토 보고서](LOCAL_FLOW_AI_STAGE4_PROMOTION_REVIEW.md)
