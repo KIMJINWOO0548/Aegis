@@ -1,0 +1,5544 @@
+{
+  "comparisonsToPid": [
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-steady",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "normal-steady",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-steady",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "normal-steady",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-steady",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "normal-steady",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-up",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-up",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-up",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-up",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-up",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-up",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-down",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-down",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-down",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-down",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-down",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-down",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-loss",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "supply-loss",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-loss",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "supply-loss",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-loss",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "supply-loss",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-fluctuation",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "supply-fluctuation",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-fluctuation",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "supply-fluctuation",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-fluctuation",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "supply-fluctuation",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-interlock",
+      "detectionLeadToPidTripSeconds": -2.083333,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": 0.0,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "supply-interlock",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": 0.0,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-interlock",
+      "detectionLeadToPidTripSeconds": -2.083333,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": 0.0,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "supply-interlock",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": 0.0,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-interlock",
+      "detectionLeadToPidTripSeconds": -2.083333,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": 0.0,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "supply-interlock",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": 0.0,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-lag",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "valve-lag",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-lag",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "valve-lag",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-lag",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "valve-lag",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-stiction",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "valve-stiction",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-stiction",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "valve-stiction",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-stiction",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "valve-stiction",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-bias",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "sensor-bias",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-bias",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "sensor-bias",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-bias",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "sensor-bias",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-drift",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "sensor-drift",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-drift",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "sensor-drift",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-drift",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "sensor-drift",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-missing",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "sensor-missing",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-missing",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "sensor-missing",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-missing",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "sensor-missing",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "downstream-load",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "downstream-load",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "downstream-load",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "downstream-load",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "downstream-load",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "downstream-load",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "pressure-and-sensor",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "pressure-and-sensor",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 1701,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "pressure-and-sensor",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "pressure-and-sensor",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 2897,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_PERSISTENCE",
+      "case": "pressure-and-sensor",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    },
+    {
+      "applicationLeadToPidTripSeconds": null,
+      "arm": "PID_V3",
+      "case": "pressure-and-sensor",
+      "detectionLeadToPidTripSeconds": null,
+      "extraTrip": false,
+      "seed": 3923,
+      "tripDelaySeconds": null,
+      "tripPreventedWithinWindow": false
+    }
+  ],
+  "fieldMode": "SHADOW",
+  "fieldPromotion": false,
+  "immutableReplayArm": "PID",
+  "inputs": {
+    "approvalDelayTicks": 15,
+    "cases": [
+      {
+        "expected_fault_class": null,
+        "name": "normal-steady",
+        "scenario": {
+          "faults": [],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": null,
+        "name": "normal-setpoint-up",
+        "scenario": {
+          "faults": [],
+          "setpoints": [
+            {
+              "flow_lpm": 11.0,
+              "tick": 180
+            }
+          ]
+        }
+      },
+      {
+        "expected_fault_class": null,
+        "name": "normal-setpoint-down",
+        "scenario": {
+          "faults": [],
+          "setpoints": [
+            {
+              "flow_lpm": 9.0,
+              "tick": 180
+            }
+          ]
+        }
+      },
+      {
+        "expected_fault_class": "SUPPLY_PRESSURE_FAULT",
+        "name": "supply-loss",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "SUPPLY_LOSS",
+              "magnitude": 64,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": "SUPPLY_PRESSURE_FAULT",
+        "name": "supply-fluctuation",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "SUPPLY_OSCILLATION",
+              "magnitude": 48,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": "SUPPLY_PRESSURE_FAULT",
+        "name": "supply-interlock",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "SUPPLY_LOSS",
+              "magnitude": 160,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": "VALVE_TRACKING_FAULT",
+        "name": "valve-lag",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "VALVE_LAG",
+              "magnitude": 3.0,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            },
+            {
+              "end_tick": 600,
+              "kind": "DOWNSTREAM_LOAD",
+              "magnitude": 0.62,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": "VALVE_TRACKING_FAULT",
+        "name": "valve-stiction",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "VALVE_STICTION",
+              "magnitude": 14,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            },
+            {
+              "end_tick": 600,
+              "kind": "DOWNSTREAM_LOAD",
+              "magnitude": 0.62,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": "SENSOR_FAULT",
+        "name": "sensor-bias",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "SENSOR_BIAS",
+              "magnitude": -2.4,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": "SENSOR_FAULT",
+        "name": "sensor-drift",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "SENSOR_DRIFT",
+              "magnitude": -0.35,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": "SENSOR_FAULT",
+        "name": "sensor-missing",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "SENSOR_MISSING",
+              "magnitude": 0.0,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": "DOWNSTREAM_LOAD_CHANGE",
+        "name": "downstream-load",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "DOWNSTREAM_LOAD",
+              "magnitude": 1.25,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      },
+      {
+        "expected_fault_class": null,
+        "name": "pressure-and-sensor",
+        "scenario": {
+          "faults": [
+            {
+              "end_tick": 600,
+              "kind": "SUPPLY_LOSS",
+              "magnitude": 64,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            },
+            {
+              "end_tick": 600,
+              "kind": "SENSOR_BIAS",
+              "magnitude": -1.5,
+              "period_seconds": 2.0,
+              "signal_key": "actualFlowLpm",
+              "slip_jump_pct": 2.0,
+              "start_tick": 180
+            }
+          ],
+          "setpoints": []
+        }
+      }
+    ],
+    "durationTicks": 1200,
+    "dwellTicks": 120,
+    "eventOnsetTick": 180,
+    "faultClearTick": 600,
+    "guard": {
+      "adjustment_pct": 1.5,
+      "cooldown_ticks": 30,
+      "cumulative_pct": 4.5,
+      "effect_per_pct_high": 0.16,
+      "effect_per_pct_low": 0.04,
+      "lifetime_ticks": 60,
+      "maximum_flow_lpm": 13.0,
+      "maximum_pressure_kpa": 300.0,
+      "maximum_valve_pct": 90,
+      "minimum_flow_lpm": 7.0,
+      "minimum_pressure_kpa": 160.0,
+      "pressure_draw_per_pct": 1.0
+    },
+    "hz": 60,
+    "plant": {
+      "dt_seconds": 0.016666666666666666,
+      "initial_setpoint_lpm": 10.0,
+      "low_flow_dwell_seconds": 1.5,
+      "max_adjustment_pct": 4.0,
+      "max_flow_lpm": 16.0,
+      "max_supply_pressure_kpa": 320.0,
+      "max_valve_rate_pct_per_second": 50.0,
+      "min_flow_ratio": 0.58,
+      "min_supply_pressure_kpa": 130.0,
+      "sensor_noise_scale": 1.0
+    },
+    "seeds": [
+      1701,
+      2897,
+      3923
+    ],
+    "toleranceLpm": 0.25
+  },
+  "modelVersion": "equipment-rca-rules-v1",
+  "policyVersion": "equipment-guardrails-v1",
+  "runs": [
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "normal-steady",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 420
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.001257,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "4d6d781b-0079-57b9-9f76-a9a0e22a63a6",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "d4297c6e42ae23f72a7e41434c663a714b071bc05c5ef58fc8762b9e347b1ee1",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-steady",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 420
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.001257,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "4d6d781b-0079-57b9-9f76-a9a0e22a63a6",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "d4297c6e42ae23f72a7e41434c663a714b071bc05c5ef58fc8762b9e347b1ee1",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "normal-steady",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 420
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.001257,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "4d6d781b-0079-57b9-9f76-a9a0e22a63a6",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "d4297c6e42ae23f72a7e41434c663a714b071bc05c5ef58fc8762b9e347b1ee1",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "normal-steady",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 420
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.002042,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "f422a943-4990-53ce-9b91-e2568c53b4c3",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "3800dd8ea207b7750c71e8d4bbd5f60e8a4fe807982a9b2b3159922edc4e0e20",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-steady",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 420
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.002042,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "f422a943-4990-53ce-9b91-e2568c53b4c3",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "3800dd8ea207b7750c71e8d4bbd5f60e8a4fe807982a9b2b3159922edc4e0e20",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "normal-steady",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 420
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.002042,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "f422a943-4990-53ce-9b91-e2568c53b4c3",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "3800dd8ea207b7750c71e8d4bbd5f60e8a4fe807982a9b2b3159922edc4e0e20",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "normal-steady",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 420
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.001524,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b5fc0bab-c3ea-56ca-a65b-e4308b14afd5",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "ae0e647961755d1350be949c60f618fa7689d710d2d82ff159536daccf9c81ad",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-steady",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 420
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.001524,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b5fc0bab-c3ea-56ca-a65b-e4308b14afd5",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "ae0e647961755d1350be949c60f618fa7689d710d2d82ff159536daccf9c81ad",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "normal-steady",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 420
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.001524,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b5fc0bab-c3ea-56ca-a65b-e4308b14afd5",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "ae0e647961755d1350be949c60f618fa7689d710d2d82ff159536daccf9c81ad",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "normal-setpoint-up",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 154,
+        "NORMAL_STEADY": 212,
+        "UNRESOLVED": 54
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.04648,
+      "overshootOfSetpointStepPct": 4.648045,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "5e63d4fc-b2ea-5610-b235-ef1e9682b5ef",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.766667,
+      "traceSha256": "87480942f42a418f4ae9f2e5345c4b4cdf35297da95d97b9eb95ab55cc42c96a",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-up",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 154,
+        "NORMAL_STEADY": 212,
+        "UNRESOLVED": 54
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.04648,
+      "overshootOfSetpointStepPct": 4.648045,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "5e63d4fc-b2ea-5610-b235-ef1e9682b5ef",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.766667,
+      "traceSha256": "87480942f42a418f4ae9f2e5345c4b4cdf35297da95d97b9eb95ab55cc42c96a",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-up",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 154,
+        "NORMAL_STEADY": 212,
+        "UNRESOLVED": 54
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.04648,
+      "overshootOfSetpointStepPct": 4.648045,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "5e63d4fc-b2ea-5610-b235-ef1e9682b5ef",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.766667,
+      "traceSha256": "87480942f42a418f4ae9f2e5345c4b4cdf35297da95d97b9eb95ab55cc42c96a",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "normal-setpoint-up",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 154,
+        "NORMAL_STEADY": 210,
+        "UNRESOLVED": 56
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.048066,
+      "overshootOfSetpointStepPct": 4.806583,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "8773a1e6-e4b8-53c2-82cb-21ba6dc7c5a6",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.766667,
+      "traceSha256": "f8b58e51da15a6a5a237883bef97456a6f4a5bd98ddf87b016211fc027d0a769",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-up",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 154,
+        "NORMAL_STEADY": 210,
+        "UNRESOLVED": 56
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.048066,
+      "overshootOfSetpointStepPct": 4.806583,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "8773a1e6-e4b8-53c2-82cb-21ba6dc7c5a6",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.766667,
+      "traceSha256": "f8b58e51da15a6a5a237883bef97456a6f4a5bd98ddf87b016211fc027d0a769",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-up",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 154,
+        "NORMAL_STEADY": 210,
+        "UNRESOLVED": 56
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.048066,
+      "overshootOfSetpointStepPct": 4.806583,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "8773a1e6-e4b8-53c2-82cb-21ba6dc7c5a6",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.766667,
+      "traceSha256": "f8b58e51da15a6a5a237883bef97456a6f4a5bd98ddf87b016211fc027d0a769",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "normal-setpoint-up",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 154,
+        "NORMAL_STEADY": 210,
+        "UNRESOLVED": 56
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.046962,
+      "overshootOfSetpointStepPct": 4.69618,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "e8f80d10-d3ef-54e4-9e15-f8612a8a862f",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.766667,
+      "traceSha256": "a9c276182040451eba86aedf8c31913321e12aaa8a789c0f6b7cc0e6ac3fd40c",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-up",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 154,
+        "NORMAL_STEADY": 210,
+        "UNRESOLVED": 56
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.046962,
+      "overshootOfSetpointStepPct": 4.69618,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "e8f80d10-d3ef-54e4-9e15-f8612a8a862f",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.766667,
+      "traceSha256": "a9c276182040451eba86aedf8c31913321e12aaa8a789c0f6b7cc0e6ac3fd40c",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-up",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 154,
+        "NORMAL_STEADY": 210,
+        "UNRESOLVED": 56
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.046962,
+      "overshootOfSetpointStepPct": 4.69618,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "e8f80d10-d3ef-54e4-9e15-f8612a8a862f",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.766667,
+      "traceSha256": "a9c276182040451eba86aedf8c31913321e12aaa8a789c0f6b7cc0e6ac3fd40c",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "normal-setpoint-down",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 157,
+        "NORMAL_STEADY": 213,
+        "UNRESOLVED": 50
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.066827,
+      "overshootOfSetpointStepPct": 6.682747,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "50ceda4d-fb82-59b5-a4f0-d4639071eec7",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.683333,
+      "traceSha256": "2f1eff6fb762c559e614bf57788e260ea89a48fe93abcd3e32d24e0943ca4b0a",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-down",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 157,
+        "NORMAL_STEADY": 213,
+        "UNRESOLVED": 50
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.066827,
+      "overshootOfSetpointStepPct": 6.682747,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "50ceda4d-fb82-59b5-a4f0-d4639071eec7",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.683333,
+      "traceSha256": "2f1eff6fb762c559e614bf57788e260ea89a48fe93abcd3e32d24e0943ca4b0a",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-down",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 157,
+        "NORMAL_STEADY": 213,
+        "UNRESOLVED": 50
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.066827,
+      "overshootOfSetpointStepPct": 6.682747,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "50ceda4d-fb82-59b5-a4f0-d4639071eec7",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.683333,
+      "traceSha256": "2f1eff6fb762c559e614bf57788e260ea89a48fe93abcd3e32d24e0943ca4b0a",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "normal-setpoint-down",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 156,
+        "NORMAL_STEADY": 213,
+        "UNRESOLVED": 51
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.068317,
+      "overshootOfSetpointStepPct": 6.831736,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "d5f08291-17c5-51ec-9c6c-fec5b7a141a7",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.683333,
+      "traceSha256": "9650969da037dd8356e69d297c2d744ba01697742d24c6b7a425d91657859bcb",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-down",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 156,
+        "NORMAL_STEADY": 213,
+        "UNRESOLVED": 51
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.068317,
+      "overshootOfSetpointStepPct": 6.831736,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "d5f08291-17c5-51ec-9c6c-fec5b7a141a7",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.683333,
+      "traceSha256": "9650969da037dd8356e69d297c2d744ba01697742d24c6b7a425d91657859bcb",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-down",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 156,
+        "NORMAL_STEADY": 213,
+        "UNRESOLVED": 51
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.068317,
+      "overshootOfSetpointStepPct": 6.831736,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "d5f08291-17c5-51ec-9c6c-fec5b7a141a7",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.683333,
+      "traceSha256": "9650969da037dd8356e69d297c2d744ba01697742d24c6b7a425d91657859bcb",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "normal-setpoint-down",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 157,
+        "NORMAL_STEADY": 213,
+        "UNRESOLVED": 50
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.06685,
+      "overshootOfSetpointStepPct": 6.685043,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b87c43ef-bb36-54a6-83af-856097f3ebfc",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.683333,
+      "traceSha256": "0b776670ca4ba3b9793795758c115d570206ea2c03a9724a89345e433d923e05",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "normal-setpoint-down",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 157,
+        "NORMAL_STEADY": 213,
+        "UNRESOLVED": 50
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.06685,
+      "overshootOfSetpointStepPct": 6.685043,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b87c43ef-bb36-54a6-83af-856097f3ebfc",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.683333,
+      "traceSha256": "0b776670ca4ba3b9793795758c115d570206ea2c03a9724a89345e433d923e05",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "normal-setpoint-down",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_SETPOINT_TRANSIENT": 157,
+        "NORMAL_STEADY": 213,
+        "UNRESOLVED": 50
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 1200,
+      "normalProposals": 0,
+      "overshootLpm": 0.06685,
+      "overshootOfSetpointStepPct": 6.685043,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b87c43ef-bb36-54a6-83af-856097f3ebfc",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 0.683333,
+      "traceSha256": "0b776670ca4ba3b9793795758c115d570206ea2c03a9724a89345e433d923e05",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "supply-loss",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "SUPPLY_PRESSURE_FAULT": 404,
+        "UNRESOLVED": 16
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 196,
+      "firstRcaHypothesisTick": 196,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.677946,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "4e30c8f3-2350-5f2e-8540-fb29d1c1364b",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 6.583333,
+      "settledFromOnsetSeconds": 13.583333,
+      "traceSha256": "e61d15429b49242deaa64f1b6f0f7479f4bda71d71a69ec412baf4166bca25e4",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-loss",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "SUPPLY_PRESSURE_FAULT": 404,
+        "UNRESOLVED": 16
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 196,
+      "firstRcaHypothesisTick": 196,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.677946,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "4e30c8f3-2350-5f2e-8540-fb29d1c1364b",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 6.583333,
+      "settledFromOnsetSeconds": 13.583333,
+      "traceSha256": "e61d15429b49242deaa64f1b6f0f7479f4bda71d71a69ec412baf4166bca25e4",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 3,
+      "arm": "PID_V3",
+      "case": "supply-loss",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "SUPPLY_PRESSURE_FAULT": 404,
+        "UNRESOLVED": 16
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 3,
+      "firstApplicationTick": 212,
+      "firstApprovalTick": 211,
+      "firstDetectionTick": 196,
+      "firstExpectedDiagnosisTick": 196,
+      "firstRcaHypothesisTick": 196,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.677754,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 3,
+      "reviews": [
+        {
+          "appliedAdjustmentPct": 0.9768810833333319,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 256,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 196,
+            "proposal_id": "a60d118bf465a6b26ff415f1",
+            "revision": 1,
+            "run_id": "4e30c8f3-2350-5f2e-8540-fb29d1c1364b"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 211
+        },
+        {
+          "appliedAdjustmentPct": 0.7596513333333235,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 301,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 241,
+            "proposal_id": "c6b8bdf93956c4be046fb4a0",
+            "revision": 1,
+            "run_id": "4e30c8f3-2350-5f2e-8540-fb29d1c1364b"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 256
+        },
+        {
+          "appliedAdjustmentPct": 0.9100134166666578,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 346,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 286,
+            "proposal_id": "93105c3d5bd354781c8d810e",
+            "revision": 1,
+            "run_id": "4e30c8f3-2350-5f2e-8540-fb29d1c1364b"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 301
+        }
+      ],
+      "runId": "4e30c8f3-2350-5f2e-8540-fb29d1c1364b",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 6.583333,
+      "settledFromOnsetSeconds": 13.583333,
+      "traceSha256": "8c45faaff1297a6a6bd46b4b9006a2fad8f273778cb73488b1beb99c677edad0",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "supply-loss",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "SUPPLY_PRESSURE_FAULT": 404,
+        "UNRESOLVED": 16
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 196,
+      "firstRcaHypothesisTick": 196,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.678081,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "dda7edf9-e6b2-54ef-90d6-d6d1c13e1fca",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 6.6,
+      "settledFromOnsetSeconds": 13.6,
+      "traceSha256": "06a5527c1a33db8145ae8139debb1a951c25bd05a69a20e19e7614260e5149ff",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-loss",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "SUPPLY_PRESSURE_FAULT": 404,
+        "UNRESOLVED": 16
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 196,
+      "firstRcaHypothesisTick": 196,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.678081,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "dda7edf9-e6b2-54ef-90d6-d6d1c13e1fca",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 6.6,
+      "settledFromOnsetSeconds": 13.6,
+      "traceSha256": "06a5527c1a33db8145ae8139debb1a951c25bd05a69a20e19e7614260e5149ff",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 3,
+      "arm": "PID_V3",
+      "case": "supply-loss",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "SUPPLY_PRESSURE_FAULT": 404,
+        "UNRESOLVED": 16
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 3,
+      "firstApplicationTick": 212,
+      "firstApprovalTick": 211,
+      "firstDetectionTick": 196,
+      "firstExpectedDiagnosisTick": 196,
+      "firstRcaHypothesisTick": 196,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.677859,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 3,
+      "reviews": [
+        {
+          "appliedAdjustmentPct": 0.9852953749999998,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 256,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 196,
+            "proposal_id": "dd3e4062a419cd447cc96c48",
+            "revision": 1,
+            "run_id": "dda7edf9-e6b2-54ef-90d6-d6d1c13e1fca"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 211
+        },
+        {
+          "appliedAdjustmentPct": 0.6511320000000111,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 301,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 241,
+            "proposal_id": "f8c98b419a1aaa1a8e1e74bf",
+            "revision": 1,
+            "run_id": "dda7edf9-e6b2-54ef-90d6-d6d1c13e1fca"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 256
+        },
+        {
+          "appliedAdjustmentPct": 1.0820063749999917,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 346,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 286,
+            "proposal_id": "9400944cdc3a74537f8c4817",
+            "revision": 1,
+            "run_id": "dda7edf9-e6b2-54ef-90d6-d6d1c13e1fca"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 301
+        }
+      ],
+      "runId": "dda7edf9-e6b2-54ef-90d6-d6d1c13e1fca",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 6.583333,
+      "settledFromOnsetSeconds": 13.583333,
+      "traceSha256": "4a85e51d3e87f961b6c98abf304dda58ecf4843ef01d7b48609c8d285c44f58f",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "supply-loss",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "SUPPLY_PRESSURE_FAULT": 404,
+        "UNRESOLVED": 16
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 196,
+      "firstRcaHypothesisTick": 196,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.676915,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "0bce5f63-e4e0-5101-884a-08098c5cd672",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 6.583333,
+      "settledFromOnsetSeconds": 13.583333,
+      "traceSha256": "81b062a377b0f4c8a333dddddce83cac23cc4c04c7bde5da492bc78fad2ba11f",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-loss",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "SUPPLY_PRESSURE_FAULT": 404,
+        "UNRESOLVED": 16
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 196,
+      "firstRcaHypothesisTick": 196,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.676915,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "0bce5f63-e4e0-5101-884a-08098c5cd672",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 6.583333,
+      "settledFromOnsetSeconds": 13.583333,
+      "traceSha256": "81b062a377b0f4c8a333dddddce83cac23cc4c04c7bde5da492bc78fad2ba11f",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 3,
+      "arm": "PID_V3",
+      "case": "supply-loss",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "SUPPLY_PRESSURE_FAULT": 404,
+        "UNRESOLVED": 16
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 3,
+      "firstApplicationTick": 212,
+      "firstApprovalTick": 211,
+      "firstDetectionTick": 196,
+      "firstExpectedDiagnosisTick": 196,
+      "firstRcaHypothesisTick": 196,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.676687,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 3,
+      "reviews": [
+        {
+          "appliedAdjustmentPct": 0.7766947500000114,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 256,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 196,
+            "proposal_id": "19ce5a51e557db316cbc2d11",
+            "revision": 1,
+            "run_id": "0bce5f63-e4e0-5101-884a-08098c5cd672"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 211
+        },
+        {
+          "appliedAdjustmentPct": 1.018651166666686,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 301,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 241,
+            "proposal_id": "6185198022a5dbedcf2aab32",
+            "revision": 1,
+            "run_id": "0bce5f63-e4e0-5101-884a-08098c5cd672"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 256
+        },
+        {
+          "appliedAdjustmentPct": 1.2323233750000213,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 346,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 286,
+            "proposal_id": "d9245b55b4ef878d6682f19f",
+            "revision": 1,
+            "run_id": "0bce5f63-e4e0-5101-884a-08098c5cd672"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 301
+        }
+      ],
+      "runId": "0bce5f63-e4e0-5101-884a-08098c5cd672",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 6.583333,
+      "settledFromOnsetSeconds": 13.583333,
+      "traceSha256": "e28ba3fc8f9e50af27cbc3d847bf861200abed4408abf194bd38f65fe94deed1",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "supply-fluctuation",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 38,
+        "SUPPLY_PRESSURE_FAULT": 126,
+        "UNRESOLVED": 256
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 279,
+      "firstRcaHypothesisTick": 279,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.534247,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "d9279451-20f2-5d4c-872d-0b48922f898e",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 0.066667,
+      "settledFromOnsetSeconds": 7.066667,
+      "traceSha256": "b1f60b78fc37d24ac88dfa9a973b5c8d62e0e5f7188833157d8dd482dfa6e3b0",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-fluctuation",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 38,
+        "SUPPLY_PRESSURE_FAULT": 126,
+        "UNRESOLVED": 256
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 279,
+      "firstRcaHypothesisTick": 279,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.534247,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "d9279451-20f2-5d4c-872d-0b48922f898e",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 0.066667,
+      "settledFromOnsetSeconds": 7.066667,
+      "traceSha256": "b1f60b78fc37d24ac88dfa9a973b5c8d62e0e5f7188833157d8dd482dfa6e3b0",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 3,
+      "arm": "PID_V3",
+      "case": "supply-fluctuation",
+      "detectionEdges": 3,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 38,
+        "SUPPLY_PRESSURE_FAULT": 126,
+        "UNRESOLVED": 256
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 3,
+      "firstApplicationTick": 295,
+      "firstApprovalTick": 294,
+      "firstDetectionTick": 279,
+      "firstExpectedDiagnosisTick": 279,
+      "firstRcaHypothesisTick": 279,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.534113,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 3,
+      "reviews": [
+        {
+          "appliedAdjustmentPct": 0.8943587916666402,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 339,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 279,
+            "proposal_id": "80e88c186fdeceadc757dace",
+            "revision": 1,
+            "run_id": "d9279451-20f2-5d4c-872d-0b48922f898e"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 294
+        },
+        {
+          "appliedAdjustmentPct": 0.4908832500000102,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 443,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 383,
+            "proposal_id": "9631b6ed089b8e6f91d7faf5",
+            "revision": 1,
+            "run_id": "d9279451-20f2-5d4c-872d-0b48922f898e"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 398
+        },
+        {
+          "appliedAdjustmentPct": 0.904035458333361,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 564,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 504,
+            "proposal_id": "955d450453ea0577e7076338",
+            "revision": 1,
+            "run_id": "d9279451-20f2-5d4c-872d-0b48922f898e"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 519
+        }
+      ],
+      "runId": "d9279451-20f2-5d4c-872d-0b48922f898e",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 0.066667,
+      "settledFromOnsetSeconds": 7.066667,
+      "traceSha256": "2116fb9ffc6d8717d89f23479a183a8e429a5fe9869eecb03b61f41589608fd8",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "supply-fluctuation",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 39,
+        "SUPPLY_PRESSURE_FAULT": 125,
+        "UNRESOLVED": 256
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 279,
+      "firstRcaHypothesisTick": 279,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.533775,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "9766fb51-900f-5a0e-92a9-067f9a88226a",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 0.066667,
+      "settledFromOnsetSeconds": 7.066667,
+      "traceSha256": "ffbaf7cc754614b2602f3b2a1657e54f2547a65f31a28ad2fa4ba065d1c285d3",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-fluctuation",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 39,
+        "SUPPLY_PRESSURE_FAULT": 125,
+        "UNRESOLVED": 256
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 279,
+      "firstRcaHypothesisTick": 279,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.533775,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "9766fb51-900f-5a0e-92a9-067f9a88226a",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 0.066667,
+      "settledFromOnsetSeconds": 7.066667,
+      "traceSha256": "ffbaf7cc754614b2602f3b2a1657e54f2547a65f31a28ad2fa4ba065d1c285d3",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 3,
+      "arm": "PID_V3",
+      "case": "supply-fluctuation",
+      "detectionEdges": 3,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 39,
+        "SUPPLY_PRESSURE_FAULT": 125,
+        "UNRESOLVED": 256
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 3,
+      "firstApplicationTick": 295,
+      "firstApprovalTick": 294,
+      "firstDetectionTick": 279,
+      "firstExpectedDiagnosisTick": 279,
+      "firstRcaHypothesisTick": 279,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.533579,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 3,
+      "reviews": [
+        {
+          "appliedAdjustmentPct": 0.689733999999973,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 339,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 279,
+            "proposal_id": "4fe2765eb70eac52e60d9633",
+            "revision": 1,
+            "run_id": "9766fb51-900f-5a0e-92a9-067f9a88226a"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 294
+        },
+        {
+          "appliedAdjustmentPct": 1.0644957499999848,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 444,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 384,
+            "proposal_id": "c0782b24bb8d048c8077bf76",
+            "revision": 1,
+            "run_id": "9766fb51-900f-5a0e-92a9-067f9a88226a"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 399
+        },
+        {
+          "appliedAdjustmentPct": 0.8270681666666562,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 564,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 504,
+            "proposal_id": "b39cab0a7e0cf392e53cb248",
+            "revision": 1,
+            "run_id": "9766fb51-900f-5a0e-92a9-067f9a88226a"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 519
+        }
+      ],
+      "runId": "9766fb51-900f-5a0e-92a9-067f9a88226a",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 0.066667,
+      "settledFromOnsetSeconds": 7.066667,
+      "traceSha256": "9268cb2735b852f8ee0ba3ada66f46a992370447978397a164ef0f6cfb6add0e",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "supply-fluctuation",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 38,
+        "SUPPLY_PRESSURE_FAULT": 126,
+        "UNRESOLVED": 256
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 279,
+      "firstRcaHypothesisTick": 279,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.534055,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "d9aea233-b36f-5c2f-a123-5f7abdaea714",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 0.066667,
+      "settledFromOnsetSeconds": 7.066667,
+      "traceSha256": "0161914d9409e4483e6a9d7729b4b748b792a86b5f56b5b7af151274c856dae5",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-fluctuation",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 38,
+        "SUPPLY_PRESSURE_FAULT": 126,
+        "UNRESOLVED": 256
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 279,
+      "firstRcaHypothesisTick": 279,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.534055,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "d9aea233-b36f-5c2f-a123-5f7abdaea714",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 0.066667,
+      "settledFromOnsetSeconds": 7.066667,
+      "traceSha256": "0161914d9409e4483e6a9d7729b4b748b792a86b5f56b5b7af151274c856dae5",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 3,
+      "arm": "PID_V3",
+      "case": "supply-fluctuation",
+      "detectionEdges": 3,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 38,
+        "SUPPLY_PRESSURE_FAULT": 126,
+        "UNRESOLVED": 256
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 3,
+      "firstApplicationTick": 295,
+      "firstApprovalTick": 294,
+      "firstDetectionTick": 279,
+      "firstExpectedDiagnosisTick": 279,
+      "firstRcaHypothesisTick": 279,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.533905,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 3,
+      "reviews": [
+        {
+          "appliedAdjustmentPct": 0.9001430416666452,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 339,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 279,
+            "proposal_id": "882f0c25f5e736d07c69e4d8",
+            "revision": 1,
+            "run_id": "d9aea233-b36f-5c2f-a123-5f7abdaea714"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 294
+        },
+        {
+          "appliedAdjustmentPct": 0.5399334583333513,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 444,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 384,
+            "proposal_id": "a4145f7aa9557a8d8bc51685",
+            "revision": 1,
+            "run_id": "d9aea233-b36f-5c2f-a123-5f7abdaea714"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 399
+        },
+        {
+          "appliedAdjustmentPct": 0.4046978333333513,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 564,
+            "fault_class": "SUPPLY_PRESSURE_FAULT",
+            "issued_tick": 504,
+            "proposal_id": "f1c6716bd65f4651ec14c90c",
+            "revision": 1,
+            "run_id": "d9aea233-b36f-5c2f-a123-5f7abdaea714"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 519
+        }
+      ],
+      "runId": "d9aea233-b36f-5c2f-a123-5f7abdaea714",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 0.066667,
+      "settledFromOnsetSeconds": 7.066667,
+      "traceSha256": "f19a719cb695dd07c1161a685d50c71a05fbf69bccd50941a7d47e711c3c7df4",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "supply-interlock",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 315,
+        "UNRESOLVED": 105
+      },
+      "episodeDiagnosisStates": {
+        "READY": 105,
+        "UNAVAILABLE": 213,
+        "WARMING": 102
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 305,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.0,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "118f2f3f-02ab-54fa-9a8d-bf1585b66d38",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "c3d7a497a737d5026b7108fe65e7a132d15af8acc862df8973de4281a375dbdd",
+      "tripReason": "LOW_SUPPLY_PRESSURE",
+      "tripTick": 180
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-interlock",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "NONE": 315,
+        "UNRESOLVED": 105
+      },
+      "episodeDiagnosisStates": {
+        "READY": 105,
+        "UNAVAILABLE": 213,
+        "WARMING": 102
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": 305,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 305,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.0,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "118f2f3f-02ab-54fa-9a8d-bf1585b66d38",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "c3d7a497a737d5026b7108fe65e7a132d15af8acc862df8973de4281a375dbdd",
+      "tripReason": "LOW_SUPPLY_PRESSURE",
+      "tripTick": 180
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "supply-interlock",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 315,
+        "UNRESOLVED": 105
+      },
+      "episodeDiagnosisStates": {
+        "READY": 105,
+        "UNAVAILABLE": 213,
+        "WARMING": 102
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 305,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.0,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "118f2f3f-02ab-54fa-9a8d-bf1585b66d38",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "c3d7a497a737d5026b7108fe65e7a132d15af8acc862df8973de4281a375dbdd",
+      "tripReason": "LOW_SUPPLY_PRESSURE",
+      "tripTick": 180
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "supply-interlock",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 317,
+        "UNRESOLVED": 103
+      },
+      "episodeDiagnosisStates": {
+        "READY": 103,
+        "UNAVAILABLE": 226,
+        "WARMING": 91
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 305,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.000285,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "a91b465f-3f43-5402-8c82-2890ba268875",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "cac655ab4c66ae44e32a08a4e17deb7a803f630272be9017d72acc1cc9a94a9c",
+      "tripReason": "LOW_SUPPLY_PRESSURE",
+      "tripTick": 180
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-interlock",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "NONE": 317,
+        "UNRESOLVED": 103
+      },
+      "episodeDiagnosisStates": {
+        "READY": 103,
+        "UNAVAILABLE": 226,
+        "WARMING": 91
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": 305,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 305,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.000285,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "a91b465f-3f43-5402-8c82-2890ba268875",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "cac655ab4c66ae44e32a08a4e17deb7a803f630272be9017d72acc1cc9a94a9c",
+      "tripReason": "LOW_SUPPLY_PRESSURE",
+      "tripTick": 180
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "supply-interlock",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 317,
+        "UNRESOLVED": 103
+      },
+      "episodeDiagnosisStates": {
+        "READY": 103,
+        "UNAVAILABLE": 226,
+        "WARMING": 91
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 305,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.000285,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "a91b465f-3f43-5402-8c82-2890ba268875",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "cac655ab4c66ae44e32a08a4e17deb7a803f630272be9017d72acc1cc9a94a9c",
+      "tripReason": "LOW_SUPPLY_PRESSURE",
+      "tripTick": 180
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "supply-interlock",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 304,
+        "UNRESOLVED": 116
+      },
+      "episodeDiagnosisStates": {
+        "READY": 116,
+        "UNAVAILABLE": 212,
+        "WARMING": 92
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 305,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.00076,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "4cb9b98e-6d16-501b-b7e1-a9280fddea8e",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "c6bfd5398a9e975b560363075a02ae375aea401cc5f67017cd2b43e7c91f6bd0",
+      "tripReason": "LOW_SUPPLY_PRESSURE",
+      "tripTick": 180
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "supply-interlock",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "NONE": 304,
+        "UNRESOLVED": 116
+      },
+      "episodeDiagnosisStates": {
+        "READY": 116,
+        "UNAVAILABLE": 212,
+        "WARMING": 92
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": 305,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 305,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.00076,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "4cb9b98e-6d16-501b-b7e1-a9280fddea8e",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "c6bfd5398a9e975b560363075a02ae375aea401cc5f67017cd2b43e7c91f6bd0",
+      "tripReason": "LOW_SUPPLY_PRESSURE",
+      "tripTick": 180
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "supply-interlock",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 304,
+        "UNRESOLVED": 116
+      },
+      "episodeDiagnosisStates": {
+        "READY": 116,
+        "UNAVAILABLE": 212,
+        "WARMING": 92
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 305,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.00076,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "4cb9b98e-6d16-501b-b7e1-a9280fddea8e",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "c6bfd5398a9e975b560363075a02ae375aea401cc5f67017cd2b43e7c91f6bd0",
+      "tripReason": "LOW_SUPPLY_PRESSURE",
+      "tripTick": 180
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "valve-lag",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 144,
+        "UNRESOLVED": 97,
+        "VALVE_TRACKING_FAULT": 179
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 251,
+      "firstRcaHypothesisTick": 251,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.707243,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "c938169f-5e7a-54f3-81c4-484b245dbf69",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 7.016667,
+      "settledFromOnsetSeconds": 14.016667,
+      "traceSha256": "d1b3ef8c722a79e75d859c63d9ea368f4045084014e64da93c93ce452a6cfd3c",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-lag",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 144,
+        "UNRESOLVED": 97,
+        "VALVE_TRACKING_FAULT": 179
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 251,
+      "firstRcaHypothesisTick": 251,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.707243,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "c938169f-5e7a-54f3-81c4-484b245dbf69",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 7.016667,
+      "settledFromOnsetSeconds": 14.016667,
+      "traceSha256": "d1b3ef8c722a79e75d859c63d9ea368f4045084014e64da93c93ce452a6cfd3c",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "valve-lag",
+      "detectionEdges": 5,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 144,
+        "UNRESOLVED": 97,
+        "VALVE_TRACKING_FAULT": 179
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": 251,
+      "firstExpectedDiagnosisTick": 251,
+      "firstRcaHypothesisTick": 251,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.707243,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "c938169f-5e7a-54f3-81c4-484b245dbf69",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 7.016667,
+      "settledFromOnsetSeconds": 14.016667,
+      "traceSha256": "d1b3ef8c722a79e75d859c63d9ea368f4045084014e64da93c93ce452a6cfd3c",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "valve-lag",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 142,
+        "UNRESOLVED": 104,
+        "VALVE_TRACKING_FAULT": 174
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 254,
+      "firstRcaHypothesisTick": 254,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.707231,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b48d3e4d-c21b-559d-8caa-6e907897efc3",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 7.033333,
+      "settledFromOnsetSeconds": 14.033333,
+      "traceSha256": "ee5eea53e3e4d143106a56a279ae0550f5c20a6392906d9135044d35b076674d",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-lag",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 142,
+        "UNRESOLVED": 104,
+        "VALVE_TRACKING_FAULT": 174
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 254,
+      "firstRcaHypothesisTick": 254,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.707231,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b48d3e4d-c21b-559d-8caa-6e907897efc3",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 7.033333,
+      "settledFromOnsetSeconds": 14.033333,
+      "traceSha256": "ee5eea53e3e4d143106a56a279ae0550f5c20a6392906d9135044d35b076674d",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "valve-lag",
+      "detectionEdges": 5,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 142,
+        "UNRESOLVED": 104,
+        "VALVE_TRACKING_FAULT": 174
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": 254,
+      "firstExpectedDiagnosisTick": 254,
+      "firstRcaHypothesisTick": 254,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.707231,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b48d3e4d-c21b-559d-8caa-6e907897efc3",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 7.033333,
+      "settledFromOnsetSeconds": 14.033333,
+      "traceSha256": "ee5eea53e3e4d143106a56a279ae0550f5c20a6392906d9135044d35b076674d",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "valve-lag",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 140,
+        "UNRESOLVED": 101,
+        "VALVE_TRACKING_FAULT": 179
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 254,
+      "firstRcaHypothesisTick": 254,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.706044,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "2bb850b6-4dee-5bd5-81cf-ebcde9b1f1e1",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 7.016667,
+      "settledFromOnsetSeconds": 14.016667,
+      "traceSha256": "9164f1b4032ccc11e71a126933a4b558789f3e7ef09b2d86223de7806d296162",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-lag",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 140,
+        "UNRESOLVED": 101,
+        "VALVE_TRACKING_FAULT": 179
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 254,
+      "firstRcaHypothesisTick": 254,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.706044,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "2bb850b6-4dee-5bd5-81cf-ebcde9b1f1e1",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 7.016667,
+      "settledFromOnsetSeconds": 14.016667,
+      "traceSha256": "9164f1b4032ccc11e71a126933a4b558789f3e7ef09b2d86223de7806d296162",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "valve-lag",
+      "detectionEdges": 5,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 140,
+        "UNRESOLVED": 101,
+        "VALVE_TRACKING_FAULT": 179
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": 254,
+      "firstExpectedDiagnosisTick": 254,
+      "firstRcaHypothesisTick": 254,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.706044,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "2bb850b6-4dee-5bd5-81cf-ebcde9b1f1e1",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 7.016667,
+      "settledFromOnsetSeconds": 14.016667,
+      "traceSha256": "9164f1b4032ccc11e71a126933a4b558789f3e7ef09b2d86223de7806d296162",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "valve-stiction",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 22,
+        "UNRESOLVED": 46,
+        "VALVE_TRACKING_FAULT": 352
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 248,
+      "firstRcaHypothesisTick": 248,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.991627,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "3f75d98c-a977-520c-bd73-f3004c5a21ea",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "cc3c7b6997f5e7a0a04a38a6b7e50f012e71fa12c566e0d3056cd5e2dcc2ef32",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-stiction",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 22,
+        "UNRESOLVED": 46,
+        "VALVE_TRACKING_FAULT": 352
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 248,
+      "firstRcaHypothesisTick": 248,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.991627,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "3f75d98c-a977-520c-bd73-f3004c5a21ea",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "cc3c7b6997f5e7a0a04a38a6b7e50f012e71fa12c566e0d3056cd5e2dcc2ef32",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "valve-stiction",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 22,
+        "UNRESOLVED": 46,
+        "VALVE_TRACKING_FAULT": 352
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": 248,
+      "firstExpectedDiagnosisTick": 248,
+      "firstRcaHypothesisTick": 248,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.991627,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "3f75d98c-a977-520c-bd73-f3004c5a21ea",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "cc3c7b6997f5e7a0a04a38a6b7e50f012e71fa12c566e0d3056cd5e2dcc2ef32",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "valve-stiction",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 21,
+        "UNRESOLVED": 47,
+        "VALVE_TRACKING_FAULT": 352
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 248,
+      "firstRcaHypothesisTick": 248,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.990682,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "706c2f0e-5f8e-556b-8b34-4f203559a7dc",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "7083ab8a6573282efceb7a6a3cbc5d11cf862c6dd26c0313a919fd52ace621df",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-stiction",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 21,
+        "UNRESOLVED": 47,
+        "VALVE_TRACKING_FAULT": 352
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 248,
+      "firstRcaHypothesisTick": 248,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.990682,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "706c2f0e-5f8e-556b-8b34-4f203559a7dc",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "7083ab8a6573282efceb7a6a3cbc5d11cf862c6dd26c0313a919fd52ace621df",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "valve-stiction",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 21,
+        "UNRESOLVED": 47,
+        "VALVE_TRACKING_FAULT": 352
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": 248,
+      "firstExpectedDiagnosisTick": 248,
+      "firstRcaHypothesisTick": 248,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.990682,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "706c2f0e-5f8e-556b-8b34-4f203559a7dc",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "7083ab8a6573282efceb7a6a3cbc5d11cf862c6dd26c0313a919fd52ace621df",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "valve-stiction",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 22,
+        "UNRESOLVED": 49,
+        "VALVE_TRACKING_FAULT": 349
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 251,
+      "firstRcaHypothesisTick": 251,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.988662,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "0bb61b3c-b310-5f64-ab3f-7d42d385f8e8",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "7a970e9f77bccd883f7779e39c9819285cbb28068eb702c9b6cc853dae1a39ab",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "valve-stiction",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 22,
+        "UNRESOLVED": 49,
+        "VALVE_TRACKING_FAULT": 349
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": 251,
+      "firstRcaHypothesisTick": 251,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.988662,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "0bb61b3c-b310-5f64-ab3f-7d42d385f8e8",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "7a970e9f77bccd883f7779e39c9819285cbb28068eb702c9b6cc853dae1a39ab",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "valve-stiction",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 22,
+        "UNRESOLVED": 49,
+        "VALVE_TRACKING_FAULT": 349
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": 251,
+      "firstExpectedDiagnosisTick": 251,
+      "firstRcaHypothesisTick": 251,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.988662,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "0bb61b3c-b310-5f64-ab3f-7d42d385f8e8",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "7a970e9f77bccd883f7779e39c9819285cbb28068eb702c9b6cc853dae1a39ab",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "sensor-bias",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 182,
+        "UNRESOLVED": 238
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.800951,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "87b48c12-0777-5967-9824-bab063977a5d",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "7dc1906f2e8225d46e06d3830a3eee10c489035defd5af623d85d57c00fd5ac1",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-bias",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 182,
+        "UNRESOLVED": 238
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.800951,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "87b48c12-0777-5967-9824-bab063977a5d",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "7dc1906f2e8225d46e06d3830a3eee10c489035defd5af623d85d57c00fd5ac1",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "sensor-bias",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 182,
+        "UNRESOLVED": 238
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.800951,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "87b48c12-0777-5967-9824-bab063977a5d",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "7dc1906f2e8225d46e06d3830a3eee10c489035defd5af623d85d57c00fd5ac1",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "sensor-bias",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 183,
+        "UNRESOLVED": 237
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.800825,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "168af0db-84d1-5129-be53-f1fcab2795a6",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "0076e4dc3b3b6f5ddcbe152016d1171228eb8a24c81231921f8f43e982c80170",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-bias",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 183,
+        "UNRESOLVED": 237
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.800825,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "168af0db-84d1-5129-be53-f1fcab2795a6",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "0076e4dc3b3b6f5ddcbe152016d1171228eb8a24c81231921f8f43e982c80170",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "sensor-bias",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 183,
+        "UNRESOLVED": 237
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.800825,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "168af0db-84d1-5129-be53-f1fcab2795a6",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "0076e4dc3b3b6f5ddcbe152016d1171228eb8a24c81231921f8f43e982c80170",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "sensor-bias",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 181,
+        "UNRESOLVED": 239
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.801214,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "1b802c7b-2f0e-5e0a-b8af-805e26c34f60",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "93482ae277be131798a5f47e32d1f9cc2bc81961afdb85ab93ed679a80de67d2",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-bias",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 181,
+        "UNRESOLVED": 239
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.801214,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "1b802c7b-2f0e-5e0a-b8af-805e26c34f60",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "93482ae277be131798a5f47e32d1f9cc2bc81961afdb85ab93ed679a80de67d2",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "sensor-bias",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 181,
+        "UNRESOLVED": 239
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.801214,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "1b802c7b-2f0e-5e0a-b8af-805e26c34f60",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "93482ae277be131798a5f47e32d1f9cc2bc81961afdb85ab93ed679a80de67d2",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "sensor-drift",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 392,
+        "UNRESOLVED": 28
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.418972,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "156b8570-a186-579b-89f7-d35285f8aac0",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 6.2,
+      "settledFromOnsetSeconds": 13.2,
+      "traceSha256": "0866f3beae09f7eaf4b1b7f2822fd9ca657d478aad375be67ac9faaf9928f60d",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-drift",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 392,
+        "UNRESOLVED": 28
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.418972,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "156b8570-a186-579b-89f7-d35285f8aac0",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 6.2,
+      "settledFromOnsetSeconds": 13.2,
+      "traceSha256": "0866f3beae09f7eaf4b1b7f2822fd9ca657d478aad375be67ac9faaf9928f60d",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "sensor-drift",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 392,
+        "UNRESOLVED": 28
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.418972,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "156b8570-a186-579b-89f7-d35285f8aac0",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 6.2,
+      "settledFromOnsetSeconds": 13.2,
+      "traceSha256": "0866f3beae09f7eaf4b1b7f2822fd9ca657d478aad375be67ac9faaf9928f60d",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "sensor-drift",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 396,
+        "UNRESOLVED": 24
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.418737,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "3829778a-3908-5475-a900-15aa9846dcc8",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 6.2,
+      "settledFromOnsetSeconds": 13.2,
+      "traceSha256": "b4eef0c12a5c7e091840e05f09d2461790d5af3b85d614f7d7a472af18bd0fe3",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-drift",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 396,
+        "UNRESOLVED": 24
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.418737,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "3829778a-3908-5475-a900-15aa9846dcc8",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 6.2,
+      "settledFromOnsetSeconds": 13.2,
+      "traceSha256": "b4eef0c12a5c7e091840e05f09d2461790d5af3b85d614f7d7a472af18bd0fe3",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "sensor-drift",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 396,
+        "UNRESOLVED": 24
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.418737,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "3829778a-3908-5475-a900-15aa9846dcc8",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 6.2,
+      "settledFromOnsetSeconds": 13.2,
+      "traceSha256": "b4eef0c12a5c7e091840e05f09d2461790d5af3b85d614f7d7a472af18bd0fe3",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "sensor-drift",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 395,
+        "UNRESOLVED": 25
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.418916,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "f3f35fc0-c61a-5662-a37a-5d2a644f4675",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 6.216667,
+      "settledFromOnsetSeconds": 13.216667,
+      "traceSha256": "3f805862c939147efa1b492aa61fdae9be8e3ccee5d9fca13413c3db96ab9287",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-drift",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 395,
+        "UNRESOLVED": 25
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.418916,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "f3f35fc0-c61a-5662-a37a-5d2a644f4675",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 6.216667,
+      "settledFromOnsetSeconds": 13.216667,
+      "traceSha256": "3f805862c939147efa1b492aa61fdae9be8e3ccee5d9fca13413c3db96ab9287",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "sensor-drift",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 395,
+        "UNRESOLVED": 25
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.418916,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "f3f35fc0-c61a-5662-a37a-5d2a644f4675",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 6.216667,
+      "settledFromOnsetSeconds": 13.216667,
+      "traceSha256": "3f805862c939147efa1b492aa61fdae9be8e3ccee5d9fca13413c3db96ab9287",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "sensor-missing",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 420
+      },
+      "episodeDiagnosisStates": {
+        "UNAVAILABLE": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.001863,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "e50dacb6-30d8-5adb-81ab-8ef56588cfc7",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 0.0,
+      "settledFromOnsetSeconds": 0.0,
+      "traceSha256": "bda22a4bb0ac5f9ef7676e3d506563ff5c328b2d35b1ac78484a0749b9704152",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-missing",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 420
+      },
+      "episodeDiagnosisStates": {
+        "UNAVAILABLE": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.001863,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "e50dacb6-30d8-5adb-81ab-8ef56588cfc7",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 0.0,
+      "settledFromOnsetSeconds": 0.0,
+      "traceSha256": "bda22a4bb0ac5f9ef7676e3d506563ff5c328b2d35b1ac78484a0749b9704152",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "sensor-missing",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 420
+      },
+      "episodeDiagnosisStates": {
+        "UNAVAILABLE": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.001863,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "e50dacb6-30d8-5adb-81ab-8ef56588cfc7",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": 0.0,
+      "settledFromOnsetSeconds": 0.0,
+      "traceSha256": "bda22a4bb0ac5f9ef7676e3d506563ff5c328b2d35b1ac78484a0749b9704152",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "sensor-missing",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 420
+      },
+      "episodeDiagnosisStates": {
+        "UNAVAILABLE": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.007885,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "1b3bebe9-275f-5d03-bce1-41311b5391b2",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 0.0,
+      "settledFromOnsetSeconds": 0.0,
+      "traceSha256": "517908b18fee3790505e45975c8f9ddf93dc2349e6a31139590fc2194cc78314",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-missing",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 420
+      },
+      "episodeDiagnosisStates": {
+        "UNAVAILABLE": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.007885,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "1b3bebe9-275f-5d03-bce1-41311b5391b2",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 0.0,
+      "settledFromOnsetSeconds": 0.0,
+      "traceSha256": "517908b18fee3790505e45975c8f9ddf93dc2349e6a31139590fc2194cc78314",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "sensor-missing",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 420
+      },
+      "episodeDiagnosisStates": {
+        "UNAVAILABLE": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.007885,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "1b3bebe9-275f-5d03-bce1-41311b5391b2",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": 0.0,
+      "settledFromOnsetSeconds": 0.0,
+      "traceSha256": "517908b18fee3790505e45975c8f9ddf93dc2349e6a31139590fc2194cc78314",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "sensor-missing",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 420
+      },
+      "episodeDiagnosisStates": {
+        "UNAVAILABLE": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.001486,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "3d1654f8-abad-5e2b-8dcb-b117a1cc1c4a",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 0.0,
+      "settledFromOnsetSeconds": 0.0,
+      "traceSha256": "9de079cbd1b4290696e28c8fd38a0659e210d328112f253fbfef0318825505ec",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "sensor-missing",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 420
+      },
+      "episodeDiagnosisStates": {
+        "UNAVAILABLE": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.001486,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "3d1654f8-abad-5e2b-8dcb-b117a1cc1c4a",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 0.0,
+      "settledFromOnsetSeconds": 0.0,
+      "traceSha256": "9de079cbd1b4290696e28c8fd38a0659e210d328112f253fbfef0318825505ec",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "sensor-missing",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NONE": 420
+      },
+      "episodeDiagnosisStates": {
+        "UNAVAILABLE": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 0.001486,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "3d1654f8-abad-5e2b-8dcb-b117a1cc1c4a",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": 0.0,
+      "settledFromOnsetSeconds": 0.0,
+      "traceSha256": "9de079cbd1b4290696e28c8fd38a0659e210d328112f253fbfef0318825505ec",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "downstream-load",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 112,
+        "UNRESOLVED": 308
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.173923,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "90acd833-52eb-5316-a2d3-234f0ad81d39",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "b6288ed8407b32f6c6ef33c550ca88c0d450165dd44b428b80864f73ce5ca3d7",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "downstream-load",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 112,
+        "UNRESOLVED": 308
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.173923,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "90acd833-52eb-5316-a2d3-234f0ad81d39",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "b6288ed8407b32f6c6ef33c550ca88c0d450165dd44b428b80864f73ce5ca3d7",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "downstream-load",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 112,
+        "UNRESOLVED": 308
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.173923,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "90acd833-52eb-5316-a2d3-234f0ad81d39",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "b6288ed8407b32f6c6ef33c550ca88c0d450165dd44b428b80864f73ce5ca3d7",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "downstream-load",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 119,
+        "UNRESOLVED": 301
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.174257,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "5f46304c-b495-5878-9294-1313b88b3d94",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "0be58628201133f0f88ba9a75657ef01158f9ff75c6b8466923e660e7a808f22",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "downstream-load",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 119,
+        "UNRESOLVED": 301
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.174257,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "5f46304c-b495-5878-9294-1313b88b3d94",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "0be58628201133f0f88ba9a75657ef01158f9ff75c6b8466923e660e7a808f22",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "downstream-load",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 119,
+        "UNRESOLVED": 301
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.174257,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "5f46304c-b495-5878-9294-1313b88b3d94",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "0be58628201133f0f88ba9a75657ef01158f9ff75c6b8466923e660e7a808f22",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "downstream-load",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 114,
+        "UNRESOLVED": 306
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.172931,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b57d2e23-3baa-56e8-901d-3b4495b48a2b",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "da9da2c32a5b5a67ffda0b23851b79bac8d296534bbbf007491f7b61f70dd7ee",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_PERSISTENCE",
+      "case": "downstream-load",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 114,
+        "UNRESOLVED": 306
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.172931,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b57d2e23-3baa-56e8-901d-3b4495b48a2b",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "da9da2c32a5b5a67ffda0b23851b79bac8d296534bbbf007491f7b61f70dd7ee",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "downstream-load",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 114,
+        "UNRESOLVED": 306
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": null,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.172931,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "b57d2e23-3baa-56e8-901d-3b4495b48a2b",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": null,
+      "traceSha256": "da9da2c32a5b5a67ffda0b23851b79bac8d296534bbbf007491f7b61f70dd7ee",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "pressure-and-sensor",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 36,
+        "UNRESOLVED": 384
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 301,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.518373,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "d957aa1f-e657-5e92-846f-3711e28986f7",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 1.483333,
+      "traceSha256": "a21ba73c0fec5cbf900cc1edd76f5c9099994b960883068b58d2a9a2eff762ea",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 1,
+      "arm": "PID_PERSISTENCE",
+      "case": "pressure-and-sensor",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 36,
+        "UNRESOLVED": 384
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 1,
+      "firstApplicationTick": 317,
+      "firstApprovalTick": 316,
+      "firstDetectionTick": 301,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 301,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.518331,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 1,
+      "reviews": [
+        {
+          "appliedAdjustmentPct": 0.6906307499999826,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 361,
+            "fault_class": "PERSISTENCE_EXCEEDED",
+            "issued_tick": 301,
+            "proposal_id": "a03071fe6735dbbf8541d143",
+            "revision": 1,
+            "run_id": "d957aa1f-e657-5e92-846f-3711e28986f7"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 316
+        }
+      ],
+      "runId": "d957aa1f-e657-5e92-846f-3711e28986f7",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 1.483333,
+      "traceSha256": "9a5a826d301c1ec15ff07a4b8ecae4f1405346d71da333906f01a04dfb07d763",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "pressure-and-sensor",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 36,
+        "UNRESOLVED": 384
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 301,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.518373,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "d957aa1f-e657-5e92-846f-3711e28986f7",
+      "seed": 1701,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 1.483333,
+      "traceSha256": "a21ba73c0fec5cbf900cc1edd76f5c9099994b960883068b58d2a9a2eff762ea",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "pressure-and-sensor",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 34,
+        "UNRESOLVED": 386
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 300,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.51719,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "96a8cee0-41e6-5883-ba5a-7dd532ecc2d1",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 1.483333,
+      "traceSha256": "e5534dc4df5cd087de1d30bfb5f291d11a3b77b00b7d007416916e230e1a7055",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 1,
+      "arm": "PID_PERSISTENCE",
+      "case": "pressure-and-sensor",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 34,
+        "UNRESOLVED": 386
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 1,
+      "firstApplicationTick": 316,
+      "firstApprovalTick": 315,
+      "firstDetectionTick": 300,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 300,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.517122,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 1,
+      "reviews": [
+        {
+          "appliedAdjustmentPct": 1.1250065833333167,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 360,
+            "fault_class": "PERSISTENCE_EXCEEDED",
+            "issued_tick": 300,
+            "proposal_id": "3541bcfc911176f146c82108",
+            "revision": 1,
+            "run_id": "96a8cee0-41e6-5883-ba5a-7dd532ecc2d1"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 315
+        }
+      ],
+      "runId": "96a8cee0-41e6-5883-ba5a-7dd532ecc2d1",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 1.483333,
+      "traceSha256": "6b49c8aa254412d9dd083facf1ccb81e0b66500bbb61c2327eda5b40d4e3673e",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "pressure-and-sensor",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 34,
+        "UNRESOLVED": 386
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 300,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.51719,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "96a8cee0-41e6-5883-ba5a-7dd532ecc2d1",
+      "seed": 2897,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 1.483333,
+      "traceSha256": "e5534dc4df5cd087de1d30bfb5f291d11a3b77b00b7d007416916e230e1a7055",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID",
+      "case": "pressure-and-sensor",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 35,
+        "UNRESOLVED": 385
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 300,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.515941,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "395cfa51-8f40-52e9-acf1-294201bff53f",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 1.483333,
+      "traceSha256": "90952fcab93ba083a3f3e36ba706f4fd0359d246f3693d64cc40af7f96c69eb3",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 1,
+      "arm": "PID_PERSISTENCE",
+      "case": "pressure-and-sensor",
+      "detectionEdges": 1,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 35,
+        "UNRESOLVED": 385
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 1,
+      "firstApplicationTick": 316,
+      "firstApprovalTick": 315,
+      "firstDetectionTick": 300,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 300,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.515913,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 1,
+      "reviews": [
+        {
+          "appliedAdjustmentPct": 0.4804636249999845,
+          "proposal": {
+            "adjustment_pct": 1.5,
+            "expected_flow_gain_lpm": [
+              0.06,
+              0.24
+            ],
+            "expires_tick": 360,
+            "fault_class": "PERSISTENCE_EXCEEDED",
+            "issued_tick": 300,
+            "proposal_id": "b53191088f2eac5dcd02c370",
+            "revision": 1,
+            "run_id": "395cfa51-8f40-52e9-acf1-294201bff53f"
+          },
+          "requestedAdjustmentPct": 1.5,
+          "reviewTick": 315
+        }
+      ],
+      "runId": "395cfa51-8f40-52e9-acf1-294201bff53f",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 1.483333,
+      "traceSha256": "9ea5f4c4f131c536eaf54803efd14406a60736ff189e72ad5506055106477855",
+      "tripReason": null,
+      "tripTick": null
+    },
+    {
+      "approvedCorrections": 0,
+      "arm": "PID_V3",
+      "case": "pressure-and-sensor",
+      "detectionEdges": 0,
+      "episodeDiagnosisClasses": {
+        "NORMAL_STEADY": 35,
+        "UNRESOLVED": 385
+      },
+      "episodeDiagnosisStates": {
+        "READY": 420
+      },
+      "executedCorrections": 0,
+      "firstApplicationTick": null,
+      "firstApprovalTick": null,
+      "firstDetectionTick": null,
+      "firstExpectedDiagnosisTick": null,
+      "firstRcaHypothesisTick": null,
+      "firstSustainedExceedanceTick": 300,
+      "normalCorrections": 0,
+      "normalObservationTicks": 180,
+      "normalProposals": 0,
+      "overshootLpm": 1.515941,
+      "overshootOfSetpointStepPct": null,
+      "proposals": 0,
+      "reviews": [],
+      "runId": "395cfa51-8f40-52e9-acf1-294201bff53f",
+      "seed": 3923,
+      "settledFromFaultClearSeconds": null,
+      "settledFromOnsetSeconds": 1.483333,
+      "traceSha256": "90952fcab93ba083a3f3e36ba706f4fd0359d246f3693d64cc40af7f96c69eb3",
+      "tripReason": null,
+      "tripTick": null
+    }
+  ],
+  "scenarioSha256": "8f5515bf6c72145be983c23455fce63962e379497e3428f0022cb34639b06b59",
+  "schemaVersion": "equipment-closed-loop-benchmark-1",
+  "source": "SIMULATOR",
+  "sourceSha256": {
+    "emulators/Aegis.Emulator/aegis_emulator/plant.py": "d35333429c44f89af8ac179d30b420146af352e5e7f95b7f46c789a851094e4f",
+    "scripts/benchmark_equipment_ai_v3.py": "82d3d07e2958da60bd70757488ec602d7d67b6cadb2d254ee426a8e1bfedb020",
+    "scripts/flow_persistence_baseline.py": "8989299ec33c6ed18b67b8eb6a6472cee85aaf33a3c2ab4a2d7d83f01b244752",
+    "src/aegis/equipment_advisory.py": "bfc526b6267f11295d94c3310573a028e20e7d1964ca6c8b19b3caa819689c98",
+    "src/aegis/equipment_diagnosis.py": "2ab25b40a10f24d63ef18c3ec508640befbd349faef892050222e9afb65e5e7b"
+  },
+  "summary": {
+    "PID": {
+      "approvedCorrections": 0,
+      "executedCorrections": 0,
+      "extraTrips": 0,
+      "normalCorrectionRatio": 0.0,
+      "normalCorrections": 0,
+      "normalCorrectionsPerHour": 0.0,
+      "normalObservationTicks": 16200,
+      "normalProposals": 0,
+      "normalRuns": 9,
+      "normalRunsWithCorrections": 0,
+      "preventedTripsWithinWindow": 0,
+      "proposals": 0,
+      "trips": 3,
+      "unsettledFromOnset": 12
+    },
+    "PID_PERSISTENCE": {
+      "approvedCorrections": 3,
+      "executedCorrections": 3,
+      "extraTrips": 0,
+      "normalCorrectionRatio": 0.0,
+      "normalCorrections": 0,
+      "normalCorrectionsPerHour": 0.0,
+      "normalObservationTicks": 16200,
+      "normalProposals": 0,
+      "normalRuns": 9,
+      "normalRunsWithCorrections": 0,
+      "preventedTripsWithinWindow": 0,
+      "proposals": 3,
+      "trips": 3,
+      "unsettledFromOnset": 12
+    },
+    "PID_V3": {
+      "approvedCorrections": 18,
+      "executedCorrections": 18,
+      "extraTrips": 0,
+      "normalCorrectionRatio": 0.0,
+      "normalCorrections": 0,
+      "normalCorrectionsPerHour": 0.0,
+      "normalObservationTicks": 16200,
+      "normalProposals": 0,
+      "normalRuns": 9,
+      "normalRunsWithCorrections": 0,
+      "preventedTripsWithinWindow": 0,
+      "proposals": 18,
+      "trips": 3,
+      "unsettledFromOnset": 12
+    }
+  }
+}
