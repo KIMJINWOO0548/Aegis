@@ -179,6 +179,40 @@ class ScenarioTests(EmulatorTest):
 
 
 class ReplayTests(EmulatorTest):
+    def test_exact_60_hz_replay_uses_rational_sequence_and_utc(self):
+        module = self.module()
+        start = 750_000_000_000
+        with patch("aegis_emulator.core.time.monotonic_ns", return_value=start) as clock:
+            generator = module.SnapshotGenerator("EQ-HZ", sample_rate_hz=60, signal_count=256)
+            origin = datetime.fromisoformat(generator.snapshot()["observedAtUtc"])
+            clock.return_value = start + 16_666_666
+            self.assertEqual(generator.snapshot()["sequence"], 0)
+            clock.return_value = start + 16_666_667
+            self.assertEqual(generator.snapshot()["sequence"], 1)
+
+            clock.return_value = start + 1_000_000_000
+            first = generator.batch(-1, 4)
+            self.assertEqual(first["latestSequence"], 60)
+            self.assertEqual([row["sequence"] for row in first["snapshots"]], [0, 1, 2, 3])
+            intervals = [datetime.fromisoformat(row["observedAtUtc"]) - origin for row in first["snapshots"]]
+            self.assertEqual(intervals, [timedelta(microseconds=us) for us in (0, 16667, 33333, 50000)])
+            self.assertTrue(all(len(row["signals"]) == 256 for row in first["snapshots"]))
+            self.assertEqual(len(generator.snapshot()["signals"]), 8)
+
+            clock.return_value = start + 3_600 * 1_000_000_000
+            page = generator.batch(215_999, 1)
+            self.assertEqual(page["latestSequence"], 216_000)
+            self.assertEqual(datetime.fromisoformat(page["snapshots"][0]["observedAtUtc"]) - origin,
+                             timedelta(hours=1))
+
+    def test_sample_rate_and_integer_interval_are_exclusive(self):
+        module = self.module()
+        with self.assertRaisesRegex(ValueError, "sample-rate-hz"):
+            module.SnapshotGenerator("EQ-HZ", sample_rate_hz=60, interval_ms=16)
+        for rate in (0, 1001, 60.0, True):
+            with self.subTest(rate=rate), self.assertRaisesRegex(ValueError, "sample-rate-hz"):
+                module.SnapshotGenerator("EQ-HZ", sample_rate_hz=rate)
+
     def test_pages_preserve_raw_samples_and_return_strictly_later_sequences(self):
         module = self.module()
         with patch("aegis_emulator.core.time.monotonic", return_value=100.0) as clock:

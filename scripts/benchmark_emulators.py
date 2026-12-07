@@ -104,14 +104,23 @@ def wait_pid_exit(pid, seconds=10):
 
 @contextmanager
 def running_stack(count, *, evaluate=False, scenarios=None, replay=False, signal_count=8,
-                  interval_ms=1000, poll_ms=100, archive_path=None, isolate=False, bind_stored_history=False,
+                  interval_ms=None, sample_rate_hz=None, poll_ms=100, archive_path=None, isolate=False, bind_stored_history=False,
                   archive_sessions_root=None):
     validate_run(count, 1)
     scenarios = scenarios or ["NORMAL"] * count
     if len(scenarios) != count or any(value not in {"NORMAL", "DEG-02", "DATA-QUALITY", "TRANSIENT", "NOISY-FLOW"} for value in scenarios):
         raise ValueError("Select one supported scenario per emulator.")
-    if type(signal_count) is not int or not 8 <= signal_count <= 512 or type(interval_ms) is not int or not 1 <= interval_ms <= 60000 or type(poll_ms) is not int or not 50 <= poll_ms <= 60000:
-        raise ValueError("Use 8..512 numeric signals, 1..60000ms sampling and 50..60000ms polling.")
+    if type(signal_count) is not int or not 8 <= signal_count <= 512 or type(poll_ms) is not int or not 50 <= poll_ms <= 60000:
+        raise ValueError("Use 8..512 numeric signals and 50..60000ms polling.")
+    if sample_rate_hz is None:
+        interval_ms = 1000 if interval_ms is None else interval_ms
+        if type(interval_ms) is not int or not 1 <= interval_ms <= 60000:
+            raise ValueError("interval-ms must be an integer from 1 to 60000.")
+        cadence_arguments = ["--interval-ms", str(interval_ms)]
+    else:
+        if interval_ms is not None or type(sample_rate_hz) is not int or not 1 <= sample_rate_hz <= 1000:
+            raise ValueError("sample-rate-hz must be an integer from 1 to 1000 and cannot be combined with interval-ms.")
+        cadence_arguments = ["--sample-rate-hz", str(sample_rate_hz)]
     if not replay and (signal_count != 8 or interval_ms != 1000 or archive_path is not None):
         raise ValueError("Custom sampling/signals/archive require replay ingestion.")
     if bind_stored_history and not (replay and isolate):
@@ -144,7 +153,7 @@ def running_stack(count, *, evaluate=False, scenarios=None, replay=False, signal
             if emulators[index] is not None and emulators[index].poll() is None:
                 raise RuntimeError("Emulator is already running.")
             emulators[index] = launch(["-m", "aegis_emulator", "--device-id", ids[index],
-                "--port", str(ports[index]), "--seed", str(index + 1), "--interval-ms", str(interval_ms),
+                "--port", str(ports[index]), "--seed", str(index + 1), *cadence_arguments,
                 "--signal-count", str(signal_count),
                 "--scenario", scenarios[index]],
                 ROOT / "emulators/Aegis.Emulator", f"emulator-{index}")
@@ -268,9 +277,11 @@ def process_usage(process):
         kernel.CloseHandle(handle)
 
 
-def benchmark(count, seconds, *, replay=False, signal_count=8, interval_ms=1000, poll_ms=100, isolate=False):
+def benchmark(count, seconds, *, replay=False, signal_count=8, interval_ms=None, sample_rate_hz=None,
+              poll_ms=100, isolate=False):
     validate_run(count, seconds)
-    with running_stack(count, replay=replay, signal_count=signal_count, interval_ms=interval_ms, poll_ms=poll_ms, isolate=isolate) as stack:
+    with running_stack(count, replay=replay, signal_count=signal_count, interval_ms=interval_ms,
+                       sample_rate_hz=sample_rate_hz, poll_ms=poll_ms, isolate=isolate) as stack:
         def connected():
             rows = stack.client.get("/v1/connections").json()
             return rows if len(rows) == count and all(row["acceptedBatches"] > 0 if replay else row["state"] == "CONNECTED" for row in rows) else None
@@ -318,7 +329,8 @@ def benchmark(count, seconds, *, replay=False, signal_count=8, interval_ms=1000,
         cpu_seconds = [after["cpuSeconds"] - before["cpuSeconds"] if after["cpuSeconds"] is not None else None
                        for before, after in zip(usage_before, usage_after)]
         result = {"emulatorCount": count, "signalsPerEmulator": signal_count,
-            "sourceSampleIntervalMs": interval_ms, "pollIntervalSeconds": poll_ms / 1000 if replay else 1,
+            "sourceSampleIntervalMs": 1000 / sample_rate_hz if sample_rate_hz is not None else (interval_ms or 1000),
+            "pollIntervalSeconds": poll_ms / 1000 if replay else 1,
             "measuredElapsedSeconds": round(elapsed, 3), "acceptedBatchesDuringWindow": accepted,
             "acceptedSignalValuesPerSecond": round(accepted * signal_count / elapsed, 3),
             "rejectedBatches": sum(row["rejectedBatches"] for row in final),
@@ -354,6 +366,8 @@ def benchmark(count, seconds, *, replay=False, signal_count=8, interval_ms=1000,
                           archiveCommitLatency=latency_summary(commit_latencies),
                           observedDataAge=latency_summary(observed_lags))
     result["ownedChildrenCleanedUp"] = all(p.poll() is not None for p in stack.processes)
+    if sample_rate_hz is not None:
+        result["sourceSampleRateHz"] = sample_rate_hz
     return result
 
 
@@ -364,14 +378,20 @@ def main():
     parser.add_argument("--replay", action="store_true", help="Measure durable hundreds-of-tags replay ingestion.")
     parser.add_argument("--isolate", action="store_true", help="Measure independent module workers and integration API.")
     parser.add_argument("--signal-count", type=int)
-    parser.add_argument("--interval-ms", type=int)
+    cadence = parser.add_mutually_exclusive_group()
+    cadence.add_argument("--interval-ms", type=int)
+    cadence.add_argument("--sample-rate-hz", type=int, help="Exact sampling rate in Hz for replay ingestion.")
     parser.add_argument("--poll-ms", type=int, default=100)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.isolate and not args.replay:
         parser.error("--isolate requires --replay.")
+    if args.sample_rate_hz is not None and not args.replay:
+        parser.error("--sample-rate-hz requires --replay.")
     signal_count = args.signal_count if args.signal_count is not None else (256 if args.replay else 8)
-    interval_ms = args.interval_ms if args.interval_ms is not None else (10 if args.replay else 1000)
+    interval_ms = args.interval_ms
+    if interval_ms is None and args.sample_rate_hz is None:
+        interval_ms = 10 if args.replay else 1000
     args.output = args.output or ROOT / ("docs/evidence/isolated-benchmark.json" if args.isolate else "docs/evidence/replay-benchmark.json" if args.replay else "docs/evidence/emulator-benchmark.json")
     for count in args.counts:
         validate_run(count, args.seconds)
@@ -382,7 +402,8 @@ def main():
         "runs": []}
     for count in args.counts:
         report["runs"].append(benchmark(count, args.seconds, replay=args.replay, signal_count=signal_count,
-                                        interval_ms=interval_ms, poll_ms=args.poll_ms, isolate=args.isolate))
+                                        interval_ms=interval_ms, sample_rate_hz=args.sample_rate_hz,
+                                        poll_ms=args.poll_ms, isolate=args.isolate))
         print(f"Measured {count} emulator(s); owned children stopped.", flush=True)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")

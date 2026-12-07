@@ -11,7 +11,9 @@ def main() -> None:
     parser.add_argument("--device-id", required=True, help="Unique equipment ID, e.g. EQ-SUPPLY-01.")
     parser.add_argument("--port", type=int, default=8771, help="Loopback TCP port (default: 8771).")
     parser.add_argument("--seed", type=int, default=1, help="Deterministic signal seed (default: 1).")
-    parser.add_argument("--interval-ms", type=int, default=1000, help="Simulation sample interval, 1-60000 ms (default: 1000).")
+    cadence = parser.add_mutually_exclusive_group()
+    cadence.add_argument("--interval-ms", type=int, help="Simulation sample interval, 1-60000 ms (default: 1000).")
+    cadence.add_argument("--sample-rate-hz", type=int, help="Exact simulation sample rate, 1-1000 Hz.")
     parser.add_argument("--scenario", choices=SCENARIOS, default="NORMAL", help="Synthetic signal scenario (default: NORMAL).")
     parser.add_argument("--signal-count", type=int, default=8, help="Replay signal count, 8-512 (legacy snapshots always contain 8).")
     args = parser.parse_args()
@@ -19,6 +21,7 @@ def main() -> None:
         parser.error("port must be from 1 to 65535.")
     try:
         generator = SnapshotGenerator(args.device_id, seed=args.seed, interval_ms=args.interval_ms,
+                                      sample_rate_hz=args.sample_rate_hz,
                                       scenario=args.scenario, signal_count=args.signal_count)
         server = create_server(generator, os.environ.get("AEGIS_EMULATOR_TOKEN", ""), port=args.port)
     except ValueError as exc:

@@ -13,6 +13,7 @@ import time
 from contextlib import closing, contextmanager
 from datetime import datetime, timedelta, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from types import SimpleNamespace
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
@@ -85,10 +86,52 @@ def _probe_workers(monkeypatch, modes):
     return owned
 
 
+def test_cold_worker_grace_ends_when_this_process_publishes(tmp_path, monkeypatch):
+    clock = [111.0]
+    monkeypatch.setattr("aegis.processes.time", SimpleNamespace(monotonic=lambda: clock[0]))
+    collector = ProcessCollector([_source()], tmp_path, startup_timeout=45)
+    worker = collector._workers[0]
+    worker.process = object()
+    worker.summary = (None, 99.0)  # A retained summary from the preceding process.
+
+    async def check():
+        reader = asyncio.get_running_loop().create_future()
+        watcher = asyncio.create_task(collector._watch(worker, worker.process, reader, 100.0))
+        try:
+            await asyncio.sleep(.15)
+            assert not watcher.done()
+            worker.summary, worker.state = (None, clock[0]), "RUNNING"
+            clock[0] = 122.0
+            with pytest.raises(TimeoutError, match="WORKER_SUMMARY_TIMEOUT"):
+                await asyncio.wait_for(watcher, .5)
+        finally:
+            if not watcher.done():
+                watcher.cancel()
+                await asyncio.gather(watcher, return_exceptions=True)
+
+    asyncio.run(check())
+
+
+def test_cold_worker_has_fixed_deadline_without_first_summary(tmp_path, monkeypatch):
+    monkeypatch.setattr("aegis.processes.time", SimpleNamespace(monotonic=lambda: 146.0))
+    collector = ProcessCollector([_source()], tmp_path, startup_timeout=45)
+    worker = collector._workers[0]
+    worker.process = object()
+
+    async def check():
+        reader = asyncio.get_running_loop().create_future()
+        with pytest.raises(TimeoutError, match="WORKER_STARTUP_TIMEOUT"):
+            await asyncio.wait_for(collector._watch(worker, worker.process, reader, 100.0), .5)
+
+    asyncio.run(check())
+
+
 @pytest.mark.parametrize("options", [
     {"worker_timeout": .049}, {"worker_timeout": 301},
     {"worker_timeout": float("nan")}, {"worker_timeout": float("inf")},
     {"worker_timeout": True}, {"worker_timeout": "1"},
+    {"startup_timeout": .049}, {"startup_timeout": 301},
+    {"startup_timeout": float("nan")}, {"startup_timeout": True},
     {"restart_limit": -1}, {"restart_limit": 11},
     {"restart_limit": True}, {"restart_limit": 1.0},
     {"restart_delay": .009}, {"restart_delay": 61},

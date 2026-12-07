@@ -316,9 +316,11 @@ class ModuleProcess:
 
 class ProcessCollector:
     def __init__(self, sources, archive_directory, *, evaluate=False, log_path=None,
-                 worker_timeout=10.0, restart_limit=3, restart_delay=2.0):
+                 worker_timeout=10.0, startup_timeout=None, restart_limit=3, restart_delay=2.0):
         _unique_sources(sources)
+        startup_timeout = worker_timeout if startup_timeout is None else startup_timeout
         if (not _finite_nonnegative(worker_timeout) or not .05 <= worker_timeout <= 300
+                or not _finite_nonnegative(startup_timeout) or not .05 <= startup_timeout <= 300
                 or not _count(restart_limit, 10)
                 or not _finite_nonnegative(restart_delay) or not .01 <= restart_delay <= 60):
             raise ValueError("Invalid bounded worker recovery policy.")
@@ -335,6 +337,7 @@ class ProcessCollector:
         self._stopping = False
         self._stop_event = None
         self._worker_timeout, self._restart_limit, self._restart_delay = worker_timeout, restart_limit, restart_delay
+        self._startup_timeout = startup_timeout
         self._readers = set()
         self._writers = set()
 
@@ -428,22 +431,27 @@ class ProcessCollector:
 
     async def _watch(self, worker, process, reader, started):
         while not self._stopping:
-            done, _ = await asyncio.wait({reader}, timeout=min(.1, self._worker_timeout))
+            done, _ = await asyncio.wait({reader}, timeout=min(.1, self._worker_timeout, self._startup_timeout))
             if done:
                 await reader
                 return
-            summary = worker.summary
-            received = summary[1] if summary is not None and worker.process is process else started
-            if time.monotonic() - max(started, received) > self._worker_timeout:
+            with worker.publication_lock:
+                # STARTING may still retain the previous process's last frame for history.
+                summary = worker.summary if worker.process is process and worker.state == "RUNNING" else None
+            now = time.monotonic()
+            if summary is None:
+                if now - started > self._startup_timeout:
+                    raise TimeoutError("WORKER_STARTUP_TIMEOUT")
+            elif now - summary[1] > self._worker_timeout:
                 raise TimeoutError("WORKER_SUMMARY_TIMEOUT")
 
     async def _wait_configuration(self, writer, started):
         while not self._stopping:
-            done, _ = await asyncio.wait({writer}, timeout=min(.1, self._worker_timeout))
+            done, _ = await asyncio.wait({writer}, timeout=min(.1, self._startup_timeout))
             if self._stopping:
                 return False
             # No frame or partial write renews this fixed startup deadline.
-            if time.monotonic() - started > self._worker_timeout:
+            if time.monotonic() - started > self._startup_timeout:
                 raise TimeoutError("WORKER_CONFIG_TIMEOUT")
             if done:
                 await writer
@@ -511,8 +519,11 @@ class ProcessCollector:
                     reader.add_done_callback(self._readers.discard)
                     await self._watch(worker, process, reader, started)
                     worker.failure_reason = "WORKER_EXITED"
-            except TimeoutError:
-                worker.failure_reason = "WORKER_SUMMARY_TIMEOUT" if configured else "WORKER_CONFIG_TIMEOUT"
+            except TimeoutError as error:
+                if configured and error.args == ("WORKER_STARTUP_TIMEOUT",):
+                    worker.failure_reason = "WORKER_STARTUP_TIMEOUT"
+                else:
+                    worker.failure_reason = "WORKER_SUMMARY_TIMEOUT" if configured else "WORKER_CONFIG_TIMEOUT"
             except Exception as error:
                 worker.failure_reason = "WORKER_PROTOCOL_FAILED" if isinstance(error, ValueError) else "WORKER_FAILED"
                 if stderr is not None:

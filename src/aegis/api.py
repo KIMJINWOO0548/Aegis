@@ -506,7 +506,11 @@ def main() -> None:
         raw_paths = {}
         if args.isolate:
             from aegis.processes import ProcessCollector
-            collector = ProcessCollector(sources, args.archive_directory or Path("runtime/modules"), evaluate=args.evaluate, log_path=log_path)
+            # Interpreter imports and archive recovery happen before the first heartbeat.
+            collector = ProcessCollector(
+                sources, args.archive_directory or Path("runtime/modules"),
+                evaluate=args.evaluate, log_path=log_path, startup_timeout=45.0,
+            )
             raw_paths = {source.deviceId: collector.archive_paths[source.deviceId]
                          for source in sources if source.transport == "replay"}
         elif any(source.transport == "replay" for source in sources):
