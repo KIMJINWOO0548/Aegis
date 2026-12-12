@@ -1,0 +1,102 @@
+{
+  "schema": "equipment-ai-v4-lab-audit-1",
+  "mode": "SHADOW",
+  "scope": "Synthetic local dashboard, Chrome desktop preset, one navigation to Diagnosis Lab per build. No acquisition or FPS test.",
+  "baseline": {
+    "version": "13.6.0",
+    "performance": 0.52,
+    "accessibility": 1,
+    "cls": 0.000315667976388524,
+    "fcpMs": 321.082,
+    "lcpMs": 4881.623,
+    "tbtMs": 566.459,
+    "transferBytes": 5459251,
+    "fonts": [
+      {
+        "name": "Pretendard-Bold.otf",
+        "bytes": 1577033
+      },
+      {
+        "name": "Pretendard-SemiBold.otf",
+        "bytes": 1584077
+      },
+      {
+        "name": "Pretendard-Regular.otf",
+        "bytes": 1574725
+      }
+    ],
+    "runWarnings": [],
+    "fixture": {
+      "indexSha256": "924287c42f5814e040cdb95640b162e55c72b5452d9d8909a23289e2add77d3b",
+      "handshakes": 1,
+      "labReady": 1,
+      "errors": []
+    }
+  },
+  "candidate": {
+    "version": "13.6.0",
+    "performance": 0.57,
+    "accessibility": 1,
+    "cls": 0.00032538761747365967,
+    "fcpMs": 731.9715,
+    "lcpMs": 2642.95725,
+    "tbtMs": 762,
+    "transferBytes": 2782240,
+    "fonts": [
+      {
+        "name": "PretendardVariable.woff2",
+        "bytes": 2058063
+      }
+    ],
+    "runWarnings": [],
+    "fixture": {
+      "indexSha256": "cbbcded5a8df68e139a596e9c5c49706fcb0910149ef8681492acaf5ce572055",
+      "handshakes": 2,
+      "labReady": 2,
+      "errors": []
+    }
+  },
+  "interaction": {
+    "indexSha256": "cbbcded5a8df68e139a596e9c5c49706fcb0910149ef8681492acaf5ce572055",
+    "handshakes": 2,
+    "errors": [],
+    "states": 22,
+    "viewports": [
+      {
+        "profile": "desktop",
+        "width": 1440,
+        "states": [
+          "lab",
+          "sensor-missing",
+          "pressure-and-sensor",
+          "seed-2897",
+          "seed-3923",
+          "seed-1701",
+          "stress",
+          "consensus",
+          "consensus-two",
+          "consensus-pair",
+          "consensus-stale"
+        ]
+      },
+      {
+        "profile": "mobile",
+        "width": 390,
+        "states": [
+          "lab",
+          "sensor-missing",
+          "pressure-and-sensor",
+          "seed-2897",
+          "seed-3923",
+          "seed-1701",
+          "stress",
+          "consensus",
+          "consensus-two",
+          "consensus-pair",
+          "consensus-stale"
+        ]
+      }
+    ],
+    "pageOverflow": 0
+  }
+}

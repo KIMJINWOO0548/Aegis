@@ -1,0 +1,85 @@
+.fc-lab {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  --fc-plot-columns: 72px minmax(0, 1fr) 70px;
+}
+
+.fc-lab header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fc-lab h3 { font-size: 14px; font-weight: 600; }
+.fc-lab small, .fc-lab header span, .fc-lab p { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+.fc-lab header span, .fc-limits, .fc-reading strong, .fc-ruler, .fc-reveal b, .fc-lab small { font-family: var(--mono); font-weight: 500; }
+.fc-lab small { margin-left: 8px; }
+.fc-lab .fc-disclose {
+  margin-left: auto; background: var(--bg-panel); border: var(--line); border-radius: 5px;
+  color: var(--text-primary); min-height: 40px; padding: 0 14px;
+}
+.fc-lab .fc-disclose[aria-pressed=true] { color: var(--accent-cyan); }
+
+.fc-inspect, .fc-bench { border: var(--line); background: var(--bg-panel); }
+.fc-inspect { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+.fc-plot, .fc-result { padding: 16px 20px; }
+.fc-result { border-left: var(--line); }
+.fc-result > strong { color: var(--accent-cyan); display: block; font-size: 21px; margin-top: 12px; }
+.fc-lab [data-held=true], .fc-lab .dl-warning svg { color: var(--status-warn); }
+.fc-limits { display: block; margin-top: 4px; }
+.fc-inspect p { margin-top: 12px; }
+.fc-lab .dl-warning { padding: 0; }
+.fc-reveal { margin-top: 12px; border-top: var(--line); padding-top: 8px; }
+.fc-reveal > div {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 4px 12px; font-size: 12px; padding: 3px 0;
+}
+.fc-reveal strong { margin-left: auto; }
+.fc-reveal [data-wrong=true] strong, .fc-lab td[data-wrong=true] { color: #fca5a5; }
+
+.fc-reading, .fc-ruler { display: grid; grid-template-columns: var(--fc-plot-columns); align-items: center; }
+.fc-ruler { margin: 12px 0 4px; color: var(--text-secondary); font-size: 11px; }
+.fc-ruler span { grid-row: 1; grid-column: 2; }
+.fc-ruler span:nth-child(2) { justify-self: center; }
+.fc-ruler span:last-child { justify-self: end; }
+.fc-reading strong { text-align: right; }
+.fc-track { position: relative; height: 32px; }
+.fc-track::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; border-top: var(--line); }
+.fc-track::after { content: ""; position: absolute; left: 50%; height: 100%; border-left: 1px dashed var(--text-muted); }
+.fc-track i { position: absolute; top: 0; bottom: 0; background: rgb(56 189 248 / 7%); border-inline: var(--line); }
+.fc-track b { position: absolute; top: 50%; z-index: 1; width: 9px; height: 9px; transform: translate(-50%,-50%); border-radius: 50%; background: var(--accent-cyan); }
+.fc-reading[data-inactive=true] { color: var(--text-secondary); }
+
+.fc-bench header { padding: 10px 16px; }
+.fc-score th { width: 10%; }
+.fc-score th:nth-child(2) { width: 48%; text-align: left; }
+.fc-score tr[data-selected=true] { background: rgb(56 189 248 / 6%); color: var(--accent-cyan); }
+.fc-score tr[data-selected=true] th { font-weight: 700; }
+.fc-score tbody tr:nth-child(4) { border-top: 1px solid var(--text-muted); }
+.fc-bar { display: flex; width: 100%; height: 6px; }
+.fc-bar span:first-child { background: var(--accent-cyan); }
+.fc-bar span:nth-child(2) { background: var(--text-muted); }
+.fc-bar span:last-child { background: var(--status-err); }
+.fc-score p { padding: 11px 16px; }
+@media (max-width: 1160px) {
+  .fc-inspect { grid-template-columns: minmax(0, 1fr); }
+  .fc-result { border-left: 0; border-top: var(--line); }
+  .fc-lab .fc-disclose { margin-left: 0; }
+}
+@media (max-width: 810px) {
+  .fc-lab { --fc-plot-columns: 58px minmax(0, 1fr) 56px; }
+  .fc-plot, .fc-result, .fc-bench header { padding: 12px; }
+  .fc-lab .dl-switch button { padding: 0 8px; font-size: 12px; }
+  .fc-reading { font-size: 12px; }
+  .fc-score tr > :nth-child(2) { display: none; }
+  .fc-score :is(th, td) { font-size: 11px; padding: 10px 6px; }
+  .fc-score th:first-child { white-space: normal; width: 46%; }
+  .fc-score .fc-bar { display: none; }
+}
+@media (max-width: 365px) {
+  .dl-head .dl-switch button { padding-inline: 8px; }
+  .fc-lab .dl-switch button { padding-inline: 6px; font-size: 11px; }
+}

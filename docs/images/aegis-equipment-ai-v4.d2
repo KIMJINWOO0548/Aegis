@@ -1,0 +1,52 @@
+direction: down
+classes: {
+  observe: {
+    style: {
+      fill: "#e0f2fe"
+      stroke: "#0369a1"
+      font-color: "#0c4a6e"
+      border-radius: 8
+    }
+  }
+  reason: {
+    style: {
+      fill: "#ede9fe"
+      stroke: "#6941c6"
+      font-color: "#3b1d81"
+      border-radius: 8
+    }
+  }
+  action: {
+    style: {
+      fill: "#ccfbf1"
+      stroke: "#0f766e"
+      font-color: "#134e4a"
+      border-radius: 8
+    }
+  }
+  lab: {
+    style: {
+      fill: "#fff7ed"
+      stroke: "#c2410c"
+      font-color: "#7c2d12"
+      border-radius: 8
+    }
+  }
+}
+data: "COMMITTED OBSERVATIONS\nRead only   /   As-of timestamp" {class: observe}
+sensor: "Measurement integrity\nReference + lineage" {class: observe}
+loop: "Control loop behavior\nResiduals + response" {class: observe}
+context: "Operating context\nRecipe + shared utilities" {class: observe}
+rca: "COMPETING CAUSES\nEvidence for and against" {class: reason}
+check: "Next independent check\nOr abstain" {class: reason}
+case: "SHADOW CASE FILE\nProcedure reference only" {class: action}
+proof: "Independent record\nMatched operating load" {class: action}
+result: "VERIFICATION\nRecovered / uncertain / recurrent" {class: action}
+sim: "OFFLINE LAB ONLY\nPaired virtual plants" {class: lab}
+bench: "Policy comparison\nBenefit + worst harm" {class: lab}
+data -> sensor -> rca
+data -> loop -> rca
+data -> context -> rca
+rca -> check -> case -> proof -> result
+rca -> sim: "frozen input" {style.stroke-dash: 4}
+sim -> bench

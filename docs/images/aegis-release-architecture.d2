@@ -1,0 +1,46 @@
+direction: down
+classes: {
+  core: {
+    style: {
+      fill: "#e0f2fe"
+      stroke: "#0369a1"
+      border-radius: 9
+      font-color: "#0c4a6e"
+    }
+  }
+  view: {
+    style: {
+      fill: "#eef2ff"
+      stroke: "#4f46e5"
+      border-radius: 9
+      font-color: "#312e81"
+    }
+  }
+  proof: {
+    style: {
+      fill: "#ecfdf5"
+      stroke: "#047857"
+      border-radius: 9
+      font-color: "#064e3b"
+    }
+  }
+}
+src: "SYNTHETIC MODULE   /   60 Hz x 256 tags\nIsolated worker   ·   Bounded replay" {class: core}
+save: "SQLite transaction per module\nRaw frames + gaps + cursor" {class: core}
+core: "Ordered evaluation\nExisting rules intact" {class: core}
+ai: "Local AI   /   SHADOW only\nRisk + cause hypotheses" {class: view}
+snap: "Immutable module snapshot\nSame frame + expiry check" {class: view}
+fan: "Gateway + SignalR\n1 Hz summaries" {class: view}
+ui: "LIVE WORKBENCH\nReact + WebView2   /   60 FPS target" {class: view}
+history: "Sealed segments\nRange index" {class: proof}
+events: "Durable event ledger\nTransitions + coverage" {class: proof}
+episode: "Evidence manifest\nQuality + lineage" {class: proof}
+lab: "OFFLINE REVIEW\nReplay + independent labels" {class: proof}
+src -> save: "validated page"
+save -> core -> snap
+save -> ai
+ai -> snap: "optional"
+core -> events -> episode
+save -> history -> episode -> lab
+snap -> fan -> ui
+episode -> ui: "pinned history" {style.stroke-dash: 4}

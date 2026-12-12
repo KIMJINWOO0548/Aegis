@@ -1,5 +1,7 @@
 # Pretendard 1.3.9
 
+The workbench uses the full [variable WOFF2](https://github.com/orioncactus/pretendard/blob/v1.3.9/packages/pretendard/dist/web/variable/woff2/PretendardVariable.woff2) from this same release. It is distributed unchanged under the bundled license. Its SHA-256 is `9599f12fd42fc0bce1cd50b47a0c022e108d7aa64dd0d1bb0ed44f3282d900b4`. The static fonts remain available to browsers without support for variable fonts.
+
 Unmodified static Regular, SemiBold and Bold OTF assets from the official project:
 https://github.com/orioncactus/pretendard/tree/v1.3.9/packages/pretendard/dist/public/static
 

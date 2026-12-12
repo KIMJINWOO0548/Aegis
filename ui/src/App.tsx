@@ -2,7 +2,7 @@ import {lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, 
 import {
   Activity, Archive, ArrowRight, AudioLines, BrainCircuit, ChevronRight, CircleHelp, Command,
   Cpu, Download, Gauge, Hash, ListTree, LockKeyhole, Menu, Pause, Play, Radio, RefreshCw,
-  Search, Server, Settings2, ShieldCheck, TriangleAlert,
+  FlaskConical, Search, Server, Settings2, ShieldCheck, TriangleAlert,
 } from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Card} from '@/components/ui/card';
@@ -20,11 +20,13 @@ import './instrument-shell.css';
 import './workbench.css';
 
 const SignalChart = lazy(() => import('./SignalChart'));
+const DiagnosisLab = lazy(() => import('./DiagnosisLab'));
 const views = {
   signals: {label: 'Live Signals', icon: AudioLines},
   archive: {label: 'Archive', icon: Archive},
   incidents: {label: 'Incidents', icon: TriangleAlert},
   investigate: {label: 'Signal Review', icon: ListTree},
+  lab: {label: 'Diagnosis Lab', icon: FlaskConical},
   analysis: {label: 'Analysis Settings', icon: Settings2},
   diagnostics: {label: 'Local Diagnostics', icon: CircleHelp},
 };
@@ -398,6 +400,9 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
           <PacketTable key={deviceId} rows={filteredRows} selected={selected} digests={digests} filtered={!!query.trim()}
             onSelect={inspectPacket} hasPackets={!!rows.length} pending={pending} onShowLatest={showLatest}/>
         </> : <div className="instrument-history wb-secondary-view">
+          {view === 'lab' && <Suspense fallback={<p role="status">합성 시험 근거를 불러오는 중…</p>}>
+            <DiagnosisLab/>
+          </Suspense>}
           {view === 'archive' && <StoredHistory key={JSON.stringify([archive,device?.deviceId])}
             deviceId={archive?.incident?.deviceId ?? device?.deviceId} initialSignal={archive?.signal}
             initialSessionId={archive?.incident?.sessionId} fromIncident={!!archive?.incident}
