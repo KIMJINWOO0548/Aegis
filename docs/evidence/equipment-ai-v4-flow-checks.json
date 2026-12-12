@@ -1,0 +1,7048 @@
+{
+  "checks": [
+    {
+      "cost": 1,
+      "id": "meter",
+      "label": "\uc720\ub7c9\uacc4 \ub300\uc870",
+      "purpose": "\uc8fc\uacc4\uc640 \uae30\uc900\uacc4 \ucc28\uc774\uac00 \ud5c8\uc6a9 \uc624\ucc28\ub97c \uacc4\uc18d \ub118\uc5c8\ub294\uc9c0 \ud655\uc778\ud569\ub2c8\ub2e4.",
+      "revision": "LAB-FLOW-01/1",
+      "source": "\uc8fc\uacc4 \u00b7 \uae30\uc900 \uc720\ub7c9",
+      "unit": "L/min",
+      "waitSeconds": 2
+    },
+    {
+      "cost": 2,
+      "id": "supply",
+      "label": "\uacf5\uae09\uc555 \ub300\uc870",
+      "purpose": "\uae30\uc900 \uc720\ub7c9\uc5d0\uc11c \uc608\uc0c1\ud55c \uacf5\uae09\uc555\uacfc \uce21\uc815\uac12\uc744 \ube44\uad50\ud569\ub2c8\ub2e4.",
+      "revision": "LAB-FLOW-01/1",
+      "source": "\uacf5\uae09\uc555 \u00b7 \uae30\uc900 \uc720\ub7c9",
+      "unit": "kPa",
+      "waitSeconds": 3
+    },
+    {
+      "cost": 2,
+      "id": "load",
+      "label": "\ud558\ub958 \ubd80\ud558 \ub300\uc870",
+      "purpose": "\uac19\uc740 \uc720\ub7c9\uc5d0\uc11c \ud558\ub958 \uc555\ub825\uc774 \uae30\uc900 \ubd80\ud558\uc2dd\uc744 \ubc97\uc5b4\ub0ac\ub294\uc9c0 \ud655\uc778\ud569\ub2c8\ub2e4.",
+      "revision": "LAB-FLOW-01/1",
+      "source": "\ud558\ub958 \uc555\ub825 \u00b7 \uae30\uc900 \uc720\ub7c9",
+      "unit": "kPa",
+      "waitSeconds": 4
+    },
+    {
+      "cost": 3,
+      "id": "valve",
+      "label": "\ubc38\ube0c \uc751\ub2f5 \ub300\uc870",
+      "purpose": "\uae30\ub85d\ub41c \uc790\uc5f0 \uba85\ub839 \ubcc0\ud654 \ub4a4 \ud53c\ub4dc\ubc31\uacfc \uc608\uc0c1 \uc704\uce58\ub97c \ube44\uad50\ud569\ub2c8\ub2e4.",
+      "revision": "LAB-FLOW-01/1",
+      "source": "\ubc38\ube0c \uba85\ub839 \u00b7 \uc704\uce58 \ud53c\ub4dc\ubc31",
+      "unit": "%p",
+      "waitSeconds": 5
+    }
+  ],
+  "endTickExclusive": 600,
+  "fixedOrder": [
+    "supply",
+    "valve",
+    "meter",
+    "load"
+  ],
+  "fixedSensitivity": [
+    {
+      "automatic": 51,
+      "correct": 41,
+      "cost": 240,
+      "medianChecks": 4,
+      "opened": 135,
+      "order": [
+        "meter",
+        "supply",
+        "load",
+        "valve"
+      ],
+      "scoredChecks": 158,
+      "unresolved": 10,
+      "waitSeconds": 414,
+      "wrong": 0
+    },
+    {
+      "automatic": 51,
+      "correct": 41,
+      "cost": 240,
+      "medianChecks": 4,
+      "opened": 135,
+      "order": [
+        "meter",
+        "supply",
+        "valve",
+        "load"
+      ],
+      "scoredChecks": 158,
+      "unresolved": 10,
+      "waitSeconds": 414,
+      "wrong": 0
+    },
+    {
+      "automatic": 51,
+      "correct": 41,
+      "cost": 240,
+      "medianChecks": 3,
+      "opened": 135,
+      "order": [
+        "meter",
+        "load",
+        "supply",
+        "valve"
+      ],
+      "scoredChecks": 155,
+      "unresolved": 10,
+      "waitSeconds": 423,
+      "wrong": 0
+    },
+    {
+      "automatic": 45,
+      "correct": 41,
+      "cost": 258,
+      "medianChecks": 3,
+      "opened": 141,
+      "order": [
+        "meter",
+        "load",
+        "valve",
+        "supply"
+      ],
+      "scoredChecks": 161,
+      "unresolved": 10,
+      "waitSeconds": 453,
+      "wrong": 0
+    },
+    {
+      "automatic": 51,
+      "correct": 41,
+      "cost": 246,
+      "medianChecks": 3,
+      "opened": 135,
+      "order": [
+        "meter",
+        "valve",
+        "supply",
+        "load"
+      ],
+      "scoredChecks": 158,
+      "unresolved": 10,
+      "waitSeconds": 426,
+      "wrong": 0
+    },
+    {
+      "automatic": 45,
+      "correct": 41,
+      "cost": 258,
+      "medianChecks": 3,
+      "opened": 141,
+      "order": [
+        "meter",
+        "valve",
+        "load",
+        "supply"
+      ],
+      "scoredChecks": 161,
+      "unresolved": 10,
+      "waitSeconds": 453,
+      "wrong": 0
+    },
+    {
+      "automatic": 51,
+      "correct": 41,
+      "cost": 240,
+      "medianChecks": 4,
+      "opened": 135,
+      "order": [
+        "supply",
+        "meter",
+        "load",
+        "valve"
+      ],
+      "scoredChecks": 158,
+      "unresolved": 10,
+      "waitSeconds": 414,
+      "wrong": 0
+    },
+    {
+      "automatic": 51,
+      "correct": 41,
+      "cost": 240,
+      "medianChecks": 4,
+      "opened": 135,
+      "order": [
+        "supply",
+        "meter",
+        "valve",
+        "load"
+      ],
+      "scoredChecks": 158,
+      "unresolved": 10,
+      "waitSeconds": 414,
+      "wrong": 0
+    },
+    {
+      "automatic": 45,
+      "correct": 41,
+      "cost": 261,
+      "medianChecks": 3,
+      "opened": 141,
+      "order": [
+        "supply",
+        "load",
+        "meter",
+        "valve"
+      ],
+      "scoredChecks": 163,
+      "unresolved": 10,
+      "waitSeconds": 456,
+      "wrong": 0
+    },
+    {
+      "automatic": 30,
+      "correct": 41,
+      "cost": 306,
+      "medianChecks": 4,
+      "opened": 156,
+      "order": [
+        "supply",
+        "load",
+        "valve",
+        "meter"
+      ],
+      "scoredChecks": 177,
+      "unresolved": 10,
+      "waitSeconds": 531,
+      "wrong": 0
+    },
+    {
+      "automatic": 42,
+      "correct": 41,
+      "cost": 279,
+      "medianChecks": 3,
+      "opened": 144,
+      "order": [
+        "supply",
+        "valve",
+        "meter",
+        "load"
+      ],
+      "scoredChecks": 166,
+      "unresolved": 10,
+      "waitSeconds": 477,
+      "wrong": 0
+    },
+    {
+      "automatic": 30,
+      "correct": 41,
+      "cost": 306,
+      "medianChecks": 4,
+      "opened": 156,
+      "order": [
+        "supply",
+        "valve",
+        "load",
+        "meter"
+      ],
+      "scoredChecks": 177,
+      "unresolved": 10,
+      "waitSeconds": 531,
+      "wrong": 0
+    },
+    {
+      "automatic": 42,
+      "correct": 41,
+      "cost": 267,
+      "medianChecks": 3,
+      "opened": 144,
+      "order": [
+        "load",
+        "meter",
+        "supply",
+        "valve"
+      ],
+      "scoredChecks": 163,
+      "unresolved": 10,
+      "waitSeconds": 477,
+      "wrong": 0
+    },
+    {
+      "automatic": 36,
+      "correct": 41,
+      "cost": 285,
+      "medianChecks": 3,
+      "opened": 150,
+      "order": [
+        "load",
+        "meter",
+        "valve",
+        "supply"
+      ],
+      "scoredChecks": 169,
+      "unresolved": 10,
+      "waitSeconds": 507,
+      "wrong": 0
+    },
+    {
+      "automatic": 42,
+      "correct": 41,
+      "cost": 267,
+      "medianChecks": 3,
+      "opened": 144,
+      "order": [
+        "load",
+        "supply",
+        "meter",
+        "valve"
+      ],
+      "scoredChecks": 163,
+      "unresolved": 10,
+      "waitSeconds": 477,
+      "wrong": 0
+    },
+    {
+      "automatic": 27,
+      "correct": 41,
+      "cost": 312,
+      "medianChecks": 4,
+      "opened": 159,
+      "order": [
+        "load",
+        "supply",
+        "valve",
+        "meter"
+      ],
+      "scoredChecks": 177,
+      "unresolved": 10,
+      "waitSeconds": 552,
+      "wrong": 0
+    },
+    {
+      "automatic": 18,
+      "correct": 41,
+      "cost": 339,
+      "medianChecks": 4,
+      "opened": 168,
+      "order": [
+        "load",
+        "valve",
+        "meter",
+        "supply"
+      ],
+      "scoredChecks": 186,
+      "unresolved": 10,
+      "waitSeconds": 597,
+      "wrong": 0
+    },
+    {
+      "automatic": 18,
+      "correct": 41,
+      "cost": 339,
+      "medianChecks": 4,
+      "opened": 168,
+      "order": [
+        "load",
+        "valve",
+        "supply",
+        "meter"
+      ],
+      "scoredChecks": 186,
+      "unresolved": 10,
+      "waitSeconds": 597,
+      "wrong": 0
+    },
+    {
+      "automatic": 39,
+      "correct": 41,
+      "cost": 294,
+      "medianChecks": 3,
+      "opened": 147,
+      "order": [
+        "valve",
+        "meter",
+        "supply",
+        "load"
+      ],
+      "scoredChecks": 169,
+      "unresolved": 10,
+      "waitSeconds": 504,
+      "wrong": 0
+    },
+    {
+      "automatic": 33,
+      "correct": 41,
+      "cost": 306,
+      "medianChecks": 3,
+      "opened": 153,
+      "order": [
+        "valve",
+        "meter",
+        "load",
+        "supply"
+      ],
+      "scoredChecks": 172,
+      "unresolved": 10,
+      "waitSeconds": 531,
+      "wrong": 0
+    },
+    {
+      "automatic": 39,
+      "correct": 41,
+      "cost": 294,
+      "medianChecks": 3,
+      "opened": 147,
+      "order": [
+        "valve",
+        "supply",
+        "meter",
+        "load"
+      ],
+      "scoredChecks": 169,
+      "unresolved": 10,
+      "waitSeconds": 504,
+      "wrong": 0
+    },
+    {
+      "automatic": 27,
+      "correct": 41,
+      "cost": 321,
+      "medianChecks": 4,
+      "opened": 159,
+      "order": [
+        "valve",
+        "supply",
+        "load",
+        "meter"
+      ],
+      "scoredChecks": 180,
+      "unresolved": 10,
+      "waitSeconds": 558,
+      "wrong": 0
+    },
+    {
+      "automatic": 18,
+      "correct": 41,
+      "cost": 339,
+      "medianChecks": 4,
+      "opened": 168,
+      "order": [
+        "valve",
+        "load",
+        "meter",
+        "supply"
+      ],
+      "scoredChecks": 186,
+      "unresolved": 10,
+      "waitSeconds": 597,
+      "wrong": 0
+    },
+    {
+      "automatic": 18,
+      "correct": 41,
+      "cost": 339,
+      "medianChecks": 4,
+      "opened": 168,
+      "order": [
+        "valve",
+        "load",
+        "supply",
+        "meter"
+      ],
+      "scoredChecks": 186,
+      "unresolved": 10,
+      "waitSeconds": 597,
+      "wrong": 0
+    }
+  ],
+  "gate": "INCONCLUSIVE",
+  "hz": 60,
+  "mode": "SHADOW",
+  "nodes": {
+    "----": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "load",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "---0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 3,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "---1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "---?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "--0-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "V",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 3,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "--00": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 2,
+          "id": "supply",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "--01": {
+      "candidates": [
+        "V"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "--0?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "V",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 3,
+          "id": "supply",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "--1-": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "--10": {
+      "candidates": [
+        "L"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "--11": {
+      "candidates": [
+        "LV"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "--1?": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "--?-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "--?0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 3,
+          "id": "supply",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "--?1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "--??": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "supply",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-0--": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "valve",
+          "present": 2
+        },
+        {
+          "absent": 3,
+          "id": "load",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-0-0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "meter",
+          "present": 1
+        },
+        {
+          "absent": 2,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-0-1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-0-?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "load",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-00-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "V"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "valve",
+          "present": 1
+        },
+        {
+          "absent": 2,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-000": {
+      "candidates": [
+        "NONE",
+        "M"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-001": {
+      "candidates": [
+        "V"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "-00?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "V"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-01-": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-010": {
+      "candidates": [
+        "L"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "-011": {
+      "candidates": [
+        "LV"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "-01?": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "-0?-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "valve",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-0?0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-0?1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "-0??": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 4,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-1--": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-1-0": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-1-1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "-1-?": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-10-": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-100": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-101": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "-10?": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-11-": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "-110": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "-111": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "-11?": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "-1?-": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-1?0": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-1?1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "-1??": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "meter",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-?--": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "load",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-?-0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-?-1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-?-?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-?0-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "V",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-?00": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "meter",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-?01": {
+      "candidates": [
+        "V"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "-?0?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "V",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "meter",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-?1-": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-?10": {
+      "candidates": [
+        "L"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "-?11": {
+      "candidates": [
+        "LV"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "-?1?": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "-??-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "meter",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-??0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "meter",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "-??1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "-???": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "meter",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0---": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "valve",
+          "present": 2
+        },
+        {
+          "absent": 3,
+          "id": "load",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0--0": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "supply",
+          "present": 1
+        },
+        {
+          "absent": 2,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0--1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0--?": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "load",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0-0-": {
+      "candidates": [
+        "NONE",
+        "S",
+        "V"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "valve",
+          "present": 1
+        },
+        {
+          "absent": 2,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0-00": {
+      "candidates": [
+        "NONE",
+        "S"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0-01": {
+      "candidates": [
+        "V"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0-0?": {
+      "candidates": [
+        "NONE",
+        "S",
+        "V"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0-1-": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0-10": {
+      "candidates": [
+        "L"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0-11": {
+      "candidates": [
+        "LV"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0-1?": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "0-?-": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "valve",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0-?0": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0-?1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "0-??": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 4,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "00--": {
+      "candidates": [
+        "NONE",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "valve",
+          "present": 2
+        },
+        {
+          "absent": 2,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "00-0": {
+      "candidates": [
+        "NONE",
+        "L"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "00-1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "00-?": {
+      "candidates": [
+        "NONE",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "000-": {
+      "candidates": [
+        "NONE",
+        "V"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0000": {
+      "candidates": [
+        "NONE"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0001": {
+      "candidates": [
+        "V"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "000?": {
+      "candidates": [
+        "NONE",
+        "V"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "001-": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0010": {
+      "candidates": [
+        "L"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0011": {
+      "candidates": [
+        "LV"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "001?": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "00?-": {
+      "candidates": [
+        "NONE",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "00?0": {
+      "candidates": [
+        "NONE",
+        "L"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "00?1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "00??": {
+      "candidates": [
+        "NONE",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "01--": {
+      "candidates": [
+        "S"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "01-0": {
+      "candidates": [
+        "S"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "01-1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "01-?": {
+      "candidates": [
+        "S"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "010-": {
+      "candidates": [
+        "S"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0100": {
+      "candidates": [
+        "S"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0101": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "010?": {
+      "candidates": [
+        "S"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "011-": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "0110": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "0111": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "011?": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "01?-": {
+      "candidates": [
+        "S"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "01?0": {
+      "candidates": [
+        "S"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "01?1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "01??": {
+      "candidates": [
+        "S"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0?--": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "valve",
+          "present": 2
+        },
+        {
+          "absent": 3,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0?-0": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0?-1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0?-?": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0?0-": {
+      "candidates": [
+        "NONE",
+        "S",
+        "V"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0?00": {
+      "candidates": [
+        "NONE",
+        "S"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "0?01": {
+      "candidates": [
+        "V"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0?0?": {
+      "candidates": [
+        "NONE",
+        "S",
+        "V"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "0?1-": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0?10": {
+      "candidates": [
+        "L"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0?11": {
+      "candidates": [
+        "LV"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "0?1?": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "0??-": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "0??0": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "0??1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "0???": {
+      "candidates": [
+        "NONE",
+        "S",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "1---": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "1--0": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "1--1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1--?": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "1-0-": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "1-00": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "1-01": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1-0?": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "1-1-": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1-10": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1-11": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1-1?": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1-?-": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "1-?0": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "1-?1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1-??": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "supply",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "10--": {
+      "candidates": [
+        "M"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "10-0": {
+      "candidates": [
+        "M"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "10-1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "10-?": {
+      "candidates": [
+        "M"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "100-": {
+      "candidates": [
+        "M"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "1000": {
+      "candidates": [
+        "M"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "1001": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "100?": {
+      "candidates": [
+        "M"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "101-": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1010": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1011": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "101?": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "10?-": {
+      "candidates": [
+        "M"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "10?0": {
+      "candidates": [
+        "M"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "10?1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "10??": {
+      "candidates": [
+        "M"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "11--": {
+      "candidates": [
+        "MS"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "11-0": {
+      "candidates": [
+        "MS"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "11-1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "11-?": {
+      "candidates": [
+        "MS"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "110-": {
+      "candidates": [
+        "MS"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "1100": {
+      "candidates": [
+        "MS"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "1101": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "110?": {
+      "candidates": [
+        "MS"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "111-": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1110": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1111": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "111?": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "11?-": {
+      "candidates": [
+        "MS"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "11?0": {
+      "candidates": [
+        "MS"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "11?1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "11??": {
+      "candidates": [
+        "MS"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "1?--": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "1?-0": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "1?-1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1?-?": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "1?0-": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "1?00": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "1?01": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1?0?": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "1?1-": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1?10": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1?11": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1?1?": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1??-": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "1??0": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "1??1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "1???": {
+      "candidates": [
+        "M",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?---": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "load",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?--0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?--1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?--?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?-0-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "V",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 4,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?-00": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "supply",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?-01": {
+      "candidates": [
+        "V"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "?-0?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "V",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "supply",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?-1-": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?-10": {
+      "candidates": [
+        "L"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "?-11": {
+      "candidates": [
+        "LV"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "?-1?": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?-?-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "supply",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?-?0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "supply",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?-?1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?-??": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "supply",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?0--": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "valve",
+          "present": 2
+        },
+        {
+          "absent": 3,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?0-0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?0-1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?0-?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?00-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "V"
+      ],
+      "choices": [
+        {
+          "absent": 2,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?000": {
+      "candidates": [
+        "NONE",
+        "M"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?001": {
+      "candidates": [
+        "V"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "?00?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "V"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?01-": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?010": {
+      "candidates": [
+        "L"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "?011": {
+      "candidates": [
+        "LV"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "?01?": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?0?-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 3,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "?0?0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?0?1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?0??": {
+      "candidates": [
+        "NONE",
+        "M",
+        "L",
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?1--": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?1-0": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?1-1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "?1-?": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?10-": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?100": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?101": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "?10?": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?11-": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "?110": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "?111": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "?11?": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "?1?-": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?1?0": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "?1?1": {
+      "candidates": [],
+      "choices": [],
+      "state": "CONFLICT"
+    },
+    "?1??": {
+      "candidates": [
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "??--": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "load",
+          "present": 2
+        },
+        {
+          "absent": 5,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "??-0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 4,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "??-1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "load",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "??-?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "load",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "??0-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "V",
+        "MS"
+      ],
+      "choices": [
+        {
+          "absent": 4,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "??00": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "??01": {
+      "candidates": [
+        "V"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "??0?": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "V",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "??1-": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 1,
+          "id": "valve",
+          "present": 1
+        }
+      ],
+      "state": "NEXT"
+    },
+    "??10": {
+      "candidates": [
+        "L"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "??11": {
+      "candidates": [
+        "LV"
+      ],
+      "choices": [],
+      "state": "MATCH"
+    },
+    "??1?": {
+      "candidates": [
+        "L",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "???-": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [
+        {
+          "absent": 5,
+          "id": "valve",
+          "present": 2
+        }
+      ],
+      "state": "NEXT"
+    },
+    "???0": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "MS"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "???1": {
+      "candidates": [
+        "V",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    },
+    "????": {
+      "candidates": [
+        "NONE",
+        "M",
+        "S",
+        "L",
+        "V",
+        "MS",
+        "LV"
+      ],
+      "choices": [],
+      "state": "AMBIGUOUS"
+    }
+  },
+  "order": [
+    "meter",
+    "supply",
+    "load",
+    "valve"
+  ],
+  "outsideCatalogue": {
+    "adaptivePrematureMatches": 9,
+    "cases": [
+      {
+        "adaptive": "V",
+        "audited": "0101",
+        "fixed": "S",
+        "fullKey": "0101"
+      },
+      {
+        "adaptive": "S",
+        "audited": "0110",
+        "fixed": "S",
+        "fullKey": "0110"
+      },
+      {
+        "adaptive": "LV",
+        "audited": "0111",
+        "fixed": "S",
+        "fullKey": "0111"
+      },
+      {
+        "adaptive": "M",
+        "audited": "1001",
+        "fixed": "V",
+        "fullKey": "1001"
+      },
+      {
+        "adaptive": "M",
+        "audited": "1010",
+        "fixed": "M",
+        "fullKey": "1010"
+      },
+      {
+        "adaptive": "M",
+        "audited": "1011",
+        "fixed": "LV",
+        "fullKey": "1011"
+      },
+      {
+        "adaptive": "MS",
+        "audited": "1101",
+        "fixed": "MS",
+        "fullKey": "1101"
+      },
+      {
+        "adaptive": "MS",
+        "audited": "1110",
+        "fixed": "MS",
+        "fullKey": "1110"
+      },
+      {
+        "adaptive": "MS",
+        "audited": "1111",
+        "fixed": "MS",
+        "fullKey": "1111"
+      }
+    ],
+    "conflictsAfterFullReview": 9,
+    "fixedPrematureMatches": 9,
+    "total": 9
+  },
+  "patterns": {
+    "L": "\ud558\ub958 \ubd80\ud558",
+    "LV": "\ud558\ub958 \ubd80\ud558 + \ubc38\ube0c \uc751\ub2f5",
+    "M": "\uc720\ub7c9\uacc4",
+    "MS": "\uc720\ub7c9\uacc4 + \uacf5\uae09\uc555",
+    "NONE": "\uc9c0\uc18d \uc774\ud0c8 \uadfc\uac70 \uc5c6\uc74c",
+    "S": "\uacf5\uae09\uc555",
+    "V": "\ubc38\ube0c \uc751\ub2f5"
+  },
+  "promotionEligible": false,
+  "runs": [
+    {
+      "adaptive": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "normal-steady",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.019839887698378078,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 399,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "normal-steady",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02192549871042182,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 356,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "normal-steady",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.030084922132306957,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 376,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "normal-setpoint-up",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.019839887698378078,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 399,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "normal-setpoint-up",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02192549871042182,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 379,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "normal-setpoint-up",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.030084922132306957,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 386,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "normal-setpoint-down",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.019839887698378078,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 381,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "normal-setpoint-down",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02192549871042182,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 378,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "normal-setpoint-down",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.030084922132306957,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 383,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0000",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0000",
+        "match": "NONE",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "0100",
+        "automatic": 1,
+        "cost": 6,
+        "key": "01-0",
+        "match": "S",
+        "opened": [
+          "meter",
+          "valve",
+          "supply"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "case": "supply-loss",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.019839887698378078,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.21644147986746648,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -63.984182847265714,
+          "tick": 599
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "01--",
+        "match": "S",
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "fullKey": "0100",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "0100",
+        "automatic": 1,
+        "cost": 6,
+        "key": "01-0",
+        "match": "S",
+        "opened": [
+          "meter",
+          "valve",
+          "supply"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "case": "supply-loss",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02192549871042182,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.21645115243806937,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -63.94447531290197,
+          "tick": 599
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "01--",
+        "match": "S",
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "fullKey": "0100",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "0100",
+        "automatic": 1,
+        "cost": 6,
+        "key": "01-0",
+        "match": "S",
+        "opened": [
+          "meter",
+          "valve",
+          "supply"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "case": "supply-loss",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.030084922132306957,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.21625422713419212,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -63.997956279201134,
+          "tick": 599
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "01--",
+        "match": "S",
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "fullKey": "0100",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "0100",
+        "automatic": 1,
+        "cost": 6,
+        "key": "01-0",
+        "match": "S",
+        "opened": [
+          "meter",
+          "valve",
+          "supply"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "case": "supply-fluctuation",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.019839887698378078,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22305893662528156,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 59,
+          "peakValue": 2.5456077853387455,
+          "tick": 239
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "01--",
+        "match": "S",
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "fullKey": "0100",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "0100",
+        "automatic": 1,
+        "cost": 6,
+        "key": "01-0",
+        "match": "S",
+        "opened": [
+          "meter",
+          "valve",
+          "supply"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "case": "supply-fluctuation",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02192549871042182,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22327689118893937,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 59,
+          "peakValue": 2.7127013065796177,
+          "tick": 239
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 418,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "01--",
+        "match": "S",
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "fullKey": "0100",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "0100",
+        "automatic": 1,
+        "cost": 6,
+        "key": "01-0",
+        "match": "S",
+        "opened": [
+          "meter",
+          "valve",
+          "supply"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "case": "supply-fluctuation",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.030084922132306957,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22304159552889816,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 59,
+          "peakValue": 2.47117951961053,
+          "tick": 239
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "01--",
+        "match": "S",
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "fullKey": "0100",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "?1??",
+        "automatic": 1,
+        "cost": 3,
+        "key": "?1-?",
+        "match": null,
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 5
+      },
+      "case": "supply-interlock",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 207,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 207,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": 0.019839887698378078,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.12207595407293206,
+          "observedTicks": 207,
+          "outcome": "PRESENT",
+          "peakStreak": 105,
+          "peakValue": -160.01455989102453,
+          "tick": 284
+        },
+        "valve": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        }
+      },
+      "fixed": {
+        "audited": "?1??",
+        "automatic": 1,
+        "cost": 3,
+        "key": "?1-?",
+        "match": null,
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 5
+      },
+      "fullKey": "?1??",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "---?",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "?1??",
+        "automatic": 1,
+        "cost": 3,
+        "key": "?1-?",
+        "match": null,
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 5
+      },
+      "case": "supply-interlock",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 194,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 194,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": -0.02192549871042182,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.12247495359487726,
+          "observedTicks": 194,
+          "outcome": "PRESENT",
+          "peakStreak": 103,
+          "peakValue": -159.8880678608234,
+          "tick": 282
+        },
+        "valve": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        }
+      },
+      "fixed": {
+        "audited": "?1??",
+        "automatic": 1,
+        "cost": 3,
+        "key": "?1-?",
+        "match": null,
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 5
+      },
+      "fullKey": "?1??",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "---?",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "?1??",
+        "automatic": 1,
+        "cost": 3,
+        "key": "?1-?",
+        "match": null,
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 5
+      },
+      "case": "supply-interlock",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 208,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 208,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": -0.030084922132306957,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.12151831171100226,
+          "observedTicks": 208,
+          "outcome": "PRESENT",
+          "peakStreak": 116,
+          "peakValue": -160.07222306878464,
+          "tick": 295
+        },
+        "valve": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        }
+      },
+      "fixed": {
+        "audited": "?1??",
+        "automatic": 1,
+        "cost": 3,
+        "key": "?1-?",
+        "match": null,
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 5
+      },
+      "fullKey": "?1??",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "---?",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 6,
+        "key": "0-11",
+        "match": "LV",
+        "opened": [
+          "meter",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 11
+      },
+      "case": "valve-lag",
+      "findings": {
+        "load": {
+          "bound": 0.4286240334861012,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 57.30619719546286,
+          "tick": 599
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.019839887698378078,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 415,
+          "peakValue": -2.896722824217136,
+          "tick": 599
+        }
+      },
+      "fixed": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 7,
+        "key": "-011",
+        "match": "LV",
+        "opened": [
+          "supply",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 12
+      },
+      "fullKey": "0011",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 6,
+        "key": "0-11",
+        "match": "LV",
+        "opened": [
+          "meter",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 11
+      },
+      "case": "valve-lag",
+      "findings": {
+        "load": {
+          "bound": 0.42863711212905636,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 57.24041567855103,
+          "tick": 599
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02192549871042182,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 415,
+          "peakValue": -2.7993987313451214,
+          "tick": 599
+        }
+      },
+      "fixed": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 7,
+        "key": "-011",
+        "match": "LV",
+        "opened": [
+          "supply",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 12
+      },
+      "fullKey": "0011",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 6,
+        "key": "0-11",
+        "match": "LV",
+        "opened": [
+          "meter",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 11
+      },
+      "case": "valve-lag",
+      "findings": {
+        "load": {
+          "bound": 0.42802171380224036,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 57.71430746178915,
+          "tick": 599
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.030084922132306957,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 416,
+          "peakValue": -2.889191015316335,
+          "tick": 599
+        }
+      },
+      "fixed": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 7,
+        "key": "-011",
+        "match": "LV",
+        "opened": [
+          "supply",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 12
+      },
+      "fullKey": "0011",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 6,
+        "key": "0-11",
+        "match": "LV",
+        "opened": [
+          "meter",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 11
+      },
+      "case": "valve-stiction",
+      "findings": {
+        "load": {
+          "bound": 0.411472349733206,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 51.094098967411895,
+          "tick": 599
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.019839887698378078,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 415,
+          "peakValue": -19.10393692707315,
+          "tick": 599
+        }
+      },
+      "fixed": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 7,
+        "key": "-011",
+        "match": "LV",
+        "opened": [
+          "supply",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 12
+      },
+      "fullKey": "0011",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 6,
+        "key": "0-11",
+        "match": "LV",
+        "opened": [
+          "meter",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 11
+      },
+      "case": "valve-stiction",
+      "findings": {
+        "load": {
+          "bound": 0.41156325488049794,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 51.05682184397374,
+          "tick": 599
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02192549871042182,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 415,
+          "peakValue": -18.93732060671838,
+          "tick": 599
+        }
+      },
+      "fixed": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 7,
+        "key": "-011",
+        "match": "LV",
+        "opened": [
+          "supply",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 12
+      },
+      "fullKey": "0011",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 6,
+        "key": "0-11",
+        "match": "LV",
+        "opened": [
+          "meter",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 11
+      },
+      "case": "valve-stiction",
+      "findings": {
+        "load": {
+          "bound": 0.4109218576954684,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 51.50441590760637,
+          "tick": 599
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.030084922132306957,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 416,
+          "peakValue": -19.030334203526657,
+          "tick": 599
+        }
+      },
+      "fixed": {
+        "audited": "0011",
+        "automatic": 1,
+        "cost": 7,
+        "key": "-011",
+        "match": "LV",
+        "opened": [
+          "supply",
+          "valve",
+          "load"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 12
+      },
+      "fullKey": "0011",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-bias",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -2.4038814802289945,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-bias",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -2.3980993263489534,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-bias",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -2.3904086040744943,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 419,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-drift",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 413,
+          "peakValue": -2.4480483936023045,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-drift",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 412,
+          "peakValue": -2.4422657132432537,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 419,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "1???",
+        "automatic": 2,
+        "cost": 3,
+        "key": "1?--",
+        "match": null,
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 5
+      },
+      "case": "sensor-drift",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 419,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 419,
+          "outcome": "PRESENT",
+          "peakStreak": 412,
+          "peakValue": -2.4345755670639733,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 419,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 414,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1???",
+        "automatic": 1,
+        "cost": 6,
+        "key": "1?-?",
+        "match": null,
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 10
+      },
+      "fullKey": "1???",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "????",
+        "automatic": 0,
+        "cost": 0,
+        "key": "????",
+        "match": null,
+        "opened": [],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 0
+      },
+      "case": "sensor-missing",
+      "findings": {
+        "load": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        },
+        "meter": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        },
+        "supply": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        },
+        "valve": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        }
+      },
+      "fixed": {
+        "audited": "????",
+        "automatic": 0,
+        "cost": 0,
+        "key": "????",
+        "match": null,
+        "opened": [],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 0
+      },
+      "fullKey": "????",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "????",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "????",
+        "automatic": 0,
+        "cost": 0,
+        "key": "????",
+        "match": null,
+        "opened": [],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 0
+      },
+      "case": "sensor-missing",
+      "findings": {
+        "load": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        },
+        "meter": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        },
+        "supply": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        },
+        "valve": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        }
+      },
+      "fixed": {
+        "audited": "????",
+        "automatic": 0,
+        "cost": 0,
+        "key": "????",
+        "match": null,
+        "opened": [],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 0
+      },
+      "fullKey": "????",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "????",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "????",
+        "automatic": 0,
+        "cost": 0,
+        "key": "????",
+        "match": null,
+        "opened": [],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 0
+      },
+      "case": "sensor-missing",
+      "findings": {
+        "load": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        },
+        "meter": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        },
+        "supply": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        },
+        "valve": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        }
+      },
+      "fixed": {
+        "audited": "????",
+        "automatic": 0,
+        "cost": 0,
+        "key": "????",
+        "match": null,
+        "opened": [],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 0
+      },
+      "fullKey": "????",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "????",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "0010",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0010",
+        "match": "L",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "downstream-load",
+      "findings": {
+        "load": {
+          "bound": 0.4119505036290642,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 103.48783192200713,
+          "tick": 599
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.019839887698378078,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0010",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0010",
+        "match": "L",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0010",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "0010",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0010",
+        "match": "L",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "downstream-load",
+      "findings": {
+        "load": {
+          "bound": 0.41197861543585157,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 103.42798392910059,
+          "tick": 599
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02192549871042182,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0010",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0010",
+        "match": "L",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0010",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "0010",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0010",
+        "match": "L",
+        "opened": [
+          "meter",
+          "valve",
+          "supply",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "case": "downstream-load",
+      "findings": {
+        "load": {
+          "bound": 0.41134836114858486,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 103.87994770771297,
+          "tick": 599
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.030084922132306957,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "0010",
+        "automatic": 0,
+        "cost": 8,
+        "key": "0010",
+        "match": "L",
+        "opened": [
+          "supply",
+          "valve",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "CORRECT",
+        "waitSeconds": 14
+      },
+      "fullKey": "0010",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "1100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "11--",
+        "match": "MS",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "pressure-and-sensor",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -1.5038808924503453,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22575510892450343,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -63.98016816842289,
+          "tick": 599
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "11--",
+        "match": "MS",
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "fullKey": "1100",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "1100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "11--",
+        "match": "MS",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "pressure-and-sensor",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -1.4980989513097676,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22576360951309768,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -63.940034377206615,
+          "tick": 599
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "11--",
+        "match": "MS",
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "fullKey": "1100",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "1100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "11--",
+        "match": "MS",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "pressure-and-sensor",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -1.4904085110407816,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.2255685851104078,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -64.00268822744721,
+          "tick": 599
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1100",
+        "automatic": 2,
+        "cost": 3,
+        "key": "11--",
+        "match": "MS",
+        "opened": [
+          "supply",
+          "meter"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "fullKey": "1100",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-drift-positive",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 412,
+          "peakValue": 2.44028572368158,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-drift-positive",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 415,
+          "peakValue": 2.44606807264565,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-drift-positive",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 413,
+          "peakValue": 2.4537584337375193,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-bias-positive",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 2.396118714455926,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 418,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-bias-positive",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 2.4019004957597527,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 406,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "sensor-bias-positive",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": 2.4095912679134024,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 419,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "000?",
+        "automatic": 0,
+        "cost": 5,
+        "key": "000?",
+        "match": null,
+        "opened": [
+          "meter",
+          "load",
+          "supply"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 9
+      },
+      "case": "valve-lag-unexcited",
+      "findings": {
+        "load": {
+          "bound": 0.4400173942433268,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869646836001806,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.009487679896036383,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22000612320103963,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.04741589546273417,
+          "tick": 180
+        },
+        "valve": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        }
+      },
+      "fixed": {
+        "audited": "000?",
+        "automatic": 0,
+        "cost": 5,
+        "key": "000?",
+        "match": null,
+        "opened": [
+          "supply",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 9
+      },
+      "fullKey": "000?",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "---?",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "000?",
+        "automatic": 0,
+        "cost": 5,
+        "key": "000?",
+        "match": null,
+        "opened": [
+          "meter",
+          "load",
+          "supply"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 9
+      },
+      "case": "valve-lag-unexcited",
+      "findings": {
+        "load": {
+          "bound": 0.4406554220424202,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18691969456828872,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.010450688825631715,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22020550688825632,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.05228074835241614,
+          "tick": 180
+        },
+        "valve": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        }
+      },
+      "fixed": {
+        "audited": "000?",
+        "automatic": 0,
+        "cost": 5,
+        "key": "000?",
+        "match": null,
+        "opened": [
+          "supply",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 9
+      },
+      "fullKey": "000?",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "---?",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "000?",
+        "automatic": 0,
+        "cost": 5,
+        "key": "000?",
+        "match": null,
+        "opened": [
+          "meter",
+          "load",
+          "supply"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 9
+      },
+      "case": "valve-lag-unexcited",
+      "findings": {
+        "load": {
+          "bound": 0.44091695614916554,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.3835234276567121,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.01862362966142328,
+          "tick": 180
+        },
+        "supply": {
+          "bound": 0.22028723629661423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09320485820256863,
+          "tick": 180
+        },
+        "valve": {
+          "bound": null,
+          "observedTicks": 0,
+          "outcome": "UNKNOWN",
+          "peakStreak": 0,
+          "peakValue": null,
+          "tick": null
+        }
+      },
+      "fixed": {
+        "audited": "000?",
+        "automatic": 0,
+        "cost": 5,
+        "key": "000?",
+        "match": null,
+        "opened": [
+          "supply",
+          "meter",
+          "load"
+        ],
+        "scoredChecks": 4,
+        "verdict": "UNRESOLVED",
+        "waitSeconds": 9
+      },
+      "fullKey": "000?",
+      "fullState": "AMBIGUOUS",
+      "initialKey": "---?",
+      "seed": 3923
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "setpoint-and-bias",
+      "findings": {
+        "load": {
+          "bound": 0.4400110195936519,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.1869616595684107,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -2.403881437381358,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22000413112301623,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.08915397954353921,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.054102998383051215,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 1701
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "setpoint-and-bias",
+      "findings": {
+        "load": {
+          "bound": 0.4406645359587335,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.18692445690345494,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -2.3980989872776135,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22020835498710423,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.09059630628524928,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": 0.011631707187000018,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 2897
+    },
+    {
+      "adaptive": {
+        "audited": "1000",
+        "automatic": 2,
+        "cost": 3,
+        "key": "10--",
+        "match": "M",
+        "opened": [
+          "meter",
+          "supply"
+        ],
+        "scoredChecks": 2,
+        "verdict": "CORRECT",
+        "waitSeconds": 5
+      },
+      "case": "setpoint-and-bias",
+      "findings": {
+        "load": {
+          "bound": 0.44094128550823386,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.38354608270536517,
+          "tick": 180
+        },
+        "meter": {
+          "bound": 0.035001000000000004,
+          "observedTicks": 420,
+          "outcome": "PRESENT",
+          "peakStreak": 420,
+          "peakValue": -2.3904087742043014,
+          "tick": 599
+        },
+        "supply": {
+          "bound": 0.22029483922132306,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.018556455229145286,
+          "tick": 180
+        },
+        "valve": {
+          "bound": 0.120002,
+          "observedTicks": 420,
+          "outcome": "ABSENT",
+          "peakStreak": 0,
+          "peakValue": -0.02577108640138448,
+          "tick": 180
+        }
+      },
+      "fixed": {
+        "audited": "1000",
+        "automatic": 1,
+        "cost": 6,
+        "key": "10-0",
+        "match": "M",
+        "opened": [
+          "supply",
+          "valve",
+          "meter"
+        ],
+        "scoredChecks": 3,
+        "verdict": "CORRECT",
+        "waitSeconds": 10
+      },
+      "fullKey": "1000",
+      "fullState": "MATCH",
+      "initialKey": "----",
+      "seed": 3923
+    }
+  ],
+  "schema": "equipment-ai-v4-flow-checks-1",
+  "source": "SIMULATOR",
+  "sourceSha256Lf": {
+    "emulators/Aegis.Emulator/aegis_emulator/plant.py": "d35333429c44f89af8ac179d30b420146af352e5e7f95b7f46c789a851094e4f",
+    "scripts/benchmark_equipment_ai_v3.py": "82d3d07e2958da60bd70757488ec602d7d67b6cadb2d254ee426a8e1bfedb020",
+    "scripts/benchmark_equipment_direction.py": "b7765a08746f66b41c56bbea4ca138790c8dc2cb49c8885bc6dc734f5c707499",
+    "scripts/benchmark_equipment_residuals.py": "eeacbebeb28ee74988b0815bb5720fa33f7d3113f25de677d285dc99e5a6888c",
+    "scripts/benchmark_flow_checks.py": "f1e8ba23849e186900c56e98d22c57481c260e3bf9f3b6932514d61a45727441",
+    "scripts/flow_check_observations.py": "eebd61907efc95b54ea4d30ad11b7ae6b3220f1b5d8dd90c79988c926d29604e",
+    "src/aegis/flow_checks.py": "13d1ea7a797c52b709d3d441180f2cc5285a2a264f8dac49417964bd151a1757",
+    "src/aegis/flow_direction.py": "d41017572e65277356d61a56c8f1773f596e6f9bf8253351ddd044ddeeab08a2",
+    "src/aegis/flow_residuals.py": "34c73c4c5f72ce6f65299065238a24d7b1dcdd73e04ec7c9dd027f98b5c26df1"
+  },
+  "startTick": 180,
+  "summary": {
+    "adaptive": {
+      "automatic": 51,
+      "correct": 41,
+      "cost": 246,
+      "medianChecks": 3,
+      "opened": 135,
+      "scoredChecks": 158,
+      "unresolved": 10,
+      "waitSeconds": 426,
+      "wrong": 0
+    },
+    "fixed": {
+      "automatic": 42,
+      "correct": 41,
+      "cost": 279,
+      "medianChecks": 3,
+      "opened": 144,
+      "scoredChecks": 166,
+      "unresolved": 10,
+      "waitSeconds": 477,
+      "wrong": 0
+    },
+    "total": 51
+  }
+}
