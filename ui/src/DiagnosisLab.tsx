@@ -6,6 +6,7 @@ import FlowPreview from './FlowPreview';
 import './diagnosis-lab.css';
 
 const FlowConsensus = lazy(() => import('./FlowConsensus'));
+const FlowRecovery = lazy(() => import('./FlowRecovery'));
 
 type Run = typeof report.runs[number];
 const cases: Record<string, string> = {
@@ -123,7 +124,7 @@ export function StressComparison(){
 }
 
 function DiagnosisLab() {
-  const [view, setView] = useState<'runs'|'stress'|'consensus'>('runs');
+  const [view, setView] = useState<'runs'|'stress'|'consensus'|'recovery'>('runs');
   const [scenario, setScenario] = useState('valve-lag');
   const [seed, setSeed] = useState(seeds[0]);
   const run = report.runs.find(row => row.case === scenario && row.seed === seed);
@@ -136,9 +137,12 @@ function DiagnosisLab() {
         <button type="button" aria-pressed={view==='runs'} onClick={()=>setView('runs')}>사건 분석</button>
         <button type="button" aria-pressed={view==='stress'} onClick={()=>setView('stress')}>계측 반례</button>
         <button type="button" aria-pressed={view==='consensus'} onClick={()=>setView('consensus')}>계측 비교</button>
+        <button type="button" aria-pressed={view==='recovery'} onClick={()=>setView('recovery')}>회복 검증</button>
       </div>
     </div>
-    {view === 'consensus' ? <Suspense fallback={<p role="status">계측 비교를 불러오는 중…</p>}>
+    {view === 'recovery' ? <Suspense fallback={<p role="status">회복 근거를 불러오는 중…</p>}>
+      <FlowRecovery/>
+    </Suspense> : view === 'consensus' ? <Suspense fallback={<p role="status">계측 비교를 불러오는 중…</p>}>
       <FlowConsensus profiles={profiles}/>
     </Suspense> : view === 'stress' ? <StressComparison/> : <>
       <div className="dl-controls">

@@ -56,6 +56,82 @@
       "errors": []
     }
   },
+  "recoveryBuild": {
+    "version": "13.6.0",
+    "performance": 0.61,
+    "accessibility": 1,
+    "cls": 0.00018001252261915185,
+    "fcpMs": 320.959,
+    "lcpMs": 2641.4384999999997,
+    "tbtMs": 588,
+    "transferBytes": 2782780,
+    "fonts": [
+      {
+        "name": "PretendardVariable.woff2",
+        "bytes": 2058063
+      }
+    ],
+    "runWarnings": [],
+    "fixture": {
+      "indexSha256": "bfbab7f370fbcd096c5fe773f6df47ca4de6c508b95c4dd305e3e9d2ac4ce838",
+      "handshakes": 1,
+      "labReady": 1,
+      "errors": []
+    }
+  },
+  "recoveryInteraction": {
+    "indexSha256": "bfbab7f370fbcd096c5fe773f6df47ca4de6c508b95c4dd305e3e9d2ac4ce838",
+    "handshakes": 2,
+    "errors": [],
+    "states": 32,
+    "pageOverflow": 0,
+    "viewports": [
+      {
+        "profile": "desktop",
+        "width": 1440,
+        "states": [
+          "lab",
+          "sensor-missing",
+          "pressure-and-sensor",
+          "seed-2897",
+          "seed-3923",
+          "seed-1701",
+          "stress",
+          "consensus",
+          "consensus-two",
+          "consensus-pair",
+          "consensus-stale",
+          "recovery-recurring-extra",
+          "recovery-poor-first",
+          "recovery-verified",
+          "recovery-no-load",
+          "recovery-recurring-partial"
+        ]
+      },
+      {
+        "profile": "mobile",
+        "width": 390,
+        "states": [
+          "lab",
+          "sensor-missing",
+          "pressure-and-sensor",
+          "seed-2897",
+          "seed-3923",
+          "seed-1701",
+          "stress",
+          "consensus",
+          "consensus-two",
+          "consensus-pair",
+          "consensus-stale",
+          "recovery-recurring-extra",
+          "recovery-poor-first",
+          "recovery-verified",
+          "recovery-no-load",
+          "recovery-recurring-partial"
+        ]
+      }
+    ]
+  },
   "interaction": {
     "indexSha256": "cbbcded5a8df68e139a596e9c5c49706fcb0910149ef8681492acaf5ce572055",
     "handshakes": 2,

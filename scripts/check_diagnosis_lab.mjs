@@ -230,7 +230,17 @@ async function smoke(browser, mobile) {
   await page.setViewport({ width, height, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
   async function capture(state, save = true) {
     await settle(page);
-    if (state.startsWith("consensus")) {
+    if (state.startsWith("recovery-")) {
+      const selected = state.slice("recovery-".length);
+      const runs = readJSON(path.join(root, "docs/evidence/equipment-ai-v4-flow-recovery.json")).runs;
+      const run = runs.find((item) => item.case === selected);
+      assert.ok(run, "missing recovery case");
+      assert.equal(await page.$eval(".fr-verdict", (el) => el.dataset.state), run.expected);
+      assert.deepEqual(
+        await page.$$eval(".fr-windows [data-role]", (rows) => rows.map((el) => el.dataset.role)),
+        run.windows.map((win) => win.role),
+      );
+    } else if (state.startsWith("consensus")) {
       const stamp = await page.$eval(".fc-result > strong", (el) => el.textContent);
       assert.equal(stamp, state === "consensus" ? "하방 이탈" : "판단 보류");
       assert.equal(await page.$$eval(".fc-score tbody tr", (rows) => rows.length), 6);
@@ -386,6 +396,19 @@ async function smoke(browser, mobile) {
     await capture("consensus-pair");
     await page.select(".fc-lab select", "stale-witness");
     await capture("consensus-stale", false);
+    const loadedRecovery = await page.evaluate(() =>
+      performance.getEntriesByType("resource").some((entry) => entry.name.includes("FlowRecovery-")),
+    );
+    assert.equal(loadedRecovery, false);
+    await click(page, "회복 검증");
+    const recoverySelector = 'select[aria-label="회복 검증 사례"]';
+    await page.waitForSelector(recoverySelector, { visible: true });
+    assert.equal(await page.$eval(recoverySelector, (el) => el.value), "recurring-extra");
+    await capture("recovery-recurring-extra");
+    for (const id of ["poor-first", "verified", "no-load", "recurring-partial"]) {
+      await page.select(recoverySelector, id);
+      await capture(`recovery-${id}`, id === "poor-first" || id === "verified");
+    }
     if (handshakes <= initial) errors.push(`no synthetic SignalR handshake for ${profile}`);
   } catch (e) {
     errors.push(`${profile} ${e.stack}`);
@@ -453,7 +476,7 @@ try {
       await browser.close();
     }
 
-    assert.equal(cuts.length, 22, "Some interactive checks did not run");
+    assert.equal(cuts.length, 32, "Some interactive checks did not run");
   }
 } catch (error) {
   errors.push(String(error.stack ?? error));

@@ -1,0 +1,840 @@
+{
+  "criteria": {
+    "followups": 3,
+    "minQualityPct": 95,
+    "stableTicks": 3600,
+    "toleranceLpm": 0.25
+  },
+  "deadlineTicks": 108000,
+  "hz": 60,
+  "mode": "SHADOW",
+  "promotionEligible": false,
+  "runs": [
+    {
+      "case": "verified",
+      "expected": "VERIFIED",
+      "observedTicks": 108000,
+      "reasons": [],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "VERIFIED",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "recurring-extra",
+      "expected": "RECURRENT",
+      "observedTicks": 108000,
+      "reasons": [
+        "RECURRENCE"
+      ],
+      "recurrenceTick": 75600,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "RECURRENT",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C4",
+          "longestStableTicks": 3600,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "LATE_DEVIATION",
+            "RECURRENCE"
+          ],
+          "role": "EXTRA"
+        }
+      ]
+    },
+    {
+      "case": "poor-first",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "LOW_QUALITY"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4050,
+          "qualityRatio": 0.9,
+          "reasons": [
+            "LOW_QUALITY"
+          ],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C4",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "EXTRA"
+        }
+      ]
+    },
+    {
+      "case": "no-load",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "INSUFFICIENT_CYCLES"
+      ],
+      "recurrenceTick": null,
+      "selected": [],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "CONTEXT_MISMATCH"
+          ],
+          "role": "EXCLUDED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "CONTEXT_MISMATCH"
+          ],
+          "role": "EXCLUDED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "CONTEXT_MISMATCH"
+          ],
+          "role": "EXCLUDED"
+        }
+      ]
+    },
+    {
+      "case": "changed-setpoint",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "INSUFFICIENT_CYCLES"
+      ],
+      "recurrenceTick": null,
+      "selected": [],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 0,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "CONTEXT_MISMATCH",
+            "SHORT_STABILITY"
+          ],
+          "role": "EXCLUDED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 0,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "CONTEXT_MISMATCH",
+            "SHORT_STABILITY"
+          ],
+          "role": "EXCLUDED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 0,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "CONTEXT_MISMATCH",
+            "SHORT_STABILITY"
+          ],
+          "role": "EXCLUDED"
+        }
+      ]
+    },
+    {
+      "case": "gap",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "GAP"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4319,
+          "qualityRatio": 0.9997777777777778,
+          "reasons": [
+            "GAP"
+          ],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "transient",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "SHORT_STABILITY"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 300,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "SHORT_STABILITY"
+          ],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "late-deviation",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "LATE_DEVIATION"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4200,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "LATE_DEVIATION"
+          ],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "missing-action",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "UNCONFIRMED_ACTION"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "dependent-meter",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "SHARED_MEASUREMENT"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "control-abnormal",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "CONTROL_NOT_CONFIRMED"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "cause-unresolved",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "CAUSE_NOT_CLEARED"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "product-unknown",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "PRODUCT_NOT_CONFIRMED"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "neighbor-impact",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "NEIGHBOR_IMPACT"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "incomplete",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 72000,
+      "reasons": [
+        "INCOMPLETE_OBSERVATION"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "deadline-crossing",
+      "expected": "INCONCLUSIVE",
+      "observedTicks": 108000,
+      "reasons": [
+        "WINDOW_INCOMPLETE",
+        "SHORT_STABILITY"
+      ],
+      "recurrenceTick": null,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "INCONCLUSIVE",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 1800,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "WINDOW_INCOMPLETE",
+            "SHORT_STABILITY"
+          ],
+          "role": "SELECTED"
+        }
+      ]
+    },
+    {
+      "case": "recurring-partial",
+      "expected": "RECURRENT",
+      "observedTicks": 76500,
+      "reasons": [
+        "PRODUCT_NOT_CONFIRMED",
+        "INCOMPLETE_OBSERVATION",
+        "RECURRENCE"
+      ],
+      "recurrenceTick": 75600,
+      "selected": [
+        "C1",
+        "C2",
+        "C3"
+      ],
+      "state": "RECURRENT",
+      "windows": [
+        {
+          "id": "initial",
+          "longestStableTicks": 3900,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "INITIAL"
+        },
+        {
+          "id": "C1",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C2",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C3",
+          "longestStableTicks": 4500,
+          "qualityRatio": 1.0,
+          "reasons": [],
+          "role": "SELECTED"
+        },
+        {
+          "id": "C4",
+          "longestStableTicks": 3600,
+          "qualityRatio": 1.0,
+          "reasons": [
+            "LATE_DEVIATION",
+            "RECURRENCE"
+          ],
+          "role": "EXTRA"
+        }
+      ]
+    }
+  ],
+  "schema": "equipment-ai-v4-flow-recovery-1",
+  "source": "SYNTHETIC_EVIDENCE",
+  "sourceSha256Lf": {
+    "scripts/benchmark_flow_recovery.py": "dd087604ae2a108e8e422e0d9717d8d12ca2bf8647aee0e6a24bd0ed4f4e87ea",
+    "src/aegis/flow_direction.py": "d41017572e65277356d61a56c8f1773f596e6f9bf8253351ddd044ddeeab08a2",
+    "src/aegis/flow_recovery.py": "dab2154b85102e6cdaaace5c4ed7a262ac8da122351472a0e170c1853ef3a4f3"
+  },
+  "summary": {
+    "falseClosures": 0,
+    "inconclusive": 14,
+    "missedVerified": 0,
+    "recurrent": 2,
+    "total": 17,
+    "verified": 1
+  }
+}
