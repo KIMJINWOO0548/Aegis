@@ -1,0 +1,2086 @@
+{
+  "cases": {
+    "downstream-load": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 1257,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 34,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 34,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 34,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "LOAD_RESIDUAL": 1257,
+          "UNCERTAIN_BOUNDARY": 3
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 34,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 34,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 34,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 34,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 34,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 34,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 3,
+        "decidedTicks": 1257,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 34,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 34,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 34,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "CONSISTENT": 1257,
+          "UNCERTAIN_BOUNDARY": 3
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      }
+    },
+    "normal-setpoint-down": {
+      "all": {
+        "correct": 0,
+        "decidedTicks": 1254,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "APPROVED_TRANSITION": 354,
+          "CONSISTENT": 900,
+          "UNCERTAIN_BOUNDARY": 6
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 1254,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "APPROVED_TRANSITION": 354,
+          "CONSISTENT": 900,
+          "UNCERTAIN_BOUNDARY": 6
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      }
+    },
+    "normal-setpoint-up": {
+      "all": {
+        "correct": 0,
+        "decidedTicks": 1252,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "APPROVED_TRANSITION": 352,
+          "CONSISTENT": 900,
+          "UNCERTAIN_BOUNDARY": 8
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 1252,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "APPROVED_TRANSITION": 352,
+          "CONSISTENT": 900,
+          "UNCERTAIN_BOUNDARY": 8
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      }
+    },
+    "normal-steady": {
+      "all": {
+        "correct": 0,
+        "decidedTicks": 1260,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "CONSISTENT": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 1260,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NORMAL": 3
+        },
+        "reasons": {
+          "CONSISTENT": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      }
+    },
+    "pressure-and-sensor": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 1186,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 36,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "REFERENCE_CORROBORATED": 1186,
+          "UNCERTAIN_BOUNDARY": 74
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "METER_CONFLICT": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      }
+    },
+    "sensor-bias": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 1255,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 53,
+            "delayTicks": 0,
+            "expected": "ABOVE",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 53,
+            "delayTicks": 0,
+            "expected": "ABOVE",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 53,
+            "delayTicks": 0,
+            "expected": "ABOVE",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "REFERENCE_CORROBORATED": 1255,
+          "UNCERTAIN_BOUNDARY": 5
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 53,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 53,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 53,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 53,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 53,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 53,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 53,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 53,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 53,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "METER_CONFLICT": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      }
+    },
+    "sensor-bias-positive": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 1255,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 51,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "REFERENCE_CORROBORATED": 1255,
+          "UNCERTAIN_BOUNDARY": 5
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "METER_CONFLICT": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      }
+    },
+    "sensor-drift": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 1221,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 142,
+            "delayTicks": 0,
+            "expected": "ABOVE",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 142,
+            "delayTicks": 0,
+            "expected": "ABOVE",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 142,
+            "delayTicks": 0,
+            "expected": "ABOVE",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "CONFLICTING_EVIDENCE": 1,
+          "CONSISTENT": 21,
+          "REFERENCE_CORROBORATED": 1200,
+          "UNCERTAIN_BOUNDARY": 38
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 142,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 142,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 142,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 142,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 142,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 142,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 21,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 142,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 142,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 142,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "CONSISTENT": 21,
+          "METER_CONFLICT": 1239
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      }
+    },
+    "sensor-drift-positive": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 1221,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 139,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 139,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 139,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "CONSISTENT": 17,
+          "REFERENCE_CORROBORATED": 1204,
+          "UNCERTAIN_BOUNDARY": 39
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 139,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 139,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 139,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 139,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 139,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 139,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 17,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 139,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 139,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 139,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "CONSISTENT": 17,
+          "METER_CONFLICT": 1243
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      }
+    },
+    "sensor-missing": {
+      "all": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NO_EVENT": 3
+        },
+        "reasons": {
+          "INVALID_READING": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NO_EVENT": 3
+        },
+        "reasons": {
+          "INVALID_READING": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NO_EVENT": 3
+        },
+        "reasons": {
+          "INVALID_READING": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "NO_EVENT": 3
+        },
+        "reasons": {
+          "INVALID_READING": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      }
+    },
+    "supply-fluctuation": {
+      "all": {
+        "correct": 0,
+        "decidedTicks": 1191,
+        "eligible": 0,
+        "events": [
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "TRANSITION": 3
+        },
+        "reasons": {
+          "CONSISTENT": 1191,
+          "UNCERTAIN_BOUNDARY": 69
+        },
+        "tailCorrectDeviationTicks": 124,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "TRANSITION": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 0,
+        "events": [
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "TRANSITION": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 0,
+        "decidedTicks": 1191,
+        "eligible": 0,
+        "events": [
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 51,
+            "delayTicks": null,
+            "expected": "ABOVE",
+            "outcome": "TRANSITION",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "TRANSITION": 3
+        },
+        "reasons": {
+          "CONSISTENT": 1191,
+          "UNCERTAIN_BOUNDARY": 69
+        },
+        "tailCorrectDeviationTicks": 124,
+        "ticks": 1260
+      }
+    },
+    "supply-interlock": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 908,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 31,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 31,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 31,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "CONSISTENT": 908,
+          "INVALID_READING": 352
+        },
+        "tailCorrectDeviationTicks": 89,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 31,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 31,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 31,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "INVALID_READING": 352,
+          "NEED_REFERENCE": 908
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 31,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 31,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 31,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "INVALID_READING": 352,
+          "NEED_REFERENCE": 908
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 3,
+        "decidedTicks": 908,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 31,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 31,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 31,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "CONSISTENT": 908,
+          "INVALID_READING": 352
+        },
+        "tailCorrectDeviationTicks": 89,
+        "ticks": 1260
+      }
+    },
+    "supply-loss": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 1258,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 36,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "CONSISTENT": 1258,
+          "UNCERTAIN_BOUNDARY": 2
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 3,
+        "decidedTicks": 1258,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 36,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 36,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "CONSISTENT": 1258,
+          "UNCERTAIN_BOUNDARY": 2
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      }
+    },
+    "valve-lag": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 1257,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "LOAD_RESIDUAL": 1257,
+          "UNCERTAIN_BOUNDARY": 3
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 3,
+        "decidedTicks": 1257,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "CONSISTENT": 1257,
+          "UNCERTAIN_BOUNDARY": 3
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      }
+    },
+    "valve-stiction": {
+      "all": {
+        "correct": 3,
+        "decidedTicks": 1256,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "LOAD_RESIDUAL": 1256,
+          "UNCERTAIN_BOUNDARY": 4
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      },
+      "primary": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+downstream": {
+        "correct": 0,
+        "decidedTicks": 0,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": null,
+            "expected": "BELOW",
+            "outcome": "MISSED",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "MISSED": 3
+        },
+        "reasons": {
+          "NEED_REFERENCE": 1260
+        },
+        "tailCorrectDeviationTicks": 0,
+        "ticks": 1260
+      },
+      "primary+reference": {
+        "correct": 3,
+        "decidedTicks": 1256,
+        "eligible": 3,
+        "events": [
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 1701
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 2897
+          },
+          {
+            "confirmedIndex": 38,
+            "delayTicks": 0,
+            "expected": "BELOW",
+            "outcome": "CORRECT",
+            "seed": 3923
+          }
+        ],
+        "falseDeviationTicks": 0,
+        "falseInBandTicks": 0,
+        "oppositeTicks": 0,
+        "outcomes": {
+          "CORRECT": 3
+        },
+        "reasons": {
+          "CONSISTENT": 1256,
+          "UNCERTAIN_BOUNDARY": 4
+        },
+        "tailCorrectDeviationTicks": 180,
+        "ticks": 1260
+      }
+    }
+  },
+  "confirmationTicks": 30,
+  "controller": "PID",
+  "deadlineTicks": 120,
+  "endTickExclusive": 600,
+  "fieldMode": "SHADOW",
+  "gate": "INCONCLUSIVE",
+  "hz": 60,
+  "limitations": [
+    "DEVELOPMENT_SEEDS",
+    "SYNTHETIC_INSTRUMENTS",
+    "NO_BLIND_HOLDOUT"
+  ],
+  "pressureBoundKpa": 0.12,
+  "promotionEligible": false,
+  "referenceBoundLpm": 0.02,
+  "referenceBoundVerified": true,
+  "referenceLatencyTicks": 0,
+  "schema": "equipment-ai-v4-direction-dev-1",
+  "seeds": [
+    1701,
+    2897,
+    3923
+  ],
+  "source": "SIMULATOR",
+  "sourceSha256Lf": {
+    "emulators/Aegis.Emulator/aegis_emulator/plant.py": "d35333429c44f89af8ac179d30b420146af352e5e7f95b7f46c789a851094e4f",
+    "scripts/benchmark_equipment_ai_v3.py": "82d3d07e2958da60bd70757488ec602d7d67b6cadb2d254ee426a8e1bfedb020",
+    "scripts/benchmark_equipment_direction.py": "b7765a08746f66b41c56bbea4ca138790c8dc2cb49c8885bc6dc734f5c707499",
+    "src/aegis/flow_direction.py": "d41017572e65277356d61a56c8f1773f596e6f9bf8253351ddd044ddeeab08a2"
+  },
+  "startTick": 180,
+  "toleranceLpm": 0.25
+}

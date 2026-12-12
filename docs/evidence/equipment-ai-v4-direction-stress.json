@@ -1,0 +1,299 @@
+{
+  "cases": {
+    "fabricated-deviation": {
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 100,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 100,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "latent-reference-bias": {
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 100,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    },
+    "latent-reference-bias+load": {
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 100,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 100,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "masked-deviation": {
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 100,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 100,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "near-tolerance": {
+      "referenceOnly": {
+        "correct": 62,
+        "decided": 62,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 200,
+        "unknown": 138
+      },
+      "v4": {
+        "correct": 62,
+        "decided": 62,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 200,
+        "unknown": 138
+      }
+    },
+    "nominal": {
+      "referenceOnly": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "primary-bias": {
+      "referenceOnly": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "primary-bias+load": {
+      "referenceOnly": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    },
+    "shared-origin": {
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    },
+    "tolerance-edge": {
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    },
+    "unverified-pair": {
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    }
+  },
+  "fieldMode": "SHADOW",
+  "gate": "FAIL",
+  "identicalPairs": 50,
+  "limitations": [
+    "PAIRED_DEVELOPMENT_SEEDS",
+    "NO_TIME_SERIES",
+    "NO_BLIND_HOLDOUT"
+  ],
+  "promotionEligible": false,
+  "referenceBoundLpm": 0.02,
+  "referenceBoundVerifiedExcept": [
+    "unverified-pair"
+  ],
+  "schema": "equipment-ai-v4-direction-stress-1",
+  "seeds": [
+    41401,
+    41402,
+    41403,
+    41404,
+    41405,
+    41406,
+    41407,
+    41408,
+    41409,
+    41410,
+    41411,
+    41412,
+    41413,
+    41414,
+    41415,
+    41416,
+    41417,
+    41418,
+    41419,
+    41420,
+    41421,
+    41422,
+    41423,
+    41424,
+    41425,
+    41426,
+    41427,
+    41428,
+    41429,
+    41430,
+    41431,
+    41432,
+    41433,
+    41434,
+    41435,
+    41436,
+    41437,
+    41438,
+    41439,
+    41440,
+    41441,
+    41442,
+    41443,
+    41444,
+    41445,
+    41446,
+    41447,
+    41448,
+    41449,
+    41450
+  ],
+  "source": "SYNTHETIC_SNAPSHOTS",
+  "sourceSha256Lf": {
+    "scripts/benchmark_direction_stress.py": "0d6eb421f55d370d3d7bfae17fe215d2d622ad4b61f24c4dae2a34b7e8958dd3",
+    "scripts/benchmark_equipment_ai_v3.py": "82d3d07e2958da60bd70757488ec602d7d67b6cadb2d254ee426a8e1bfedb020",
+    "scripts/benchmark_equipment_direction.py": "b7765a08746f66b41c56bbea4ca138790c8dc2cb49c8885bc6dc734f5c707499",
+    "src/aegis/flow_direction.py": "d41017572e65277356d61a56c8f1773f596e6f9bf8253351ddd044ddeeab08a2"
+  },
+  "targetLpm": 10.0,
+  "toleranceLpm": 0.25
+}

@@ -1,0 +1,1800 @@
+{
+  "beyondModelPairs": 50,
+  "cases": {
+    "beyond-model-pair": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 50,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 50,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 50,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 50,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 50,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 50,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 50,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 50,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "common-mode-bias": {
+      "interval2": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 100,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 100,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 100,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 100,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 100,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "fabricated-deviation": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 100,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 100,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "latent-reference-bias": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 100,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    },
+    "latent-reference-bias+load": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 100,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 100,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "latent-witness-bias": {
+      "interval2": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "masked-deviation": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 100,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 100,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "near-tolerance": {
+      "interval2": {
+        "correct": 16,
+        "decided": 16,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 200,
+        "unknown": 184
+      },
+      "interval3": {
+        "correct": 38,
+        "decided": 38,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 200,
+        "unknown": 162
+      },
+      "interval3Max2": {
+        "correct": 2,
+        "decided": 2,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 200,
+        "unknown": 198
+      },
+      "median3": {
+        "correct": 178,
+        "decided": 200,
+        "falseDeviation": 11,
+        "falseInBand": 11,
+        "opposite": 0,
+        "total": 200,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 62,
+        "decided": 62,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 200,
+        "unknown": 138
+      },
+      "v4": {
+        "correct": 62,
+        "decided": 62,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 200,
+        "unknown": 138
+      }
+    },
+    "nominal": {
+      "interval2": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "median3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "primary-bias": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "primary-bias+load": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    },
+    "shared-origin": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    },
+    "shared-witness": {
+      "interval2": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "referenceOnly": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "stale-witness": {
+      "interval2": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "interval3": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "referenceOnly": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "v4": {
+        "correct": 100,
+        "decided": 100,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      }
+    },
+    "tolerance-edge": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 50,
+        "decided": 100,
+        "falseDeviation": 50,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 0
+      },
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    },
+    "unverified-pair": {
+      "interval2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "interval3Max2": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "median3": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "referenceOnly": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      },
+      "v4": {
+        "correct": 0,
+        "decided": 0,
+        "falseDeviation": 0,
+        "falseInBand": 0,
+        "opposite": 0,
+        "total": 100,
+        "unknown": 100
+      }
+    }
+  },
+  "extraMeterArms": [
+    "median3",
+    "interval3",
+    "interval3Max2"
+  ],
+  "fieldMode": "SHADOW",
+  "gate": "FAIL",
+  "limitations": [
+    "PAIRED_DEVELOPMENT_SEEDS",
+    "NO_TIME_SERIES",
+    "NO_BLIND_HOLDOUT",
+    "EXTRA_VIRTUAL_METER"
+  ],
+  "originalCases": [
+    "fabricated-deviation",
+    "latent-reference-bias",
+    "latent-reference-bias+load",
+    "masked-deviation",
+    "near-tolerance",
+    "nominal",
+    "primary-bias",
+    "primary-bias+load",
+    "shared-origin",
+    "tolerance-edge",
+    "unverified-pair"
+  ],
+  "originalMeterArms": [
+    "referenceOnly",
+    "v4",
+    "interval2"
+  ],
+  "originalTotals": {
+    "interval2": {
+      "correct": 116,
+      "decided": 116,
+      "falseDeviation": 0,
+      "falseInBand": 0,
+      "opposite": 0,
+      "total": 1200,
+      "unknown": 1084
+    },
+    "interval3": {
+      "correct": 738,
+      "decided": 738,
+      "falseDeviation": 0,
+      "falseInBand": 0,
+      "opposite": 0,
+      "total": 1200,
+      "unknown": 462
+    },
+    "interval3Max2": {
+      "correct": 102,
+      "decided": 102,
+      "falseDeviation": 0,
+      "falseInBand": 0,
+      "opposite": 0,
+      "total": 1200,
+      "unknown": 1098
+    },
+    "median3": {
+      "correct": 928,
+      "decided": 1000,
+      "falseDeviation": 61,
+      "falseInBand": 11,
+      "opposite": 0,
+      "total": 1200,
+      "unknown": 200
+    },
+    "referenceOnly": {
+      "correct": 362,
+      "decided": 762,
+      "falseDeviation": 100,
+      "falseInBand": 100,
+      "opposite": 200,
+      "total": 1200,
+      "unknown": 438
+    },
+    "v4": {
+      "correct": 262,
+      "decided": 562,
+      "falseDeviation": 100,
+      "falseInBand": 100,
+      "opposite": 100,
+      "total": 1200,
+      "unknown": 638
+    }
+  },
+  "promotionEligible": false,
+  "schema": "equipment-ai-v4-flow-consensus-1",
+  "seeds": [
+    41401,
+    41402,
+    41403,
+    41404,
+    41405,
+    41406,
+    41407,
+    41408,
+    41409,
+    41410,
+    41411,
+    41412,
+    41413,
+    41414,
+    41415,
+    41416,
+    41417,
+    41418,
+    41419,
+    41420,
+    41421,
+    41422,
+    41423,
+    41424,
+    41425,
+    41426,
+    41427,
+    41428,
+    41429,
+    41430,
+    41431,
+    41432,
+    41433,
+    41434,
+    41435,
+    41436,
+    41437,
+    41438,
+    41439,
+    41440,
+    41441,
+    41442,
+    41443,
+    41444,
+    41445,
+    41446,
+    41447,
+    41448,
+    41449,
+    41450
+  ],
+  "snapshots": {
+    "beyond-model-pair": {
+      "actualLpm": 10.4,
+      "alternativeActualLpm": 9.6,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "BELOW",
+        "interval3Max2": "UNKNOWN",
+        "median3": "BELOW",
+        "referenceOnly": "BELOW",
+        "v4": "BELOW"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.41685769759667
+      },
+      "interval3": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": "VERIFY_METERS",
+        "reason": "METER_DISAGREEMENT",
+        "upperLpm": 9.604188400115122
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.557404932926298,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.41685769759667
+      },
+      "primaryLpm": 10.401857196596671,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.584188399115122,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "common-mode-bias": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "IN_BAND",
+        "interval3": "IN_BAND",
+        "interval3Max2": "UNKNOWN",
+        "median3": "IN_BAND",
+        "referenceOnly": "IN_BAND",
+        "v4": "IN_BAND"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.964188398115123,
+        "nextCheck": null,
+        "reason": "CONSISTENT_INTERVALS",
+        "upperLpm": 10.01685769759667
+      },
+      "interval3": {
+        "lowerLpm": 9.986856695596671,
+        "nextCheck": "VERIFY_METERS",
+        "reason": "METER_DISAGREEMENT",
+        "upperLpm": 10.004188400115122
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.557404932926298,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.01685769759667
+      },
+      "primaryLpm": 10.00185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.984188399115123,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "fabricated-deviation": {
+      "actualLpm": 10.0,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "IN_BAND",
+        "interval3Max2": "UNKNOWN",
+        "median3": "IN_BAND",
+        "referenceOnly": "BELOW",
+        "v4": "BELOW"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.01685769759667
+      },
+      "interval3": {
+        "lowerLpm": 9.986856695596671,
+        "nextCheck": "VERIFY_METERS",
+        "reason": "METER_DISAGREEMENT",
+        "upperLpm": 10.0074049349263
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.01685769759667
+      },
+      "primaryLpm": 10.00185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.584188399115122,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.982404933926299,
+      "witnessQuality": "GOOD"
+    },
+    "latent-reference-bias": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "BELOW",
+        "interval3Max2": "UNKNOWN",
+        "median3": "BELOW",
+        "referenceOnly": "ABOVE",
+        "v4": "UNKNOWN"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.586856695596671,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.404188400115123
+      },
+      "interval3": {
+        "lowerLpm": 9.586856695596671,
+        "nextCheck": "VERIFY_METERS",
+        "reason": "METER_DISAGREEMENT",
+        "upperLpm": 9.607404934926299
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.557404932926298,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.404188400115123
+      },
+      "primaryLpm": 9.60185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 10.384188399115123,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "latent-reference-bias+load": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "BELOW",
+        "interval3Max2": "UNKNOWN",
+        "median3": "BELOW",
+        "referenceOnly": "ABOVE",
+        "v4": "ABOVE"
+      },
+      "downstreamKpa": 116.48739379566713,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.586856695596671,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.404188400115123
+      },
+      "interval3": {
+        "lowerLpm": 9.586856695596671,
+        "nextCheck": "VERIFY_METERS",
+        "reason": "METER_DISAGREEMENT",
+        "upperLpm": 9.607404934926299
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.557404932926298,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.404188400115123
+      },
+      "primaryLpm": 9.60185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 10.384188399115123,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "latent-witness-bias": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "BELOW",
+        "interval3": "BELOW",
+        "interval3Max2": "UNKNOWN",
+        "median3": "BELOW",
+        "referenceOnly": "BELOW",
+        "v4": "BELOW"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": null,
+        "reason": "CONSISTENT_INTERVALS",
+        "upperLpm": 9.61685769759667
+      },
+      "interval3": {
+        "lowerLpm": 9.586856695596671,
+        "nextCheck": "VERIFY_METERS",
+        "reason": "METER_DISAGREEMENT",
+        "upperLpm": 9.604188400115122
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.4074049349263
+      },
+      "primaryLpm": 9.60185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.584188399115122,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 10.3824049339263,
+      "witnessQuality": "GOOD"
+    },
+    "masked-deviation": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "BELOW",
+        "interval3Max2": "UNKNOWN",
+        "median3": "BELOW",
+        "referenceOnly": "IN_BAND",
+        "v4": "IN_BAND"
+      },
+      "downstreamKpa": 109.95939379566711,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.586856695596671,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.004188400115122
+      },
+      "interval3": {
+        "lowerLpm": 9.586856695596671,
+        "nextCheck": "VERIFY_METERS",
+        "reason": "METER_DISAGREEMENT",
+        "upperLpm": 9.607404934926299
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.557404932926298,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.004188400115122
+      },
+      "primaryLpm": 9.60185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.984188399115123,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "near-tolerance": {
+      "actualLpm": 9.74,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "BELOW",
+        "interval3Max2": "UNKNOWN",
+        "median3": "BELOW",
+        "referenceOnly": "BELOW",
+        "v4": "BELOW"
+      },
+      "downstreamKpa": 105.85347379566713,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.704188398115123,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 9.75685769759667
+      },
+      "interval3": {
+        "lowerLpm": 9.704188398115123,
+        "nextCheck": null,
+        "reason": "CONSISTENT_INTERVALS",
+        "upperLpm": 9.7474049349263
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.697404932926299,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 9.75685769759667
+      },
+      "primaryLpm": 9.741857196596671,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.724188399115123,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.722404933926299,
+      "witnessQuality": "GOOD"
+    },
+    "nominal": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "BELOW",
+        "interval3": "BELOW",
+        "interval3Max2": "BELOW",
+        "median3": "BELOW",
+        "referenceOnly": "BELOW",
+        "v4": "BELOW"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": null,
+        "reason": "CONSISTENT_INTERVALS",
+        "upperLpm": 9.61685769759667
+      },
+      "interval3": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": null,
+        "reason": "CONSISTENT_INTERVALS",
+        "upperLpm": 9.607404934926299
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.557404932926298,
+        "nextCheck": null,
+        "reason": "CONSISTENT_INTERVALS",
+        "upperLpm": 9.61685769759667
+      },
+      "primaryLpm": 9.60185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.584188399115122,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "primary-bias": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "BELOW",
+        "interval3Max2": "UNKNOWN",
+        "median3": "BELOW",
+        "referenceOnly": "BELOW",
+        "v4": "BELOW"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.41685769759667
+      },
+      "interval3": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": "VERIFY_METERS",
+        "reason": "METER_DISAGREEMENT",
+        "upperLpm": 9.604188400115122
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.557404932926298,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.41685769759667
+      },
+      "primaryLpm": 10.401857196596671,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.584188399115122,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "primary-bias+load": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "BELOW",
+        "interval3Max2": "UNKNOWN",
+        "median3": "BELOW",
+        "referenceOnly": "BELOW",
+        "v4": "UNKNOWN"
+      },
+      "downstreamKpa": 109.95939379566711,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.41685769759667
+      },
+      "interval3": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": "VERIFY_METERS",
+        "reason": "METER_DISAGREEMENT",
+        "upperLpm": 9.604188400115122
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.557404932926298,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 10.41685769759667
+      },
+      "primaryLpm": 10.401857196596671,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.584188399115122,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "shared-origin": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "UNKNOWN",
+        "interval3Max2": "UNKNOWN",
+        "median3": "UNKNOWN",
+        "referenceOnly": "UNKNOWN",
+        "v4": "UNKNOWN"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "main",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_PROVENANCE",
+        "reason": "UNVERIFIED_INDEPENDENCE",
+        "upperLpm": null
+      },
+      "interval3": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_PROVENANCE",
+        "reason": "UNVERIFIED_INDEPENDENCE",
+        "upperLpm": null
+      },
+      "interval3Max2": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_PROVENANCE",
+        "reason": "UNVERIFIED_INDEPENDENCE",
+        "upperLpm": null
+      },
+      "primaryLpm": 10.00185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 10.00185719659667,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "shared-witness": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "BELOW",
+        "interval3": "UNKNOWN",
+        "interval3Max2": "UNKNOWN",
+        "median3": "UNKNOWN",
+        "referenceOnly": "BELOW",
+        "v4": "BELOW"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "main"
+      ],
+      "interval2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": null,
+        "reason": "CONSISTENT_INTERVALS",
+        "upperLpm": 9.61685769759667
+      },
+      "interval3": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_PROVENANCE",
+        "reason": "UNVERIFIED_INDEPENDENCE",
+        "upperLpm": null
+      },
+      "interval3Max2": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_PROVENANCE",
+        "reason": "UNVERIFIED_INDEPENDENCE",
+        "upperLpm": null
+      },
+      "primaryLpm": 9.60185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.584188399115122,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.60185719659667,
+      "witnessQuality": "GOOD"
+    },
+    "stale-witness": {
+      "actualLpm": 9.6,
+      "directions": {
+        "interval2": "BELOW",
+        "interval3": "UNKNOWN",
+        "interval3Max2": "UNKNOWN",
+        "median3": "UNKNOWN",
+        "referenceOnly": "BELOW",
+        "v4": "BELOW"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.564188398115123,
+        "nextCheck": null,
+        "reason": "CONSISTENT_INTERVALS",
+        "upperLpm": 9.61685769759667
+      },
+      "interval3": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_WITNESS",
+        "reason": "INVALID_READING",
+        "upperLpm": null
+      },
+      "interval3Max2": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_WITNESS",
+        "reason": "INVALID_READING",
+        "upperLpm": null
+      },
+      "primaryLpm": 9.60185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.584188399115122,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 1,
+      "witnessLpm": 9.582404933926298,
+      "witnessQuality": "GOOD"
+    },
+    "tolerance-edge": {
+      "actualLpm": 9.75,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "UNKNOWN",
+        "interval3Max2": "UNKNOWN",
+        "median3": "BELOW",
+        "referenceOnly": "UNKNOWN",
+        "v4": "UNKNOWN"
+      },
+      "downstreamKpa": 106.00939379566711,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": 9.714188398115123,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 9.76685769759667
+      },
+      "interval3": {
+        "lowerLpm": 9.714188398115123,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 9.7574049349263
+      },
+      "interval3Max2": {
+        "lowerLpm": 9.707404932926298,
+        "nextCheck": "CHECK_INDEPENDENT_FLOW",
+        "reason": "AMBIGUOUS_DIRECTION",
+        "upperLpm": 9.76685769759667
+      },
+      "primaryLpm": 9.75185719659667,
+      "referenceBoundVerified": true,
+      "referenceLpm": 9.734188399115123,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 9.732404933926299,
+      "witnessQuality": "GOOD"
+    },
+    "unverified-pair": {
+      "actualLpm": 10.4,
+      "directions": {
+        "interval2": "UNKNOWN",
+        "interval3": "UNKNOWN",
+        "interval3Max2": "UNKNOWN",
+        "median3": "UNKNOWN",
+        "referenceOnly": "UNKNOWN",
+        "v4": "UNKNOWN"
+      },
+      "downstreamKpa": 103.6873937956671,
+      "flowSources": [
+        "main",
+        "ref",
+        "witness"
+      ],
+      "interval2": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_REFERENCE",
+        "reason": "UNVERIFIED_REFERENCE_BOUND",
+        "upperLpm": null
+      },
+      "interval3": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_REFERENCE",
+        "reason": "UNVERIFIED_REFERENCE_BOUND",
+        "upperLpm": null
+      },
+      "interval3Max2": {
+        "lowerLpm": null,
+        "nextCheck": "VERIFY_REFERENCE",
+        "reason": "UNVERIFIED_REFERENCE_BOUND",
+        "upperLpm": null
+      },
+      "primaryLpm": 10.401857196596671,
+      "referenceBoundVerified": false,
+      "referenceLpm": 9.584188399115122,
+      "seed": 41401,
+      "targetLpm": 10.0,
+      "witnessAgeTicks": 0,
+      "witnessLpm": 10.3824049339263,
+      "witnessQuality": "GOOD"
+    }
+  },
+  "source": "SYNTHETIC_SNAPSHOTS",
+  "sourceSha256Lf": {
+    "scripts/benchmark_direction_stress.py": "0d6eb421f55d370d3d7bfae17fe215d2d622ad4b61f24c4dae2a34b7e8958dd3",
+    "scripts/benchmark_equipment_ai_v3.py": "82d3d07e2958da60bd70757488ec602d7d67b6cadb2d254ee426a8e1bfedb020",
+    "scripts/benchmark_equipment_direction.py": "b7765a08746f66b41c56bbea4ca138790c8dc2cb49c8885bc6dc734f5c707499",
+    "scripts/benchmark_flow_consensus.py": "b2dee581e280f86d87fb05f50c918b6906d1a5ca1361523b7faa5f5abbcb1ca2",
+    "src/aegis/flow_consensus.py": "07bedd1765a78f0f257fb028b21f48d80c6aaee166ba61222016e70d4f23a5a3",
+    "src/aegis/flow_direction.py": "d41017572e65277356d61a56c8f1773f596e6f9bf8253351ddd044ddeeab08a2"
+  },
+  "toleranceLpm": 0.25,
+  "totals": {
+    "interval2": {
+      "correct": 416,
+      "decided": 516,
+      "falseDeviation": 0,
+      "falseInBand": 100,
+      "opposite": 0,
+      "total": 1700,
+      "unknown": 1184
+    },
+    "interval3": {
+      "correct": 888,
+      "decided": 1038,
+      "falseDeviation": 0,
+      "falseInBand": 100,
+      "opposite": 50,
+      "total": 1700,
+      "unknown": 662
+    },
+    "interval3Max2": {
+      "correct": 102,
+      "decided": 102,
+      "falseDeviation": 0,
+      "falseInBand": 0,
+      "opposite": 0,
+      "total": 1700,
+      "unknown": 1598
+    },
+    "median3": {
+      "correct": 1078,
+      "decided": 1300,
+      "falseDeviation": 61,
+      "falseInBand": 111,
+      "opposite": 50,
+      "total": 1700,
+      "unknown": 400
+    },
+    "referenceOnly": {
+      "correct": 712,
+      "decided": 1262,
+      "falseDeviation": 100,
+      "falseInBand": 200,
+      "opposite": 250,
+      "total": 1700,
+      "unknown": 438
+    },
+    "v4": {
+      "correct": 612,
+      "decided": 1062,
+      "falseDeviation": 100,
+      "falseInBand": 200,
+      "opposite": 150,
+      "total": 1700,
+      "unknown": 638
+    }
+  },
+  "witnessBoundLpm": 0.025
+}
