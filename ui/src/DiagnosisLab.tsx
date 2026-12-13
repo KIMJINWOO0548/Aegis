@@ -7,6 +7,7 @@ import './diagnosis-lab.css';
 
 const FlowConsensus = lazy(() => import('./FlowConsensus'));
 const FlowRecovery = lazy(() => import('./FlowRecovery'));
+const FlowChecks = lazy(() => import('./FlowChecks'));
 
 type Run = typeof report.runs[number];
 const cases: Record<string, string> = {
@@ -124,7 +125,7 @@ export function StressComparison(){
 }
 
 function DiagnosisLab() {
-  const [view, setView] = useState<'runs'|'stress'|'consensus'|'recovery'>('runs');
+  const [view, setView] = useState<'runs'|'checks'|'stress'|'consensus'|'recovery'>('runs');
   const [scenario, setScenario] = useState('valve-lag');
   const [seed, setSeed] = useState(seeds[0]);
   const run = report.runs.find(row => row.case === scenario && row.seed === seed);
@@ -135,6 +136,7 @@ function DiagnosisLab() {
         <span>합성 시험 · SHADOW · 실시간 장비와 분리된 읽기 전용 기록</span></div>
       <div className="dl-switch">
         <button type="button" aria-pressed={view==='runs'} onClick={()=>setView('runs')}>사건 분석</button>
+        <button type="button" aria-pressed={view==='checks'} onClick={()=>setView('checks')}>점검 순서</button>
         <button type="button" aria-pressed={view==='stress'} onClick={()=>setView('stress')}>계측 반례</button>
         <button type="button" aria-pressed={view==='consensus'} onClick={()=>setView('consensus')}>계측 비교</button>
         <button type="button" aria-pressed={view==='recovery'} onClick={()=>setView('recovery')}>회복 검증</button>
@@ -146,20 +148,26 @@ function DiagnosisLab() {
       <FlowConsensus profiles={profiles}/>
     </Suspense> : view === 'stress' ? <StressComparison/> : <>
       <div className="dl-controls">
-        <label>시험 시나리오<select aria-label="시험 시나리오" value={scenario} onChange={e=>setScenario(e.target.value)}>
-          {Object.entries(cases).map(([key, label])=><option key={key} value={key}>{label}</option>)}
+        <label>{view==='checks'?'재생 기록':'시험 시나리오'}<select aria-label={view==='checks'?'재생 기록':'시험 시나리오'} value={scenario} onChange={e=>setScenario(e.target.value)}>
+          {Object.entries(cases).map(([key, label],i)=><option key={key} value={key}>
+            {view==='checks'?`기록 ${String(i+1).padStart(2,'0')}`:label}
+          </option>)}
         </select></label>
         <div className="dl-seeds">시드 <div className="dl-switch">{seeds.map(value =>
           <button key={value} type="button" aria-pressed={value===seed} onClick={()=>setSeed(value)}>{value}</button>)}</div>
         </div>
         <span>{report.hz} Hz · {(report.endTickExclusive-report.startTick)/report.hz} s</span>
       </div>
+      {view === 'checks' ? <Suspense fallback={<p role="status">점검 기록을 불러오는 중…</p>}>
+        <FlowChecks key={`${scenario}:${seed}`} scenario={scenario} seed={seed}/>
+      </Suspense> : <>
       {run ? <RunEvidence run={run}/> : <p role="status">해당 실행의 기록이 없습니다.</p>}
       <footer>
         <div>전체 고장 시험 · 첫 후보 집합 일치 <b>{totals.firstSetExactRuns}/{totals.targetRuns}</b>
           <ArrowRight size={14} aria-hidden="true"/> 구간 내 일치 <b>{totals.everExactRuns}/{totals.targetRuns}</b></div>
         <button type="button" onClick={()=>setView('stress')}><TriangleAlert size={14} aria-hidden="true"/>승격 차단 근거 보기<ChevronRight size={14} aria-hidden="true"/></button>
       </footer>
+      </>}
     </>}
   </section>;
 }

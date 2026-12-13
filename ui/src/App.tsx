@@ -425,6 +425,7 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
         </div>}
       </main>
       {view === 'signals' && <WorkbenchInspector device={device} observation={selected?.observation}
+        followCurrent={!pinned && !query.trim()}
         evidence={inspected} inference={snapshot?.inference} flowAvailable={flowAvailable}
         forecastAvailable={forecastAvailable} flowPaused={!!frozen} equipmentDiagnosis={equipmentDiagnosis}/>}
     </div>

@@ -49,6 +49,7 @@ const index = fs.readFileSync(path.join(dist, "index.html"), "utf8");
 const nav = "Diagnosis Lab";
 const scenarioSelector = 'select[aria-label="시험 시나리오"]';
 const records = readJSON(path.join(root, "docs/evidence/equipment-ai-v4-residuals.json")).runs;
+const checkReport = readJSON(path.join(root, "docs/evidence/equipment-ai-v4-flow-checks.json"));
 const stress = readJSON(path.join(root, "docs/evidence/equipment-ai-v4-direction-stress.json")).cases;
 const output = path.resolve(opts.output);
 fs.mkdirSync(output, { recursive: true });
@@ -93,6 +94,81 @@ function dashboard() {
       nativeSequence: null,
     })),
   };
+}
+// Exercise the production parser with a local, synthetic SignalR snapshot.
+// No data is sent to an equipment endpoint or an external gateway.
+function traceSnapshot(sequence) {
+  const snapshot = dashboard();
+  snapshot.sourceMode = "EMULATORS";
+  const [device] = snapshot.devices;
+  const observedAtUtc = snapshot.generatedAtUtc;
+  const frameRef = {
+    deviceId: device.deviceId,
+    runId: "b8e088cc-712a-4b43-ae5a-9fc49b98ab6b",
+    sequence: String(sequence), observedAtUtc, modeId: "PRODUCTION", deviceStateVersion: 1,
+  };
+  device.connection = { state: "CONNECTED", lastSequence: sequence, lastReceivedAtUtc: observedAtUtc };
+  device.observations = [
+    ["actualFlowLpm", 9.875, "L/min"], ["setpointFlowLpm", 10, "L/min"],
+    ["supplyPressureKpa", 250, "kPa"], ["valveCommandPct", 54, "%"], ["valveFeedbackPct", 51, "%"],
+  ].map(([signalKey, value, unit]) => ({
+    ...frameRef, signalKey, value, unit, quality: "GOOD", receivedAtUtc: observedAtUtc,
+    observationId: `${frameRef.runId}:${sequence}:${signalKey}`,
+  }));
+  device.diagnostics = {
+    enabled: true, evaluation: "NORMAL", issues: [],
+    equipmentDiagnosis: {
+      schemaVersion: "equipment-diagnosis-1", diagnosisId: `trace-${sequence}`,
+      modelVersion: "equipment-rca-rules-v1", featureSchemaVersion: "equipment-rca-features-1",
+      frameRef, state: "READY", faultClass: "VALVE_TRACKING_FAULT", faultConfidence: null,
+      evidence: [{featureId: "valveTrackingErrorPct", value: 3, unit: "%"}],
+      reason: null, validUntilUtc: new Date(Date.parse(observedAtUtc) + 3000).toISOString(),
+    },
+  };
+  return snapshot;
+}
+
+async function checkTrace(page, mobile, capture) {
+  if (mobile) await click(page, "Toggle workbench sidebar");
+  await click(page, "Live Signals");
+  let sequence = 100;
+  const stream = setInterval(() => {
+    const update = traceSnapshot(sequence++);
+    for (const ws of wss.clients) {
+      if (ws.readyState === 1) ws.send(JSON.stringify({type: 1, target: "snapshot", arguments: [update]}) + "\x1e");
+    }
+  }, 250);
+  const panel = ".wb-equipment-trace";
+  const flow = '[data-raw-signal="actualFlowLpm"] dd';
+  try {
+    await page.waitForSelector(panel + " > summary", { visible: true });
+    await page.click(panel + " > summary");
+    await page.waitForSelector(flow);
+    assert.equal(await page.$eval(flow, el => el.textContent), "9.875 L/min");
+    assert.equal(await page.$$eval("[data-raw-signal]", rows => rows.length), 5);
+    await capture("trace-live");
+    await click(page, "Pause live stream");
+    await page.waitForSelector(panel, {hidden: true});
+    assert.equal(await page.$(flow), null);
+    await capture("trace-paused", false);
+    await click(page, "Resume live stream");
+    // An unpinned trace must outlive the 120-row packet window.
+    await page.waitForSelector('.wb-latest-count[data-pending="true"]');
+    await page.waitForSelector(panel + " > summary");
+    await page.click(panel + " > summary");
+    await page.waitForSelector(flow);
+    assert.equal(await page.$eval(flow, el => el.textContent), "9.875 L/min");
+    await capture("trace-following", false);
+    await page.click(".wb-row-button");
+    await page.waitForSelector(".wb-trace-status");
+    assert.equal(await page.$(flow), null);
+    await capture("trace-pinned", false);
+  } finally {
+    clearInterval(stream);
+  }
+  await page.waitForSelector(panel, { hidden: true });
+  assert.equal(await page.$(flow), null);
+  await capture("trace-stale", false);
 }
 const navJS = `(() => {
   let sent=false;
@@ -230,7 +306,13 @@ async function smoke(browser, mobile) {
   await page.setViewport({ width, height, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile });
   async function capture(state, save = true) {
     await settle(page);
-    if (state.startsWith("recovery-")) {
+    if (state.startsWith("trace-")) {
+      const visible = state === "trace-live" || state === "trace-following";
+      assert.equal(await page.$$eval("[data-raw-signal]", rows => rows.length), visible ? 5 : 0);
+    } else if (state.startsWith("checks-")) {
+      const key = await page.$eval(".fck-lab", (el) => el.dataset.key);
+      assert.equal(await page.$$eval(".fck-candidates li", rows => rows.length), checkReport.nodes[key].candidates.length);
+    } else if (state.startsWith("recovery-")) {
       const selected = state.slice("recovery-".length);
       const runs = readJSON(path.join(root, "docs/evidence/equipment-ai-v4-flow-recovery.json")).runs;
       const run = runs.find((item) => item.case === selected);
@@ -409,6 +491,43 @@ async function smoke(browser, mobile) {
       await page.select(recoverySelector, id);
       await capture(`recovery-${id}`, id === "poor-first" || id === "verified");
     }
+    assert.equal(await page.evaluate(() =>
+      performance.getEntriesByType("resource").some((entry) => entry.name.includes("FlowChecks-"))), false);
+    await click(page, "점검 순서");
+    const selector = 'select[aria-label="재생 기록"]';
+    const expectKey = (key) => page.waitForFunction(
+      expected => document.querySelector(".fck-lab")?.dataset.key === expected, {}, key,
+    );
+    await page.waitForSelector(".fck-lab");
+    await page.select(selector, "pressure-and-sensor");
+    await expectKey("----");
+    await capture("checks-start");
+    await click(page, "응답 없음");
+    await expectKey("?---");
+    await capture("checks-skip", false);
+    await click(page, "이전 단계");
+    await expectKey("----");
+    await click(page, "기록 확인");
+    await expectKey("1---");
+    await click(page, "기록 확인");
+    await expectKey("11--");
+    await capture("checks-match");
+    await click(page, "나머지 근거 대조");
+    await expectKey("1100");
+    await capture("checks-audited");
+    await click(page, "처음부터");
+    await expectKey("----");
+    await page.click('.fck-options [data-check="valve"]');
+    await click(page, "기록 확인");
+    await expectKey("---0");
+    await capture("checks-alternative", false);
+    await click(page, "2897");
+    await expectKey("----");
+    await page.select(selector, "sensor-missing");
+    await expectKey("????");
+    assert.equal(await page.$(".fck-options button"), null);
+    await capture("checks-unavailable", false);
+    await checkTrace(page, mobile, capture);
     if (handshakes <= initial) errors.push(`no synthetic SignalR handshake for ${profile}`);
   } catch (e) {
     errors.push(`${profile} ${e.stack}`);
@@ -476,7 +595,7 @@ try {
       await browser.close();
     }
 
-    assert.equal(cuts.length, 32, "Some interactive checks did not run");
+    assert.equal(cuts.length, 54, "Some interactive checks did not run");
   }
 } catch (error) {
   errors.push(String(error.stack ?? error));

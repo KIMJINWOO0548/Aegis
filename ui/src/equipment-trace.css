@@ -1,0 +1,75 @@
+.wb-equipment-trace {
+	margin: -10px 0 14px;
+	padding-bottom: 4px;
+	border-bottom: 1px solid var(--border-subtle);
+	color: var(--text-secondary);
+	font-size: 12px;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+}
+
+.wb-equipment-trace summary {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	min-height: 36px;
+	color: var(--accent-cyan);
+	font-weight: 600;
+	cursor: pointer;
+	list-style: none;
+}
+
+.wb-equipment-trace summary::-webkit-details-marker {
+	display: none;
+}
+
+.wb-equipment-trace summary:hover {
+	color: var(--text-primary);
+}
+
+.wb-equipment-trace summary:focus-visible {
+	outline: 2px solid var(--accent-cyan);
+	outline-offset: 1px;
+}
+
+.wb-equipment-trace[open] summary svg {
+	transform: rotate(90deg);
+}
+
+.wb-trace-records,
+.wb-trace-meta {
+	display: grid;
+	min-width: 0;
+}
+
+.wb-trace-meta {
+	font-size: 11px;
+}
+
+.wb-trace-records dl {
+	margin: 8px 0;
+}
+
+.wb-trace-records dl > div {
+	display: grid;
+	grid-template-columns: minmax(5.5em, auto) minmax(0, 1fr);
+	gap: 8px;
+	padding-block: 3px;
+}
+
+.wb-trace-records dd {
+	margin: 0;
+	color: var(--text-primary);
+	text-align: right;
+}
+
+.wb-equipment-trace p {
+	margin: 0 0 7px;
+	word-break: keep-all;
+}
+
+@media (pointer: coarse) {
+	.wb-equipment-trace summary {
+		min-height: 44px;
+	}
+}

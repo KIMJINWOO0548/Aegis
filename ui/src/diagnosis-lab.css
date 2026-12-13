@@ -125,7 +125,7 @@
   .dl-controls label { display: grid; width: 100%; gap: 4px; }
   .dl-controls select { min-width: 0; width: 100%; }
   .dl-switch button { min-height: 40px; }
-  .dl-head .dl-switch { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .dl-head .dl-switch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
   .dl-head .dl-switch button { padding: 0 3px; }
   .dl-path b, .dl-path div > span:last-child { font-size: 11px; }
   .dl-values :is(td, th) { padding: 10px 4px; font-size: 11px; }

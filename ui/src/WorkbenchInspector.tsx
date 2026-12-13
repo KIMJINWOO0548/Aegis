@@ -3,6 +3,7 @@ import {Activity, ChevronLeft, ChevronRight, Fingerprint} from 'lucide-react';
 import {Tabs} from 'radix-ui';
 import {equipmentFeatures, flowForecastFeatures, formatValue, signalLabels, type ControlAdvisory, type Device, type EquipmentDiagnosis, type FlowEarlyWarning, type FlowEarlyWarningReason, type FlowForecast, type FlowForecastReason, type InferenceStatus, type Observation} from './data';
 import './workbench-inspector.css';
+import EquipmentTrace from './EquipmentTrace';
 
 type Evidence = {
   bytes: Uint8Array;
@@ -15,6 +16,7 @@ type Evidence = {
 type InspectorProps = {
   device?: Device;
   observation?: Observation;
+  followCurrent?: boolean;
   inference?: InferenceStatus;
   evidence?: Evidence;
   flowAvailable?: boolean;
@@ -187,7 +189,7 @@ function EquipmentDiagnosisPanel({diagnosis, advisory}: {diagnosis:EquipmentDiag
 }
 
 function Diagnosis({device, observation, inference, flowAvailable = false, forecastAvailable = false, flowPaused = false,
-  equipmentDiagnosis}: Omit<InspectorProps, 'evidence'>) {
+  equipmentDiagnosis, followCurrent}: Omit<InspectorProps, 'evidence'>) {
   const diagnosis = inference?.state === 'ACTIVE' ? inference.diagnosis : undefined;
   const attributions = [...(diagnosis?.attribution ?? [])].sort((a, b) => b.importance - a.importance).slice(0, 4);
   const issue = device?.diagnostics?.issues.find(item => item.signalKey === observation?.signalKey);
@@ -204,16 +206,21 @@ function Diagnosis({device, observation, inference, flowAvailable = false, forec
     <div className="wb-inspector-body">
       {equipmentDiagnosis && <EquipmentDiagnosisPanel diagnosis={equipmentDiagnosis}
         advisory={device?.diagnostics?.controlAdvisory}/>}
+      {equipmentDiagnosis && <EquipmentTrace diagnosis={equipmentDiagnosis} device={device}
+        followCurrent={followCurrent} selected={followCurrent ? undefined : observation}/>}
       {device?.diagnostics?.flowForecast && <FlowForecastPanel forecast={device.diagnostics.flowForecast}
         moduleName={device.moduleId ?? device.deviceId} available={forecastAvailable} paused={flowPaused}/>}
       {device?.diagnostics?.earlyWarning && <FlowWarning advisory={device.diagnostics.earlyWarning}
         moduleName={device.moduleId ?? device.deviceId} available={flowAvailable} paused={flowPaused}/>}
       <h3 className="wb-inspector-subheading">Feature Attribution</h3>
       {attributions.length > 0 ? <ul className="wb-attribution-list">
-        {attributions.map((item, index) => <li key={`${item.feature}:${index}`}>
+        {attributions.map((item, position) => {
+          const occurrence = attributions.slice(0, position).filter(other => other.feature === item.feature).length;
+          return <li key={`${item.feature}:${occurrence}`}>
           <div><span>{item.feature}</span><strong>{percent.format(item.importance)}</strong></div>
           <meter aria-label={item.feature} min={0} max={1} value={item.importance}/>
-        </li>)}
+        </li>;
+        })}
       </ul> : <p className="wb-inspector-muted" lang="ko">{inference?.state === 'NOT_REGISTERED' ? '등록된 ML 모델이 없습니다.' : '수신된 특성 기여도가 없습니다.'}</p>}
       {diagnosis?.summary && <p className="wb-inspector-summary">{diagnosis.summary}</p>}
       {diagnosis && diagnosis.tags.length > 0 && <ul className="wb-inspector-tags" aria-label="AI 진단 태그">
@@ -247,7 +254,7 @@ function HexDump({evidence, identity}: {evidence?: Evidence;identity?: string}) 
   const offsets = Array.from({length: Math.ceil((end - start) / hexColumns)}, (_, row) => start + row * hexColumns);
   const focusIndex = selected !== undefined && selected >= start && selected < end ? selected : start;
 
-  function moveByte(event: KeyboardEvent<HTMLDivElement>) {
+  function moveByte(event: KeyboardEvent<HTMLFieldSetElement>) {
     const target = event.target as HTMLButtonElement;
     if (target.dataset.byteIndex === undefined) return;
 
@@ -274,7 +281,7 @@ function HexDump({evidence, identity}: {evidence?: Evidence;identity?: string}) 
 
   return <>
     <p className="wb-evidence-source"><span>{source}</span><strong>{bytes.length} B</strong></p>
-    <div className="wb-hex" role="group" aria-label="16진 바이트" onKeyDown={moveByte}>
+    <fieldset className="wb-hex" aria-label="16진 바이트" onKeyDown={moveByte}>
       <div className="wb-hex-row wb-hex-header" aria-hidden="true">
         <span>OFFSET</span><span>HEX</span><span>ASCII</span>
       </div>
@@ -292,11 +299,14 @@ function HexDump({evidence, identity}: {evidence?: Evidence;identity?: string}) 
             })}
           </div>
           <div className="wb-hex-ascii" aria-hidden="true">
-            {row.map((byte, column) => <span key={column} data-highlighted={selected === offset + column}>{ascii(byte)}</span>)}
+            {row.map((byte, column) => {
+              const address = offset + column;
+              return <span key={address} data-highlighted={selected === address}>{ascii(byte)}</span>;
+            })}
           </div>
         </div>;
       })}
-    </div>
+    </fieldset>
     {bytes.length > pageSize && <div className="wb-hex-pager" lang="ko">
       <span>{start + 1}–{end} / {bytes.length}</span>
       <button type="button" aria-label="이전 바이트 페이지" disabled={!page} onClick={() => movePage(page - 1)}><ChevronLeft size={14} aria-hidden="true"/></button>
@@ -323,7 +333,7 @@ function HashChain({evidence}: {evidence?: Evidence}) {
 }
 
 export default memo(function WorkbenchInspector({device, observation, inference, evidence, flowAvailable,
-  forecastAvailable, flowPaused, equipmentDiagnosis}: InspectorProps) {
+  forecastAvailable, flowPaused, equipmentDiagnosis, followCurrent}: InspectorProps) {
   const hexKey = observation
     ? `${device?.deviceId}/${observation.signalKey}/${observation.observationId}/${observation.observedAtUtc}`
     : evidence?.source;
@@ -331,7 +341,7 @@ export default memo(function WorkbenchInspector({device, observation, inference,
   return <aside className="wb-inspector" id="wb-packet-inspector" aria-label="Packet inspector" lang="en">
     <Diagnosis device={device} observation={observation} inference={inference}
       flowAvailable={flowAvailable} forecastAvailable={forecastAvailable} flowPaused={flowPaused}
-      equipmentDiagnosis={equipmentDiagnosis}/>
+      equipmentDiagnosis={equipmentDiagnosis} followCurrent={followCurrent}/>
     <section className="wb-inspector-section" aria-labelledby="wb-evidence-heading">
       <header className="wb-inspector-heading">
         <Fingerprint size={15} aria-hidden="true"/>

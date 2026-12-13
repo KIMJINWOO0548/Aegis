@@ -317,6 +317,9 @@
 
 .wb-hex {
   --hex-cell: clamp(16px, 1.6vw, 23px);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
   --ascii-cell: 8px;
   overflow: auto;
   max-height: 276px;
