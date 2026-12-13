@@ -10,7 +10,7 @@
 }
 .fck-lab h3 { font-size: 14px; font-weight: 600; }
 .fck-lab p { line-height: 1.6; }
-.fck-grid, .fck-history { border: var(--line); background: var(--bg-panel); }
+.fck-grid, .fck-history, .fck-profiles { border: var(--line); background: var(--bg-panel); }
 .fck-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
 .fck-grid > section { padding: 14px 18px; }
 .fck-inspect header, .fck-inspect header div, .fck-actions, .fck-compare {
@@ -58,6 +58,23 @@
 .fck-summary p { margin-top: 12px; }
 .fck-summary .fck-hold, .fck-history [data-result="UNKNOWN"] strong { color: var(--status-warn); }
 .fck-lab[data-audit="CONFLICT"] .fck-title { color: #fca5a5; }
+.fck-profiles {
+  display: flex;
+  gap: 6px 24px;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 12px 18px;
+}
+.fck-profiles h3 { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.fck-profiles h3 span { color: var(--status-warn); }
+.fck-profiles h3 b { color: var(--text-secondary); font-size: 12px; }
+.fck-profiles[data-status="MATCH"] h3 span { color: var(--accent-cyan); }
+.fck-profiles[data-status="CONFLICT"] h3 span { color: #fca5a5; }
+.fck-profile-list { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
+.fck-profile-list li { font-weight: 550; }
+.fck-profiles p { flex-basis: 100%; }
+.fck-profiles summary { color: var(--accent-cyan); cursor: pointer; }
+.fck-profiles details ul { margin: 8px 0 0; padding-inline-start: 18px; line-height: 1.7; }
 .fck-history h3, .fck-history p, .fck-history li { padding: 10px 18px; }
 .fck-history h3 span { margin-left: 6px; font-family: var(--mono); }
 .fck-history p, .fck-history li { border-top: var(--line); }
@@ -70,14 +87,38 @@
 .fck-history b { margin-right: 8px; color: var(--text-secondary); }
 .fck-history strong { font-weight: 550; }
 .fck-history [data-result="PRESENT"] strong { color: var(--accent-cyan); }
-.fck-reading { color: var(--text-secondary); font-size: 12px; line-height: 1.7; }
+.fck-measurement {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 4px 16px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.fck-temporal { display: flex; flex-wrap: wrap; gap: 0 12px; }
+.fck-temporal span:first-child { color: var(--text-primary); }
+.fck-temporal span:last-child { flex-basis: 100%; }
+.fck-temporal b { margin: 0; color: var(--text-primary); }
+.fck-temporal[data-signature="UNKNOWN"] { color: var(--status-warn); }
 .fck-reading span { display: block; }
 .fck-count { display: flex; gap: 6px; align-items: center; }
 .fck-compare { gap: 8px 24px; }
 .fck-compare h3 { font-size: 13px; }
 .fck-compare b { color: var(--text-primary); }
 .fck-compare span { margin-left: 8px; }
-.fck-compare p:last-child { flex-basis: 100%; }
+.fck-compare > p:last-child { flex-basis: 100%; }
+.fck-validation {
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  align-items: baseline;
+  flex-basis: 100%;
+  padding-top: 8px;
+  border-top: var(--line);
+}
+@media (max-width: 1230px) {
+  .fck-measurement { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1040px) {
   .fck-grid { grid-template-columns: minmax(0, 1fr); }
   .fck-summary { border-left: 0; border-top: var(--line); }
@@ -87,14 +128,14 @@
   .fck-actions span { margin-left: 0; }
 }
 @media (max-width: 620px) {
-  .fck-grid > section, .fck-history :is(h3,p,li) { padding: 12px; }
+  .fck-grid > section, .fck-history :is(h3,p,li), .fck-profiles { padding: 12px; }
   .fck-lab button { min-height: 42px; }
   .fck-options > :is(div, button) { grid-template-columns: minmax(0, 1fr) 58px 44px; padding-inline: 8px; }
   .fck-options em { display: inline-block; margin-left: 4px; }
   .fck-actions { gap: 8px; }
   .fck-actions button { flex: 1; }
   .fck-actions span, .fck-compare p { flex-basis: 100%; }
-  .fck-history .fck-reading, .fck-count { grid-column: 1 / -1; }
+  .fck-measurement, .fck-count { grid-column: 1 / -1; }
   .fck-reading span { display: block; }
   .fck-compare span { display: block; margin-left: 0; }
 }

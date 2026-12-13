@@ -2,6 +2,7 @@
  * Synthetic Diagnosis Lab checks. Use --lighthouse to measure the desktop load
  * including navigation instead of exercising the two interactive viewports.
  * Use --dist with --lighthouse to audit an older, already built Lab.
+ * Use --trace-frames for paired loopback stream measurements instead.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -21,18 +22,22 @@ const { values: opts } = parseArgs({
     output: { type: "string" },
     dist: { type: "string" },
     lighthouse: { type: "boolean" },
+    "trace-frames": { type: "boolean" },
+    "clock-python": { type: "string" },
     help: { type: "boolean", short: "h" },
   },
 });
 if (opts.help || !opts.chrome || !opts["lighthouse-dir"] || !opts.output) {
   console.log(
-    "node scripts/check_diagnosis_lab.mjs --lighthouse-dir <installed lighthouse folder> --chrome <executable> --output <parent folder> [--dist <built UI folder>] [--lighthouse]",
+    "node scripts/check_diagnosis_lab.mjs --lighthouse-dir <installed lighthouse folder> --chrome <executable> --output <parent folder> [--dist <built UI folder>] [--lighthouse | --trace-frames [--clock-python <python executable>]]",
   );
   console.log(
     "Alternatively set LIGHTHOUSE_DIR and CHROME_PATH. Each invocation creates a new check-* output folder.",
   );
   process.exit(opts.help ? 0 : 2);
 }
+assert.ok(!(opts.lighthouse && opts["trace-frames"]), "Choose one measurement mode");
+assert.ok(!opts["clock-python"] || opts["trace-frames"], "Clock requires --trace-frames");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = fs.realpathSync(opts.dist ?? path.join(root, "ui/dist"));
 const chrome = fs.realpathSync(opts.chrome);
@@ -60,7 +65,8 @@ const errors = [],
 let handshakes = 0,
   labReady = 0;
 process.env.TEMP = process.env.TMP = process.env.TMPDIR = out;
-console.log("Local output:", out);
+const outputLabel = opts["trace-frames"] ? path.basename(out) : out;
+console.log("Local output:", outputLabel);
 function dashboard() {
   const t = new Date().toISOString();
   return {
@@ -242,7 +248,7 @@ const server = createServer((req, res) => {
   if (p === "/favicon.ico") return send("image/x-icon", "", 204);
   const mime = types[path.extname(p)];
   if (mime && staticFiles.has(p)) return send(mime, staticFiles.get(p));
-  errors.push(`Missing local resource ${p}`);
+  errors.push(opts["trace-frames"] ? "MISSING_RESOURCE" : `Missing local resource ${p}`);
   return send("text/plain", "Unavailable in isolated fixture", 404);
 });
 const wss = new WebSocketServer({ server, path: "/hubs/dashboard" });
@@ -254,7 +260,7 @@ wss.on("connection", (ws, req) => {
     ws.terminate();
     return;
   }
-  ws.on("error", (e) => errors.push(String(e)));
+  ws.on("error", (e) => errors.push(opts["trace-frames"] ? "SOCKET_ERROR" : String(e)));
   const pulse = setInterval(() => {
     if (ws.readyState === 1) ws.send('{"type":6}\x1e');
   }, 10000);
@@ -504,6 +510,7 @@ async function smoke(browser, mobile) {
     await capture("checks-start");
     await click(page, "응답 없음");
     await expectKey("?---");
+    assert.equal(await page.$(".fck-profiles"), null);
     await capture("checks-skip", false);
     await click(page, "이전 단계");
     await expectKey("----");
@@ -511,12 +518,17 @@ async function smoke(browser, mobile) {
     await expectKey("1---");
     await click(page, "기록 확인");
     await expectKey("11--");
+    assert.ok(await page.$('.fck-profiles[data-status="PENDING"][data-known="2"]'));
+    assert.deepEqual(await page.$$eval(".fck-temporal", rows => rows.map(row => row.dataset.signature)),
+      ["OFFSET_LOW", "DROP"]);
     await capture("checks-match");
     await click(page, "나머지 근거 대조");
     await expectKey("1100");
+    assert.ok(await page.$('.fck-profiles[data-status="MATCH"][data-known="4"]'));
     await capture("checks-audited");
     await click(page, "처음부터");
     await expectKey("----");
+    assert.equal(await page.$(".fck-profiles"), null);
     await page.click('.fck-options [data-check="valve"]');
     await click(page, "기록 확인");
     await expectKey("---0");
@@ -572,6 +584,7 @@ async function audit() {
   });
 }
 
+let traceReport;
 try {
   if (opts.lighthouse) {
     await audit();
@@ -589,16 +602,23 @@ try {
       ],
     });
     try {
-      await smoke(browser, false);
-      await smoke(browser, true);
+      if (opts["trace-frames"]) {
+        const { runTraceFrames } = await import("./measure_trace_frames.mjs");
+        traceReport = await runTraceFrames({ browser, origin, wss, traceSnapshot, click, errors, python: opts["clock-python"] });
+        if (handshakes !== 1 || !traceReport.pause || traceReport.runs.length !== traceReport.conditions.length)
+          errors.push("Incomplete trace frame check");
+      } else {
+        await smoke(browser, false);
+        await smoke(browser, true);
+      }
     } finally {
       await browser.close();
     }
 
-    assert.equal(cuts.length, 54, "Some interactive checks did not run");
+    if (!opts["trace-frames"]) assert.equal(cuts.length, 54, "Some interactive checks did not run");
   }
 } catch (error) {
-  errors.push(String(error.stack ?? error));
+  errors.push(opts["trace-frames"] ? "TRACE_HARNESS_ERROR" : String(error.stack ?? error));
 } finally {
   for (const ws of wss.clients) ws.terminate();
   wss.close();
@@ -609,11 +629,15 @@ try {
     handshakes,
     labReady,
     indexSha256: createHash("sha256").update(index).digest("hex"),
-    requests: [...requests],
+    requests: opts["trace-frames"] ? requests.size : [...requests],
     cuts,
     errors,
   };
+  if (opts["trace-frames"]) {
+    const summary = { ...traceReport, errors, withinLimits: !!traceReport && !errors.length };
+    fs.writeFileSync(path.join(out, "trace-frames.json"), JSON.stringify(summary, null, 2));
+  }
   fs.writeFileSync(path.join(out, "smoke.json"), JSON.stringify(report, null, 2));
-  console.log(JSON.stringify({ output: out, checks: cuts.length, handshakes, labReady, errors }));
+  console.log(JSON.stringify({ output: outputLabel, checks: traceReport?.runs.length ?? cuts.length, handshakes, labReady, errors }));
   if (errors.length) process.exitCode = 1;
 }

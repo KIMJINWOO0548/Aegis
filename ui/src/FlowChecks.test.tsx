@@ -1,7 +1,8 @@
 import {renderToStaticMarkup} from 'react-dom/server';
 import {describe, expect, it} from 'vitest';
 import report from '../../docs/evidence/equipment-ai-v4-flow-checks.json';
-import FlowChecks, {replayChecks} from './FlowChecks';
+import profiles from '../../docs/evidence/equipment-ai-v4-flow-profiles.json';
+import FlowChecks, {History, replayChecks, reviewProfiles} from './FlowChecks';
 
 function sample(name = 'valve-lag') {
   const run = report.runs.find(row => row.case === name && row.seed === 1701);
@@ -32,6 +33,9 @@ describe('read-only check sequence', () => {
     expect(html).toContain('응답 없음');
     expect(html).toContain('공통 기준계');
     expect(html).not.toContain('data-result=');
+    expect(html).not.toContain('data-signature=');
+    expect(html).not.toContain('class="fck-profiles"');
+    expect(html).toContain('세부 현상 일치');
     const choices = replayChecks(sample(), []).node.choices;
     expect(choices.length).toBeGreaterThan(1);
     for (const choice of choices) expect(html).toContain(`data-check="${choice.id}"`);
@@ -109,5 +113,70 @@ describe('read-only check sequence', () => {
     const html = renderToStaticMarkup(<FlowChecks scenario="unknown" seed={-1}/>);
     expect(html).toContain('점검 기록이 없습니다');
     expect(html).not.toContain('data-result=');
+  });
+});
+
+describe('temporal evidence in manually opened records', () => {
+  const run = sample('pressure-and-sensor');
+  const steps = [{kind:'read', id:'meter'}, {kind:'read', id:'supply'}] as const;
+
+  it('does not disclose automatic checks or treat a binary match as a final hypothesis', () => {
+    const {rows, auditState} = replayChecks(run, [...steps]);
+    expect(auditState).toBe('CONSISTENT');
+    const html = renderToStaticMarkup(<History rows={rows} scenario={run.case} seed={run.seed} auditState={auditState}/>);
+    expect(html).toContain('data-status="PENDING"');
+    expect(html.match(/data-signature=/g)).toHaveLength(2);
+    expect(html).not.toContain('data-check="load"');
+    expect(html).not.toContain('data-check="valve"');
+    expect(html).toContain('양/음 최장 연속 초과');
+    expect(html).toContain('끝−처음');
+  });
+
+  it('does not access skipped, hidden or unavailable readings', () => {
+    const {rows} = replayChecks(run, [{kind:'skip', id:'meter'}]);
+    const findings = {get meter(): never { throw Error('unopened result'); }};
+    expect(reviewProfiles(rows, findings, 'PENDING').known).toBe(0);
+    const html = renderToStaticMarkup(<History rows={rows} scenario={run.case} seed={run.seed} auditState="PENDING"/>);
+    expect(html).not.toContain('data-signature=');
+    expect(html).not.toContain('class="fck-profiles"');
+  });
+
+  it('uses each matching case and seed and never substitutes a different run', () => {
+    for (const record of profiles.runs) {
+      const binary = report.runs.find(r => r.case === record.case && r.seed === record.seed)!;
+      const {rows, auditState} = replayChecks(binary, [{kind:'review'}]);
+      const review = reviewProfiles(rows, record.findings, auditState);
+      expect(review.status === 'MATCH' ? review.profiles[0].id : null).toBe(record.match);
+      const html = renderToStaticMarkup(<History rows={rows} scenario={record.case} seed={record.seed} auditState={auditState}/>);
+      for (const {id} of rows) {
+        const reading = record.findings[id as keyof typeof record.findings];
+        expect(html).toContain(`data-signature="${reading.signature}"`);
+        if (reading.signature !== 'UNKNOWN') {
+          expect(html).toContain((reading.positiveTicks / profiles.hz).toFixed(2));
+          expect(html).toContain((reading.negativeTicks / profiles.hz).toFixed(2));
+        }
+      }
+      expect(html).not.toMatch(/NaN|Infinity|undefined/);
+    }
+    const {rows, auditState} = replayChecks(run, [...steps]);
+    const html = renderToStaticMarkup(<History rows={rows} scenario={run.case} seed={-1} auditState={auditState}/>);
+    expect(html).toContain('시계열 기록 없음');
+    expect(html).not.toContain('data-status="MATCH"');
+  });
+
+  it('includes negative checks and withholds a verdict if a signature is unknown or conflicts', () => {
+    const {rows} = replayChecks(run, [{kind:'review'}]);
+    const record = profiles.runs.find(r => r.case === run.case && r.seed === run.seed)!;
+    const full = reviewProfiles(rows, record.findings, 'CONSISTENT');
+    expect(full.known).toBe(4);
+    expect(full.status).toBe('MATCH');
+    const uncertain = {...record.findings, load:{...record.findings.load, signature:'UNKNOWN'}};
+    const partial = reviewProfiles(rows, uncertain, 'CONSISTENT');
+    expect(partial.known).toBe(3);
+    expect(partial.status).toBe('PENDING');
+    expect(partial.profiles).toEqual(expect.arrayContaining(full.profiles));
+    expect(reviewProfiles(rows, record.findings, 'CONFLICT').status).toBe('CONFLICT');
+    const inconsistent = {...record.findings, meter:{...record.findings.meter, signature:'ABSENT'}};
+    expect(reviewProfiles(rows, inconsistent, 'CONSISTENT').status).toBe('CONFLICT');
   });
 });

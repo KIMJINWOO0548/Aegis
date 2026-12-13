@@ -1,6 +1,7 @@
 import {useRef, useState} from 'react';
 import {ArrowRight, RotateCcw, Undo2} from 'lucide-react';
 import report from '../../docs/evidence/equipment-ai-v4-flow-checks.json';
+import temporal from '../../docs/evidence/equipment-ai-v4-flow-profiles.json';
 import './flow-checks.css';
 
 type Finding = {
@@ -16,6 +17,10 @@ type Choice = {id: string; present: number; absent: number};
 type Node = {state: string; candidates: string[]; choices: Choice[]};
 type Step = {kind: 'read' | 'skip'; id: string} | {kind: 'review'};
 type Row = {id: string; finding?: Finding; before: number; after: number};
+type Signature = {signature: string; positiveTicks: number; negativeTicks: number; delta: number | null};
+type Profile = {id: string; label: string; requires: Record<string, string>};
+const definitions: Profile[] = temporal.profiles;
+const labels: Record<string, string> = temporal.labels;
 
 const nodes: Record<string, Node> = report.nodes;
 const patterns: Record<string, string> = report.patterns;
@@ -47,8 +52,69 @@ export function replayChecks(run: Run, steps: Step[]) {
   return {key, node, rows, auditedKey, auditState};
 }
 
-function History({rows}: {rows: Row[]}) {
-  return <section className="fck-history" aria-label="점검 이력">
+// The binary audit can consult unopened checks. Only explicit reads enter this review.
+export function reviewProfiles(rows: Row[], findings: Record<string, Signature> | undefined, auditState: string) {
+  const opened = new Map<string, Signature>();
+  let profiles = definitions;
+  let known = 0;
+  for (const {id, finding} of rows) {
+    if (!finding) continue;
+    const item = findings?.[id];
+    if (!item) continue;
+    opened.set(id, item);
+    if (finding.outcome === 'UNKNOWN' || item.signature === 'UNKNOWN') continue;
+    if ((finding.outcome === 'ABSENT') !== (item.signature === 'ABSENT')) {
+      profiles = [];
+      continue;
+    }
+    known++;
+    profiles = profiles.filter(profile => profile.requires[id] === item.signature);
+  }
+  const complete = known === report.order.length;
+  const status = profiles.length === 0 || (complete && auditState === 'CONFLICT') ? 'CONFLICT'
+    : !complete || auditState !== 'CONSISTENT' ? 'PENDING'
+    : profiles.length === 1 ? 'MATCH' : 'AMBIGUOUS';
+  return {opened, profiles, known, status};
+}
+
+function TemporalReading({id, item}: {id: string; item?: Signature}) {
+  if (!item || item.signature === 'UNKNOWN') {
+    return <div className="fck-temporal" data-signature="UNKNOWN">
+      {item ? '시계열 근거 부족' : '시계열 기록 없음'} · 판단 보류
+    </div>;
+  }
+  const {positiveTicks, negativeTicks, delta} = item;
+  return <div className="fck-temporal" data-signature={item.signature}>
+    <span>{labels[item.signature]}</span>
+    {id === 'meter' && delta != null &&
+      <span>끝−처음 <b>{delta > 0 ? '+' : ''}{delta.toFixed(3)} {checks[id].unit}</b></span>}
+    <span>양/음 최장 연속 초과 <b>{(positiveTicks / temporal.hz).toFixed(2)}초 / {(negativeTicks / temporal.hz).toFixed(2)}초</b></span>
+  </div>;
+}
+
+type HistoryProps = {rows: Row[]; scenario: string; seed: number; auditState: string};
+export function History({rows, scenario, seed, auditState}: HistoryProps) {
+  const disclosed = rows.some(row => row.finding);
+  const record = disclosed ? temporal.runs.find(row => row.case === scenario && row.seed === seed) : undefined;
+  const {profiles, known, status, opened} = reviewProfiles(rows, record?.findings, auditState);
+  const verdict = status === 'MATCH' ? '세부 현상 일치' : status === 'CONFLICT' ? '근거 상충'
+    : status === 'AMBIGUOUS' ? '복수 후보 · 판단 보류' : '판단 보류';
+  return <>
+    {disclosed && <section className="fck-profiles" data-status={status} data-known={known} aria-label="시계열 현상 가설">
+      <h3 aria-live="polite" aria-atomic="true">현상 가설 <span>{verdict}</span> <b>{known}/{report.order.length}</b></h3>
+      {known > 0 && status !== 'CONFLICT' && (profiles.length > 3 ?
+        <details key={profiles.map(p => p.id).join(',')}>
+          <summary>가능한 현상 {profiles.length}개 보기</summary>
+          <ul>{profiles.map(p => <li key={p.id}>{p.label}</li>)}</ul>
+        </details> :
+        <ul className="fck-profile-list">
+          {profiles.map(profile => <li key={profile.id}>{profile.label}</li>)}
+        </ul>)}
+      <p>{status === 'CONFLICT' ? '조회한 기록을 함께 설명할 수 없어 판정을 보류합니다.'
+        : status === 'PENDING' ? '직접 펼친 기록 중 시계열을 구분할 수 있는 항목만 반영합니다. 네 항목을 모두 확인해야 합니다.'
+        : '잔차의 방향과 지속시간으로 구분한 합성 현상입니다. 물리적 원인은 별도 확인이 필요합니다.'}</p>
+    </section>}
+    <section className="fck-history" aria-label="점검 이력">
     <h3>점검 이력 <span>{rows.length}건</span></h3>
     {rows.length === 0 && <p>확인한 기록이 없습니다.</p>}
     <ol>{rows.map(({id, finding, before, after}, index) => {
@@ -57,20 +123,26 @@ function History({rows}: {rows: Row[]}) {
       return <li key={id} data-check={id} data-result={result}>
         <div><b>{index + 1}</b> {checks[id].label}</div>
         <strong>{present ? '지속 이탈' : result === 'ABSENT' ? '지속 이탈 없음' : finding ? '근거 부족' : '응답 없음'}</strong>
-        <div className="fck-reading">
-          {finding && finding.tick != null && finding.peakValue != null && finding.bound != null ?
-            <>T{finding.tick} · 잔차 {finding.peakValue.toFixed(3)} {checks[id].unit} · 허용 ±{finding.bound.toFixed(3)}
-              <span>최장 초과 {finding.peakStreak}틱 · 유효 관측 {finding.observedTicks}틱</span></> :
-            '후보를 제외하지 않았습니다.'}
+        <div className="fck-measurement">
+          <div className="fck-reading">
+            {finding && finding.tick != null && finding.peakValue != null && finding.bound != null ?
+              <>T{finding.tick} · 잔차 {finding.peakValue.toFixed(3)} {checks[id].unit} · 허용 ±{finding.bound.toFixed(3)}
+                <span>최장 초과 {finding.peakStreak}틱 · 유효 관측 {finding.observedTicks}틱</span></> :
+              '후보를 제외하지 않았습니다.'}
+          </div>
+          {finding && <TemporalReading id={id} item={opened.get(id)}/>}
         </div>
         <div className="fck-count">후보 {before} <ArrowRight size={13} aria-label="에서"/> {after}개</div>
       </li>;
     })}</ol>
-  </section>;
+    {disclosed && <p className="fck-explain">양·음은 잔차의 부호입니다. 유량계 변화량은 가장 오래 연속 초과한 구간의 끝값에서 시작값을 뺀 값입니다.</p>}
+    </section>
+  </>;
 }
 
 function Comparison() {
   const {adaptive, fixed, total} = report.summary;
+  const validation = temporal.validation;
   return <div className="fck-compare">
     <h3>합성 시험 {total}건 · 점검 순서 비교</h3>
     {[{label:'추천 순서', data:adaptive}, {label:'고정 순서', data:fixed}].map(({label, data}) => {
@@ -78,11 +150,17 @@ function Comparison() {
         <span>직접 조회 {data.opened} · 자동 대조 {data.automatic}</span>
         <span>일치 {data.correct} · 오판 {data.wrong} · 미결 {data.unresolved}</span></p>;
     })}
+    <div className="fck-validation">
+      <h3>별도 합성 검증 {validation.total}건 · 세부 현상 일치</h3>
+      {[{name:'이탈 유무', counts:validation.binary}, {name:'이탈 방향', counts:validation.direction}, {name:'시계열', counts:validation.temporal}].map(({name, counts}) =>
+        <p key={name}>{name} <span>일치 {counts.correct} · 미결 {counts.unresolved} · 오판 {counts.wrong}</span></p>)}
+      <p>판단 보류 대조군 <span>시계열 판정 {validation.controls.temporalAccepted}/{validation.controls.total} · 고유 잔차 기록 {validation.controls.distinctWindows}건</span></p>
+    </div>
     <p>SHADOW 재생 결과입니다. 유량계·공급압·하류 부하 점검은 공통 기준계를 사용합니다. 현장 점검 시간과 원인 확정 정확도는 검증되지 않았습니다.</p>
   </div>;
 }
 
-function Session({run}: {run: Run}) {
+function Session({run}: {run: Run & {case: string; seed: number}}) {
   const [steps, setSteps] = useState<Step[]>([]);
   const [preferred, setPreferred] = useState('');
   const heading = useRef<HTMLHeadingElement>(null);
@@ -94,7 +172,8 @@ function Session({run}: {run: Run}) {
   const unknown = key.includes('?') || auditState === 'INCOMPLETE';
   const matched = auditState === 'CONSISTENT';
   const conflict = auditState === 'CONFLICT';
-  const title = check ? check.label : conflict ? '근거 충돌' : matched ? '증상 조합 일치' : '판단 보류';
+  const title = check ? check.label : conflict ? '근거 충돌' : !matched ? '판단 보류'
+    : key.includes('-') ? '증상 조합 잠정 일치' : '증상 조합 일치';
 
   function change(next: Step[]) {
     setPreferred('');
@@ -156,7 +235,7 @@ function Session({run}: {run: Run}) {
         {unknown && <p className="fck-hold">미확인 근거가 남았습니다. 결측과 무응답은 후보를 줄이지 않습니다.</p>}
       </section>
     </div>
-    <History rows={rows}/>
+    <History rows={rows} scenario={run.case} seed={run.seed} auditState={auditState}/>
     <Comparison/>
   </section>;
 }

@@ -1,0 +1,5640 @@
+{
+  "endTickExclusive": 600,
+  "hz": 60,
+  "labels": {
+    "ABSENT": "\uc9c0\uc18d \uc774\ud0c8 \uc5c6\uc74c",
+    "ALTERNATING": "\uacf5\uae09\uc555 \uc591\ubc29\ud5a5 \ubc18\ubcf5 \uc774\ud0c8",
+    "DROP": "\uacf5\uae09\uc555 \uc800\ud558",
+    "LOAD_HIGH": "\ud558\ub958 \ubd80\ud558 \uc99d\uac00",
+    "LOAD_LOW": "\ud558\ub958 \ubd80\ud558 \uac10\uc18c",
+    "OFFSET_HIGH": "\uc8fc\uacc4\uac00 \uae30\uc900\uacc4\ubcf4\ub2e4 \uc77c\uc815\ud558\uac8c \ub192\uc74c",
+    "OFFSET_LOW": "\uc8fc\uacc4\uac00 \uae30\uc900\uacc4\ubcf4\ub2e4 \uc77c\uc815\ud558\uac8c \ub0ae\uc74c",
+    "RAMP_DOWN": "\uc8fc\uacc4\uc640 \uae30\uc900\uacc4 \ucc28\uc774\uac00 \uc74c\uc758 \ubc29\ud5a5\uc73c\ub85c \uc99d\uac00",
+    "RAMP_UP": "\uc8fc\uacc4\uc640 \uae30\uc900\uacc4 \ucc28\uc774\uac00 \uc591\uc758 \ubc29\ud5a5\uc73c\ub85c \uc99d\uac00",
+    "TRACKING": "\ubc38\ube0c \ucd94\uc885 \ud3b8\ucc28",
+    "UNKNOWN": "\ud310\ubcc4 \uadfc\uac70 \ubd80\uc871"
+  },
+  "mode": "SHADOW",
+  "order": [
+    "meter",
+    "supply",
+    "load",
+    "valve"
+  ],
+  "profiles": [
+    {
+      "id": "NONE",
+      "label": "\uc9c0\uc18d \uc774\ud0c8 \uc5c6\uc74c",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "ABSENT",
+        "supply": "ABSENT",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "OFFSET_HIGH",
+      "label": "\uc8fc\uacc4\uac00 \uae30\uc900\uacc4\ubcf4\ub2e4 \uc77c\uc815\ud558\uac8c \ub192\uc74c",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "OFFSET_HIGH",
+        "supply": "ABSENT",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "OFFSET_LOW",
+      "label": "\uc8fc\uacc4\uac00 \uae30\uc900\uacc4\ubcf4\ub2e4 \uc77c\uc815\ud558\uac8c \ub0ae\uc74c",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "OFFSET_LOW",
+        "supply": "ABSENT",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "RAMP_UP",
+      "label": "\uc8fc\uacc4\uc640 \uae30\uc900\uacc4 \ucc28\uc774\uac00 \uc591\uc758 \ubc29\ud5a5\uc73c\ub85c \uc99d\uac00",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "RAMP_UP",
+        "supply": "ABSENT",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "RAMP_DOWN",
+      "label": "\uc8fc\uacc4\uc640 \uae30\uc900\uacc4 \ucc28\uc774\uac00 \uc74c\uc758 \ubc29\ud5a5\uc73c\ub85c \uc99d\uac00",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "RAMP_DOWN",
+        "supply": "ABSENT",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "DROP",
+      "label": "\uacf5\uae09\uc555 \uc800\ud558",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "ABSENT",
+        "supply": "DROP",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "ALTERNATING",
+      "label": "\uacf5\uae09\uc555 \uc591\ubc29\ud5a5 \ubc18\ubcf5 \uc774\ud0c8",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "ABSENT",
+        "supply": "ALTERNATING",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "LOAD_HIGH",
+      "label": "\ud558\ub958 \ubd80\ud558 \uc99d\uac00",
+      "requires": {
+        "load": "LOAD_HIGH",
+        "meter": "ABSENT",
+        "supply": "ABSENT",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "LOAD_LOW",
+      "label": "\ud558\ub958 \ubd80\ud558 \uac10\uc18c",
+      "requires": {
+        "load": "LOAD_LOW",
+        "meter": "ABSENT",
+        "supply": "ABSENT",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "TRACKING",
+      "label": "\ubc38\ube0c \ucd94\uc885 \ud3b8\ucc28",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "ABSENT",
+        "supply": "ABSENT",
+        "valve": "TRACKING"
+      }
+    },
+    {
+      "id": "OFFSET_HIGH+DROP",
+      "label": "\uc8fc\uacc4\uac00 \uae30\uc900\uacc4\ubcf4\ub2e4 \uc77c\uc815\ud558\uac8c \ub192\uc74c + \uacf5\uae09\uc555 \uc800\ud558",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "OFFSET_HIGH",
+        "supply": "DROP",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "OFFSET_HIGH+ALTERNATING",
+      "label": "\uc8fc\uacc4\uac00 \uae30\uc900\uacc4\ubcf4\ub2e4 \uc77c\uc815\ud558\uac8c \ub192\uc74c + \uacf5\uae09\uc555 \uc591\ubc29\ud5a5 \ubc18\ubcf5 \uc774\ud0c8",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "OFFSET_HIGH",
+        "supply": "ALTERNATING",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "OFFSET_LOW+DROP",
+      "label": "\uc8fc\uacc4\uac00 \uae30\uc900\uacc4\ubcf4\ub2e4 \uc77c\uc815\ud558\uac8c \ub0ae\uc74c + \uacf5\uae09\uc555 \uc800\ud558",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "OFFSET_LOW",
+        "supply": "DROP",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "OFFSET_LOW+ALTERNATING",
+      "label": "\uc8fc\uacc4\uac00 \uae30\uc900\uacc4\ubcf4\ub2e4 \uc77c\uc815\ud558\uac8c \ub0ae\uc74c + \uacf5\uae09\uc555 \uc591\ubc29\ud5a5 \ubc18\ubcf5 \uc774\ud0c8",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "OFFSET_LOW",
+        "supply": "ALTERNATING",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "RAMP_UP+DROP",
+      "label": "\uc8fc\uacc4\uc640 \uae30\uc900\uacc4 \ucc28\uc774\uac00 \uc591\uc758 \ubc29\ud5a5\uc73c\ub85c \uc99d\uac00 + \uacf5\uae09\uc555 \uc800\ud558",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "RAMP_UP",
+        "supply": "DROP",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "RAMP_UP+ALTERNATING",
+      "label": "\uc8fc\uacc4\uc640 \uae30\uc900\uacc4 \ucc28\uc774\uac00 \uc591\uc758 \ubc29\ud5a5\uc73c\ub85c \uc99d\uac00 + \uacf5\uae09\uc555 \uc591\ubc29\ud5a5 \ubc18\ubcf5 \uc774\ud0c8",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "RAMP_UP",
+        "supply": "ALTERNATING",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "RAMP_DOWN+DROP",
+      "label": "\uc8fc\uacc4\uc640 \uae30\uc900\uacc4 \ucc28\uc774\uac00 \uc74c\uc758 \ubc29\ud5a5\uc73c\ub85c \uc99d\uac00 + \uacf5\uae09\uc555 \uc800\ud558",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "RAMP_DOWN",
+        "supply": "DROP",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "RAMP_DOWN+ALTERNATING",
+      "label": "\uc8fc\uacc4\uc640 \uae30\uc900\uacc4 \ucc28\uc774\uac00 \uc74c\uc758 \ubc29\ud5a5\uc73c\ub85c \uc99d\uac00 + \uacf5\uae09\uc555 \uc591\ubc29\ud5a5 \ubc18\ubcf5 \uc774\ud0c8",
+      "requires": {
+        "load": "ABSENT",
+        "meter": "RAMP_DOWN",
+        "supply": "ALTERNATING",
+        "valve": "ABSENT"
+      }
+    },
+    {
+      "id": "LOAD_HIGH+TRACKING",
+      "label": "\ud558\ub958 \ubd80\ud558 \uc99d\uac00 + \ubc38\ube0c \ucd94\uc885 \ud3b8\ucc28",
+      "requires": {
+        "load": "LOAD_HIGH",
+        "meter": "ABSENT",
+        "supply": "ABSENT",
+        "valve": "TRACKING"
+      }
+    },
+    {
+      "id": "LOAD_LOW+TRACKING",
+      "label": "\ud558\ub958 \ubd80\ud558 \uac10\uc18c + \ubc38\ube0c \ucd94\uc885 \ud3b8\ucc28",
+      "requires": {
+        "load": "LOAD_LOW",
+        "meter": "ABSENT",
+        "supply": "ABSENT",
+        "valve": "TRACKING"
+      }
+    }
+  ],
+  "promotionEligible": false,
+  "runs": [
+    {
+      "case": "normal-steady",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "NONE",
+      "seed": 1701,
+      "windowSha256": "61d5adb8f22474950b0a0c6a0f91504bb04fa59ae5f52b9a40115fc12911ca45"
+    },
+    {
+      "case": "normal-steady",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "NONE",
+      "seed": 2897,
+      "windowSha256": "ba0dd249593e35efd2184c69b11d3f868ddf414da3418dad7325ee3b9824c703"
+    },
+    {
+      "case": "normal-steady",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "NONE",
+      "seed": 3923,
+      "windowSha256": "548804d201f5a7028b9512ee1edbfa8984cc81043ddad33fef150394eb1ed06b"
+    },
+    {
+      "case": "normal-setpoint-up",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "NONE",
+      "seed": 1701,
+      "windowSha256": "14e9383ecb9ed53b354c6d1495d4e22f7407bb6a0eb4d527a4e0fbcb503f6a32"
+    },
+    {
+      "case": "normal-setpoint-up",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "NONE",
+      "seed": 2897,
+      "windowSha256": "3d6e598c0fb4fd8e74ea2845df8a5f839ca83026f26394577095eba5791bd07e"
+    },
+    {
+      "case": "normal-setpoint-up",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "NONE",
+      "seed": 3923,
+      "windowSha256": "501eb937df905d2c18982c638c1fb0a32d30ccd8ce95a901c4dc2b15859080a7"
+    },
+    {
+      "case": "normal-setpoint-down",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "NONE",
+      "seed": 1701,
+      "windowSha256": "622c43672fc20c3bbdce855ddc04419f8202e74396702c07f2431ea7abbc5fe5"
+    },
+    {
+      "case": "normal-setpoint-down",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "NONE",
+      "seed": 2897,
+      "windowSha256": "7f15ed39222fc6add8149b09d9884ecb07a9982f6a83cb087916435b97b3a53e"
+    },
+    {
+      "case": "normal-setpoint-down",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "NONE",
+      "seed": 3923,
+      "windowSha256": "8016209739820f28b52a6b16a72f9f1fb40773c5ea31a87adcc8885190250623"
+    },
+    {
+      "case": "supply-loss",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "DROP"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "DROP",
+      "seed": 1701,
+      "windowSha256": "7efa11ef71f7a1aa744c1cb90a525d6cacbb6875ffd6275f29db3a8872b39955"
+    },
+    {
+      "case": "supply-loss",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "DROP"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "DROP",
+      "seed": 2897,
+      "windowSha256": "655f31c22859826f5b43e73aa2e4b7c357ddaca65bc2d14e579e5b904ec2c505"
+    },
+    {
+      "case": "supply-loss",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "DROP"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "DROP",
+      "seed": 3923,
+      "windowSha256": "a15c5260be3e9d688f9c20c42f016c0fa2cf6946c18f3d41ef0a28a23ff23263"
+    },
+    {
+      "case": "supply-fluctuation",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 59,
+          "positiveTicks": 59,
+          "signature": "ALTERNATING"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "ALTERNATING",
+      "seed": 1701,
+      "windowSha256": "b217eb7330a8cd4214a4ab9e23038d54063b622f2dee9545276e10555a168c3e"
+    },
+    {
+      "case": "supply-fluctuation",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 59,
+          "positiveTicks": 59,
+          "signature": "ALTERNATING"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "ALTERNATING",
+      "seed": 2897,
+      "windowSha256": "7fd9c1e7b248288a59fcc3ccd93a21e5f8458cc0fa4aa998eb539f3e74d2aa1f"
+    },
+    {
+      "case": "supply-fluctuation",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 59,
+          "positiveTicks": 59,
+          "signature": "ALTERNATING"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "ALTERNATING",
+      "seed": 3923,
+      "windowSha256": "a096bc676f4c853c8eff9d2292964caa0268becde2f18da037be33aa0f5bdaf0"
+    },
+    {
+      "case": "supply-interlock",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 105,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 1701,
+      "windowSha256": "d75a3f5fbd38e1a2fa9bab1735f4dc122b7a28fa39c24f7c6bf7580b19cb3aa1"
+    },
+    {
+      "case": "supply-interlock",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 103,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 2897,
+      "windowSha256": "84a29495b0180e3093e6f8642843ac8b3af6583c9afee80be43a5cb36438ad40"
+    },
+    {
+      "case": "supply-interlock",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 116,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 3923,
+      "windowSha256": "1e6bbf69ad46b7cc94bc0dd39371ff9736bc966a9243c706eb285eebfb564387"
+    },
+    {
+      "case": "valve-lag",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "LOAD_HIGH"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 415,
+          "positiveTicks": 0,
+          "signature": "TRACKING"
+        }
+      },
+      "match": "LOAD_HIGH+TRACKING",
+      "seed": 1701,
+      "windowSha256": "3530b8d3d1a68169879ebb221bd03f9ea616d47b1dc7e61f1adb9500f613d65f"
+    },
+    {
+      "case": "valve-lag",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "LOAD_HIGH"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 415,
+          "positiveTicks": 0,
+          "signature": "TRACKING"
+        }
+      },
+      "match": "LOAD_HIGH+TRACKING",
+      "seed": 2897,
+      "windowSha256": "6c3ac106c0226d253809dc95217a98b801bb42d14dfa8812b7ac8312ee2aec8e"
+    },
+    {
+      "case": "valve-lag",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "LOAD_HIGH"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 416,
+          "positiveTicks": 0,
+          "signature": "TRACKING"
+        }
+      },
+      "match": "LOAD_HIGH+TRACKING",
+      "seed": 3923,
+      "windowSha256": "0f25ca4fa0f91689426782471047acf5d361ed10f5c5aeb557ddf77941f7b692"
+    },
+    {
+      "case": "valve-stiction",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "LOAD_HIGH"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 415,
+          "positiveTicks": 0,
+          "signature": "TRACKING"
+        }
+      },
+      "match": "LOAD_HIGH+TRACKING",
+      "seed": 1701,
+      "windowSha256": "b73a686293b38b1771158cf2be29b50acb0ae6dc5b132b0de195c9eaf5b44313"
+    },
+    {
+      "case": "valve-stiction",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "LOAD_HIGH"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 415,
+          "positiveTicks": 0,
+          "signature": "TRACKING"
+        }
+      },
+      "match": "LOAD_HIGH+TRACKING",
+      "seed": 2897,
+      "windowSha256": "498f9e4fcb491aceac6f3dafbafd14afa508cda02176fba96b73235a66c86fb9"
+    },
+    {
+      "case": "valve-stiction",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "LOAD_HIGH"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 416,
+          "positiveTicks": 0,
+          "signature": "TRACKING"
+        }
+      },
+      "match": "LOAD_HIGH+TRACKING",
+      "seed": 3923,
+      "windowSha256": "105353d135457884d656e48e56430308a3c1cef844b6d8cc3d049ce031c71d02"
+    },
+    {
+      "case": "sensor-bias",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": -0.023721367927372228,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "OFFSET_LOW"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_LOW",
+      "seed": 1701,
+      "windowSha256": "dac42c0a42cecb2d93b2fcd81901cce93c545fe334d15dc83d537e42464f8a3e"
+    },
+    {
+      "case": "sensor-bias",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 0.023826172361469666,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "OFFSET_LOW"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_LOW",
+      "seed": 2897,
+      "windowSha256": "b0cc37e6cc8e76da41d536277ba5a0573e6ceb01ade87d5a6db3a8fbc9dfa3eb"
+    },
+    {
+      "case": "sensor-bias",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 0.03967631805781391,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "OFFSET_LOW"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_LOW",
+      "seed": 3923,
+      "windowSha256": "4f0c092fcc9812a011f118d83e4bb21380468b9348b6204eda874800a80b503f"
+    },
+    {
+      "case": "sensor-drift",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": -2.3841550961449105,
+          "negativeTicks": 413,
+          "positiveTicks": 0,
+          "signature": "RAMP_DOWN"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "RAMP_DOWN",
+      "seed": 1701,
+      "windowSha256": "bec450fa06c92ffac4306235a3eef08c162f7ec8e314468140ef4beab605a869"
+    },
+    {
+      "case": "sensor-drift",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": -2.4047635581435216,
+          "negativeTicks": 412,
+          "positiveTicks": 0,
+          "signature": "RAMP_DOWN"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "RAMP_DOWN",
+      "seed": 2897,
+      "windowSha256": "2b23931f627d8d4412c7f0675a75545628df5efee747cc7d5f0e64973e5ac968"
+    },
+    {
+      "case": "sensor-drift",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "meter": {
+          "delta": -2.3820890354558717,
+          "negativeTicks": 412,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 3923,
+      "windowSha256": "c3b28d94b2053d2d67ce739d5f38f97acf93d9ebef2951e7e0279aecb1905261"
+    },
+    {
+      "case": "sensor-missing",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 1701,
+      "windowSha256": "adafc6c65eff9ef5a72a16ce03044a8df3a29bb92ec8460fadd7edf00d2d5ae9"
+    },
+    {
+      "case": "sensor-missing",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 2897,
+      "windowSha256": "adafc6c65eff9ef5a72a16ce03044a8df3a29bb92ec8460fadd7edf00d2d5ae9"
+    },
+    {
+      "case": "sensor-missing",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 3923,
+      "windowSha256": "adafc6c65eff9ef5a72a16ce03044a8df3a29bb92ec8460fadd7edf00d2d5ae9"
+    },
+    {
+      "case": "downstream-load",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "LOAD_HIGH"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "LOAD_HIGH",
+      "seed": 1701,
+      "windowSha256": "e09eb56fe2c5c49c3dddda149df3e71673517969c4368ffff6d9078f6872b197"
+    },
+    {
+      "case": "downstream-load",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "LOAD_HIGH"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "LOAD_HIGH",
+      "seed": 2897,
+      "windowSha256": "8eff057db298b107b8cac2b99f40c93f3a52a8aa319647a61e436aedd852fa82"
+    },
+    {
+      "case": "downstream-load",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "LOAD_HIGH"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "LOAD_HIGH",
+      "seed": 3923,
+      "windowSha256": "17db0fdfd21e0495bcdaff308b2cc001f3aea9624d2294dfabe18300527c543c"
+    },
+    {
+      "case": "pressure-and-sensor",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": -0.023720780148723364,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "OFFSET_LOW"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "DROP"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_LOW+DROP",
+      "seed": 1701,
+      "windowSha256": "747c405007cb02044955e878dc95c1c0eccf54891831d4d9d47ebf9a89265243"
+    },
+    {
+      "case": "pressure-and-sensor",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 0.023826547400654263,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "OFFSET_LOW"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "DROP"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_LOW+DROP",
+      "seed": 2897,
+      "windowSha256": "1845a60ce8c9e2f30ed764152118cb36b38223c91ef79756c60bd9961493b8f0"
+    },
+    {
+      "case": "pressure-and-sensor",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 0.03967641109152531,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "OFFSET_LOW"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "DROP"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_LOW+DROP",
+      "seed": 3923,
+      "windowSha256": "a13cd4892ddfab81071a6884fa27c1c6f7b2517ecd10cf23169a23e0eeb66119"
+    },
+    {
+      "case": "sensor-drift-positive",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 2.400502061514718,
+          "negativeTicks": 0,
+          "positiveTicks": 412,
+          "signature": "RAMP_UP"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "RAMP_UP",
+      "seed": 1701,
+      "windowSha256": "f9cc672e66c86a0d036a1ba038f1fa781e83043fa558733cb16e51c5b0f3c69d"
+    },
+    {
+      "case": "sensor-drift-positive",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 2.3960600731637296,
+          "negativeTicks": 0,
+          "positiveTicks": 415,
+          "signature": "RAMP_UP"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "RAMP_UP",
+      "seed": 2897,
+      "windowSha256": "b65824106299d3573a564662a08182b56e1a5936e9e88b89c147fbd1b3e46263"
+    },
+    {
+      "case": "sensor-drift-positive",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 2.401257007801446,
+          "negativeTicks": 0,
+          "positiveTicks": 413,
+          "signature": "RAMP_UP"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "RAMP_UP",
+      "seed": 3923,
+      "windowSha256": "661f8bddc17d4ca7dcbf05dd638a1f2fbe599c3de7141226d0bccae47795d97d"
+    },
+    {
+      "case": "sensor-bias-positive",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": -0.02372117324245071,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "OFFSET_HIGH"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_HIGH",
+      "seed": 1701,
+      "windowSha256": "abb4855f5477798e8c013b0dd59623620dd60640397c1e3f8946885ee39f7297"
+    },
+    {
+      "case": "sensor-bias-positive",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 0.02382599447017597,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "OFFSET_HIGH"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_HIGH",
+      "seed": 2897,
+      "windowSha256": "40fb5f5b1a9a7458620b328da371747a6d57758e8958f604a8a7719f6aaa3b9f"
+    },
+    {
+      "case": "sensor-bias-positive",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 0.03967619004571077,
+          "negativeTicks": 0,
+          "positiveTicks": 420,
+          "signature": "OFFSET_HIGH"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_HIGH",
+      "seed": 3923,
+      "windowSha256": "3d298bb93a460e32ab9dec478cc7ec07e3791829f7be124055c45d3cfd061448"
+    },
+    {
+      "case": "valve-lag-unexcited",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 1701,
+      "windowSha256": "ec570bd4086c083af1bfc4c30bd0ec9aa1f1b1036342882ff0217856137c057b"
+    },
+    {
+      "case": "valve-lag-unexcited",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 2897,
+      "windowSha256": "f254ac33fe3df3a6aca740cb6cd9273da1fa156825fb26b585c478821170331c"
+    },
+    {
+      "case": "valve-lag-unexcited",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "UNKNOWN"
+        }
+      },
+      "match": null,
+      "seed": 3923,
+      "windowSha256": "c9e3cbbd1139876dd268ad994c7a1513f344161025aa12b40221c7fc792e062b"
+    },
+    {
+      "case": "setpoint-and-bias",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": -0.023721325079735678,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "OFFSET_LOW"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_LOW",
+      "seed": 1701,
+      "windowSha256": "094cbd2527d17929cf4d08bda0da4b8a6dca479a276006756201e7f5318838e6"
+    },
+    {
+      "case": "setpoint-and-bias",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 0.02382651143280956,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "OFFSET_LOW"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_LOW",
+      "seed": 2897,
+      "windowSha256": "1e34831d96cb8c9dd6912c60a8dba8b85dc851ff0191549ad9a17537061b6dbe"
+    },
+    {
+      "case": "setpoint-and-bias",
+      "findings": {
+        "load": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "meter": {
+          "delta": 0.03967614792800678,
+          "negativeTicks": 420,
+          "positiveTicks": 0,
+          "signature": "OFFSET_LOW"
+        },
+        "supply": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        },
+        "valve": {
+          "delta": null,
+          "negativeTicks": 0,
+          "positiveTicks": 0,
+          "signature": "ABSENT"
+        }
+      },
+      "match": "OFFSET_LOW",
+      "seed": 3923,
+      "windowSha256": "11482cea7ddf02815566e6b2db042d845fb7d5d3e69b0e4eedd25131e103e1b7"
+    }
+  ],
+  "schema": "equipment-ai-v4-flow-profiles-1",
+  "source": "SIMULATOR",
+  "sourceSha256Lf": {
+    "emulators/Aegis.Emulator/aegis_emulator/plant.py": "d35333429c44f89af8ac179d30b420146af352e5e7f95b7f46c789a851094e4f",
+    "scripts/benchmark_equipment_ai_v3.py": "82d3d07e2958da60bd70757488ec602d7d67b6cadb2d254ee426a8e1bfedb020",
+    "scripts/benchmark_equipment_direction.py": "b7765a08746f66b41c56bbea4ca138790c8dc2cb49c8885bc6dc734f5c707499",
+    "scripts/benchmark_equipment_residuals.py": "eeacbebeb28ee74988b0815bb5720fa33f7d3113f25de677d285dc99e5a6888c",
+    "scripts/benchmark_flow_checks.py": "f1e8ba23849e186900c56e98d22c57481c260e3bf9f3b6932514d61a45727441",
+    "scripts/benchmark_flow_profiles.py": "0bfdd6aa87f41a1a5d2dabaea0f2e06978848ee233b4ee78b32901613bfc1e4d",
+    "scripts/flow_check_observations.py": "eebd61907efc95b54ea4d30ad11b7ae6b3220f1b5d8dd90c79988c926d29604e",
+    "src/aegis/flow_checks.py": "13d1ea7a797c52b709d3d441180f2cc5285a2a264f8dac49417964bd151a1757",
+    "src/aegis/flow_direction.py": "d41017572e65277356d61a56c8f1773f596e6f9bf8253351ddd044ddeeab08a2",
+    "src/aegis/flow_profiles.py": "20a07a5db2244538aabc29bab0ac4d85aec5f53dcc2d8863fb68b60d7aa16f8e",
+    "src/aegis/flow_residuals.py": "34c73c4c5f72ce6f65299065238a24d7b1dcdd73e04ec7c9dd027f98b5c26df1",
+    "src/aegis/residual_window.py": "90464377e1ea031a2d1901ef00a2ccf012748e9be1fcf4f861989761a894638d"
+  },
+  "startTick": 180,
+  "validation": {
+    "binary": {
+      "automatic": 88,
+      "correct": 12,
+      "medianChecks": 4.0,
+      "opened": 200,
+      "unresolved": 60,
+      "wrong": 0
+    },
+    "cases": [
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_HIGH"
+        },
+        "case": "high",
+        "expected": "OFFSET_HIGH",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "OFFSET_HIGH"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_HIGH",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "e99aa7021c1d83b30609c45d8ba97f13e65e34ec9d817da84f7fc434dad34478"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_LOW"
+        },
+        "case": "low",
+        "expected": "OFFSET_LOW",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "OFFSET_LOW"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_LOW",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "43aa8d22b7cc9b9af204b409ba7262a3474382c78e657e9ad8a07a40dfc19499"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_UP"
+        },
+        "case": "rising",
+        "expected": "RAMP_UP",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "RAMP_UP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_UP",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "44a68739fc0069023f398b65d291f672ee7eeccf7d5759b8ed9056286e0fbfec"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_DOWN"
+        },
+        "case": "falling",
+        "expected": "RAMP_DOWN",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "RAMP_DOWN"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_DOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "20d8c8ce0b98b826f0937e32f21cccad5a301cb4377af54729478c045440cf70"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "weak-rising",
+        "expected": "RAMP_UP",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "UNKNOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "b8ed0cd48b51c3acb8138d1043f349e88122cfa2ab386f5a55627c9271957d84"
+      },
+      {
+        "adaptive": {
+          "audited": "1???",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "weak-falling",
+        "expected": "RAMP_DOWN",
+        "fixed": {
+          "audited": "1???",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 5107,
+        "windowSha256": "7a98ea72eac00ebeb99f4c0f578be992906cc97e88fdf19165e65c9a77ac9edd"
+      },
+      {
+        "adaptive": {
+          "audited": "0100",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": "DROP",
+          "opened": [
+            "meter",
+            "valve",
+            "supply"
+          ],
+          "temporal": "DROP"
+        },
+        "case": "drop",
+        "expected": "DROP",
+        "fixed": {
+          "audited": "0100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": "DROP",
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "869764d8a9f96ef9e646285ca607333e958015e36fc978d53e67b2c60c2d8009"
+      },
+      {
+        "adaptive": {
+          "audited": "0100",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": "ALTERNATING",
+          "opened": [
+            "meter",
+            "valve",
+            "supply"
+          ],
+          "temporal": "ALTERNATING"
+        },
+        "case": "reversal",
+        "expected": "ALTERNATING",
+        "fixed": {
+          "audited": "0100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": "ALTERNATING",
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "ALTERNATING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ALTERNATING",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "083b2dd4fefef41a47d7c71150ad1a20ea10825642eb6b6f87e3a7268676be99"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_HIGH+DROP"
+        },
+        "case": "high-and-loss",
+        "expected": "OFFSET_HIGH+DROP",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "OFFSET_HIGH+DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_HIGH",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "b52c99a89aa8ee71fa48a66613f56cf564589cc2aae94dbefdff8ece71c75ae8"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_LOW+DROP"
+        },
+        "case": "low-and-loss",
+        "expected": "OFFSET_LOW+DROP",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "OFFSET_LOW+DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_LOW",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "9672ef3fdbfaa2453c9083a0278da7b448d2303ede76e20209cb83d8238d4490"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_UP+ALTERNATING"
+        },
+        "case": "rise-and-reversal",
+        "expected": "RAMP_UP+ALTERNATING",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "RAMP_UP+ALTERNATING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_UP",
+          "supply": "ALTERNATING",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "c8056883ae79fc7ee8609357282136ed52d6f90d550f3f666e47c4daee6c30d0"
+      },
+      {
+        "adaptive": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_HIGH",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH"
+        },
+        "case": "load",
+        "expected": "LOAD_HIGH",
+        "fixed": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_HIGH",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "83a06ec3a50e672bf26ede6705294939920e7360cdb436ceb26f676644f81c6f"
+      },
+      {
+        "adaptive": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_LOW",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "LOAD_LOW"
+        },
+        "case": "load-reduction",
+        "expected": "LOAD_LOW",
+        "fixed": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_LOW",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "LOAD_LOW"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_LOW",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "53e80c2c37c25f8bad5f4b99cc916f177559362f6cafc2181a3f1097d6ea14bc"
+      },
+      {
+        "adaptive": {
+          "audited": "0011",
+          "automatic": [
+            "supply"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "meter",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "case": "tracking-slow",
+        "expected": "LOAD_HIGH+TRACKING",
+        "fixed": {
+          "audited": "0011",
+          "automatic": [
+            "meter"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "supply",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "TRACKING"
+        },
+        "seed": 5107,
+        "windowSha256": "e58bdc393048b3d694a9c275a304d20ced1383bee0ef87a5dd5a0bdcbfb61fbc"
+      },
+      {
+        "adaptive": {
+          "audited": "0011",
+          "automatic": [
+            "supply"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "meter",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "case": "tracking-stuck",
+        "expected": "LOAD_HIGH+TRACKING",
+        "fixed": {
+          "audited": "0011",
+          "automatic": [
+            "meter"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "supply",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "TRACKING"
+        },
+        "seed": 5107,
+        "windowSha256": "93e1cc26ce5f5c3548b22be9a00716c9e5ece85941cd555c96072ba413d0ea0f"
+      },
+      {
+        "adaptive": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply",
+            "load",
+            "valve"
+          ],
+          "temporal": null
+        },
+        "case": "unlisted-pair",
+        "expected": null,
+        "fixed": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 5107,
+        "windowSha256": "0a32fbab9e872b74a553dd23537f91b3465a7a9534db73348cd6e1299ef6bf4d"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "short-offset",
+        "expected": null,
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "UNKNOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "8fc0f9d5bb0c32f9be58c436d46b7a8fd66970e1a85a6134ca17c86e81644198"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "sign-switch",
+        "expected": null,
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "UNKNOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "2983b9a125792d34840acab31911933a0bc446c7dbb17fb541d0e168b5063098"
+      },
+      {
+        "adaptive": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply",
+            "load",
+            "valve"
+          ],
+          "temporal": null
+        },
+        "case": "missing",
+        "expected": null,
+        "fixed": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 5107,
+        "windowSha256": "0a32fbab9e872b74a553dd23537f91b3465a7a9534db73348cd6e1299ef6bf4d"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-steady",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "fa5e8ca2b84da20c454fd31ef2fb9f945bbfbc35a7a0164dc6d499ad4e484d86"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-setpoint-up",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "9c49a2c1d79ee6c130c4ae553ac5971e4f0f97ff2ceec04e9c3caaf8f9ab1a6b"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-setpoint-down",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 5107,
+        "windowSha256": "7b5da6d67cb1bfbdad2dd89c3b2977a01fd909a600ca156600ec24aee337747d"
+      },
+      {
+        "adaptive": {
+          "audited": "000?",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "load",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "valve-lag-unexcited",
+        "expected": null,
+        "fixed": {
+          "audited": "000?",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "---?",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "UNKNOWN"
+        },
+        "seed": 5107,
+        "windowSha256": "75d7a25af1ea33b3357a2f38001d40c702ac9cd1c352f1902e56d114fd1149e1"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_HIGH"
+        },
+        "case": "high",
+        "expected": "OFFSET_HIGH",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "OFFSET_HIGH"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_HIGH",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "844d39909c74336a61e74d6b18319a6f440057534121e785295ee8e20623b2fb"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_LOW"
+        },
+        "case": "low",
+        "expected": "OFFSET_LOW",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "OFFSET_LOW"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_LOW",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "5d7c4e3580502f8186a959ec302f4aa0b32f90d63ba6d8346d49ac9d88e965ab"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_UP"
+        },
+        "case": "rising",
+        "expected": "RAMP_UP",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "RAMP_UP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_UP",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "f7880df874b6d6aecb8b19f30b1cd48548e1370ade16f68f53b89b94fd02cd43"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_DOWN"
+        },
+        "case": "falling",
+        "expected": "RAMP_DOWN",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "RAMP_DOWN"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_DOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "f0d3d7177d56134072e85cdd6268deac019bba04622aaab4b1603ee29c468eb3"
+      },
+      {
+        "adaptive": {
+          "audited": "1???",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "weak-rising",
+        "expected": "RAMP_UP",
+        "fixed": {
+          "audited": "1???",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 6251,
+        "windowSha256": "052ba70846055563864aa6d1fb7d0f5b34b10dd9821c1f1b26efde479eaff695"
+      },
+      {
+        "adaptive": {
+          "audited": "1???",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "weak-falling",
+        "expected": "RAMP_DOWN",
+        "fixed": {
+          "audited": "1???",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 6251,
+        "windowSha256": "0ea7ddec9f28f17898a8fffbb3918f74939e35554829226bd7738e24115bbf32"
+      },
+      {
+        "adaptive": {
+          "audited": "0100",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": "DROP",
+          "opened": [
+            "meter",
+            "valve",
+            "supply"
+          ],
+          "temporal": "DROP"
+        },
+        "case": "drop",
+        "expected": "DROP",
+        "fixed": {
+          "audited": "0100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": "DROP",
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "c77b52c29c8c84b8d42933c63b006d27c7e5a61ab2bfd89cf0bd88767bb9377b"
+      },
+      {
+        "adaptive": {
+          "audited": "0100",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": "ALTERNATING",
+          "opened": [
+            "meter",
+            "valve",
+            "supply"
+          ],
+          "temporal": "ALTERNATING"
+        },
+        "case": "reversal",
+        "expected": "ALTERNATING",
+        "fixed": {
+          "audited": "0100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": "ALTERNATING",
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "ALTERNATING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ALTERNATING",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "5a6066f563fc5521acd9064155bb5b8af2c82f52111f10771ed5c1f746caa2ac"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_HIGH+DROP"
+        },
+        "case": "high-and-loss",
+        "expected": "OFFSET_HIGH+DROP",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "OFFSET_HIGH+DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_HIGH",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "364d19e1d43cae0a71ce3fa67c90ae1948b959e8e7fe11e9eadc6b3f296108fc"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_LOW+DROP"
+        },
+        "case": "low-and-loss",
+        "expected": "OFFSET_LOW+DROP",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "OFFSET_LOW+DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_LOW",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "125e7118853f5fa504ed0fc287f79a43032585ece8ffd2ba141bac2554bc5b4b"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_UP+ALTERNATING"
+        },
+        "case": "rise-and-reversal",
+        "expected": "RAMP_UP+ALTERNATING",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "RAMP_UP+ALTERNATING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_UP",
+          "supply": "ALTERNATING",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "0720f596dd04fedb29fdf5580a88a0be88298a4aae2c8eab302c42d3dbc42764"
+      },
+      {
+        "adaptive": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_HIGH",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH"
+        },
+        "case": "load",
+        "expected": "LOAD_HIGH",
+        "fixed": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_HIGH",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "01f56b7e8413c7abe2adfa3c2cd727302d15723bc2c9a4cbc2d4f93948c97504"
+      },
+      {
+        "adaptive": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_LOW",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "LOAD_LOW"
+        },
+        "case": "load-reduction",
+        "expected": "LOAD_LOW",
+        "fixed": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_LOW",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "LOAD_LOW"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_LOW",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "30f5b0876fa78b4e6621c604ff76653b5a8900a0c6d44ef48d3c3f22da30ec2b"
+      },
+      {
+        "adaptive": {
+          "audited": "0011",
+          "automatic": [
+            "supply"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "meter",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "case": "tracking-slow",
+        "expected": "LOAD_HIGH+TRACKING",
+        "fixed": {
+          "audited": "0011",
+          "automatic": [
+            "meter"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "supply",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "TRACKING"
+        },
+        "seed": 6251,
+        "windowSha256": "7017f76c54eecd4aabbec9f69f7ef4cc165e8c1b1652fbce1e2765df4e0ba7e2"
+      },
+      {
+        "adaptive": {
+          "audited": "0011",
+          "automatic": [
+            "supply"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "meter",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "case": "tracking-stuck",
+        "expected": "LOAD_HIGH+TRACKING",
+        "fixed": {
+          "audited": "0011",
+          "automatic": [
+            "meter"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "supply",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "TRACKING"
+        },
+        "seed": 6251,
+        "windowSha256": "25aaefb323be6c001105b66693b8168fb5178c1853c81912e35419d00094bd1a"
+      },
+      {
+        "adaptive": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply",
+            "load",
+            "valve"
+          ],
+          "temporal": null
+        },
+        "case": "unlisted-pair",
+        "expected": null,
+        "fixed": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 6251,
+        "windowSha256": "e0e9558eb8f5cddd16e4f0b7ce48641def44404bf147e2f418f97a1d101049d9"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "short-offset",
+        "expected": null,
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "UNKNOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "0328a0d440d2874d5be6cd9ae1570fe80eb7a6f2a9af39b32bb926459a11e23e"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "sign-switch",
+        "expected": null,
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "UNKNOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "e5bf071010c16353a83b98ccc8085d07d660a1e93a41c9756908bc493e89c89f"
+      },
+      {
+        "adaptive": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply",
+            "load",
+            "valve"
+          ],
+          "temporal": null
+        },
+        "case": "missing",
+        "expected": null,
+        "fixed": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 6251,
+        "windowSha256": "d0ebbd7949abae8ffa151d32c09f697fef337f003d5fa525537b3f4fbdfac08e"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-steady",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "ab5d046b6db3de0c3b49e0b8e2aade272ad2a8888a4a36617d542dc85750dc68"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-setpoint-up",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "47da15dd7843ab5d277b98758b19d6e604753bfebdbbb791d9ce96ed68389c2b"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-setpoint-down",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 6251,
+        "windowSha256": "8e5ccb4ca13ceb51ed60020ba0909d82c15a9da614ffb5f4c0d621795acc5778"
+      },
+      {
+        "adaptive": {
+          "audited": "000?",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "load",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "valve-lag-unexcited",
+        "expected": null,
+        "fixed": {
+          "audited": "000?",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "---?",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "UNKNOWN"
+        },
+        "seed": 6251,
+        "windowSha256": "acdd45a177dbfa3559b87554850a1f64c346302d9dd0133fc10acf9d8aa20d38"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_HIGH"
+        },
+        "case": "high",
+        "expected": "OFFSET_HIGH",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "OFFSET_HIGH"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_HIGH",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "acbe060c7b3d5371917a4754cf0618bd0b2f7beb1fdea971c6f17dc5ac147d38"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_LOW"
+        },
+        "case": "low",
+        "expected": "OFFSET_LOW",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "OFFSET_LOW"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_LOW",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "45f36ed39b4f36601c5137d0469b89f6f95c0d469fd1a0b87ae9ee0b6a42a89d"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_UP"
+        },
+        "case": "rising",
+        "expected": "RAMP_UP",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "RAMP_UP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_UP",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "f0fb4092baa4be643c2c5668f099c092d859e6366604a2ba6290b9ca59968c67"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_DOWN"
+        },
+        "case": "falling",
+        "expected": "RAMP_DOWN",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "RAMP_DOWN"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_DOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "50eb44cb9650fa07b36ac8c6a82a9d1f14898d0e70f65969ad16e2e368086f43"
+      },
+      {
+        "adaptive": {
+          "audited": "1???",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "weak-rising",
+        "expected": "RAMP_UP",
+        "fixed": {
+          "audited": "1???",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 7879,
+        "windowSha256": "f2f44a6c9f73b73da79333956db566c906d572b7d6e3222cf087fd31db995d99"
+      },
+      {
+        "adaptive": {
+          "audited": "1???",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "weak-falling",
+        "expected": "RAMP_DOWN",
+        "fixed": {
+          "audited": "1???",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 7879,
+        "windowSha256": "8a3b533303d9074a7a57239411a84f3e78fccf060c1288f6bb973614166dafa6"
+      },
+      {
+        "adaptive": {
+          "audited": "0100",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": "DROP",
+          "opened": [
+            "meter",
+            "valve",
+            "supply"
+          ],
+          "temporal": "DROP"
+        },
+        "case": "drop",
+        "expected": "DROP",
+        "fixed": {
+          "audited": "0100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": "DROP",
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "5024ee01d9885cb1b96d44c1860bb01b5fcb937e1e3e178470588f142d3257c9"
+      },
+      {
+        "adaptive": {
+          "audited": "0100",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": "ALTERNATING",
+          "opened": [
+            "meter",
+            "valve",
+            "supply"
+          ],
+          "temporal": "ALTERNATING"
+        },
+        "case": "reversal",
+        "expected": "ALTERNATING",
+        "fixed": {
+          "audited": "0100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": "ALTERNATING",
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "ALTERNATING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ALTERNATING",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "5db1dde4df2ae0dc8100afd585aebb9c5c38dfb79ebd099e7ca7dd7d078ba1f5"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_HIGH+DROP"
+        },
+        "case": "high-and-loss",
+        "expected": "OFFSET_HIGH+DROP",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "OFFSET_HIGH+DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_HIGH",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "72cab451bbac508c39e6a99802e23905ea7174317aca7834a3eba718c668f279"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_LOW+DROP"
+        },
+        "case": "low-and-loss",
+        "expected": "OFFSET_LOW+DROP",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "OFFSET_LOW+DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_LOW",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "2cbac932a4a3ca27ad1f255b4ff7fbaf5c37e96429defb9052ed5e96dab4bb6f"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_UP+ALTERNATING"
+        },
+        "case": "rise-and-reversal",
+        "expected": "RAMP_UP+ALTERNATING",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "RAMP_UP+ALTERNATING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_UP",
+          "supply": "ALTERNATING",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "577e97bcdb7076d1742c81df504aa396c0620c5a591f0cd4161d50b19d4aaf6c"
+      },
+      {
+        "adaptive": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_HIGH",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH"
+        },
+        "case": "load",
+        "expected": "LOAD_HIGH",
+        "fixed": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_HIGH",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "6f23dfd3f801491a1761805c7dd0064e74db01edfacf0372768b55cef56193f9"
+      },
+      {
+        "adaptive": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_LOW",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "LOAD_LOW"
+        },
+        "case": "load-reduction",
+        "expected": "LOAD_LOW",
+        "fixed": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_LOW",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "LOAD_LOW"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_LOW",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "7649132a0bc0b2a870a77efb4851875ade000787170b8307d0cd3cb96c70025d"
+      },
+      {
+        "adaptive": {
+          "audited": "0011",
+          "automatic": [
+            "supply"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "meter",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "case": "tracking-slow",
+        "expected": "LOAD_HIGH+TRACKING",
+        "fixed": {
+          "audited": "0011",
+          "automatic": [
+            "meter"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "supply",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "TRACKING"
+        },
+        "seed": 7879,
+        "windowSha256": "e021aece56eea0be4989a86d4ccfd4cc005dafbd9f656e3f99132fce40def4d0"
+      },
+      {
+        "adaptive": {
+          "audited": "0011",
+          "automatic": [
+            "supply"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "meter",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "case": "tracking-stuck",
+        "expected": "LOAD_HIGH+TRACKING",
+        "fixed": {
+          "audited": "0011",
+          "automatic": [
+            "meter"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "supply",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "TRACKING"
+        },
+        "seed": 7879,
+        "windowSha256": "23d303ea72f13e2f46fef1e37d91c5ede540496be5bff7e05745a6d7afaffba5"
+      },
+      {
+        "adaptive": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply",
+            "load",
+            "valve"
+          ],
+          "temporal": null
+        },
+        "case": "unlisted-pair",
+        "expected": null,
+        "fixed": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 7879,
+        "windowSha256": "e6a71ffdbfaddaa848dd9288f7cf1fe6a46fee162c46d1060787279fccb4c3d2"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "short-offset",
+        "expected": null,
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "UNKNOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "4ffc657ba842dbfed6aeda17e8017716a9f55eac9fe9dc38bef2d1d9b1d912c0"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "sign-switch",
+        "expected": null,
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "UNKNOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "45929ce1e1b982100a9048c36c03242bf3a833bb56de3636dc906d24098f1b75"
+      },
+      {
+        "adaptive": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply",
+            "load",
+            "valve"
+          ],
+          "temporal": null
+        },
+        "case": "missing",
+        "expected": null,
+        "fixed": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 7879,
+        "windowSha256": "024b672dddfde3837d99500740b8157f10abb43e823ec81566b46394a9f9bf79"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-steady",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "1da780e8a9f357c96646f537a1f4e2673d008348dca44473e820005cb709d870"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-setpoint-up",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "c54963fec24efbc50729be7cd5e722280454f51b10b0f3c35179074b3cf3eade"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-setpoint-down",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 7879,
+        "windowSha256": "646309a91cc878134cc214e3c1a541ec7a074589689281d75b791e8c4fa5c9e6"
+      },
+      {
+        "adaptive": {
+          "audited": "000?",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "load",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "valve-lag-unexcited",
+        "expected": null,
+        "fixed": {
+          "audited": "000?",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "---?",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "UNKNOWN"
+        },
+        "seed": 7879,
+        "windowSha256": "5efe14874431c32a4551ba5cde8f3a8c0db7356ad2f81278cb47b0f11edf3526"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_HIGH"
+        },
+        "case": "high",
+        "expected": "OFFSET_HIGH",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "OFFSET_HIGH"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_HIGH",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "936e37a3a4a95042c2b277c7e44fcf6b9debb8dff5e2fc8f917d72c825292bdc"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_LOW"
+        },
+        "case": "low",
+        "expected": "OFFSET_LOW",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "OFFSET_LOW"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_LOW",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "1f2fec79c4e17e0cb7614f5d3f6fcbc39368f2f4b65068892ccd46a9624457a0"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_UP"
+        },
+        "case": "rising",
+        "expected": "RAMP_UP",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "RAMP_UP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_UP",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "7c05ea3bed2687662fd43de58d3240c2f5f68135c06be7e0d58ca6062f385bc8"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_DOWN"
+        },
+        "case": "falling",
+        "expected": "RAMP_DOWN",
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": "RAMP_DOWN"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_DOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "b3053d4bfa10be2e6104470bcfa059043665d8557bef055985dbaca00b283044"
+      },
+      {
+        "adaptive": {
+          "audited": "1???",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "weak-rising",
+        "expected": "RAMP_UP",
+        "fixed": {
+          "audited": "1???",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 9311,
+        "windowSha256": "fb83d4ddd99998d4bbd5959053fac7a47d4e788effee635e6720b5158156bfe7"
+      },
+      {
+        "adaptive": {
+          "audited": "1???",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "weak-falling",
+        "expected": "RAMP_DOWN",
+        "fixed": {
+          "audited": "1???",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 9311,
+        "windowSha256": "e640ab7a94f878a9f13c0b13d5b55de3497622ead98464bb9fe891d55304016d"
+      },
+      {
+        "adaptive": {
+          "audited": "0100",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": "DROP",
+          "opened": [
+            "meter",
+            "valve",
+            "supply"
+          ],
+          "temporal": "DROP"
+        },
+        "case": "drop",
+        "expected": "DROP",
+        "fixed": {
+          "audited": "0100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": "DROP",
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "a6b514ddb4029f82559b57952d19fdbef045849763209391edbe4a5e99068561"
+      },
+      {
+        "adaptive": {
+          "audited": "0100",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": "ALTERNATING",
+          "opened": [
+            "meter",
+            "valve",
+            "supply"
+          ],
+          "temporal": "ALTERNATING"
+        },
+        "case": "reversal",
+        "expected": "ALTERNATING",
+        "fixed": {
+          "audited": "0100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": "ALTERNATING",
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "ALTERNATING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ALTERNATING",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "8307ceeb2231ae12b29c5fa3b8323f0e04ee467a5f7109107a826794aae41738"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_HIGH+DROP"
+        },
+        "case": "high-and-loss",
+        "expected": "OFFSET_HIGH+DROP",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "OFFSET_HIGH+DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_HIGH",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "3945cce18e4a6b554d48d97849c8525a800b3a861241ad67f295f8cf84206bd2"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "OFFSET_LOW+DROP"
+        },
+        "case": "low-and-loss",
+        "expected": "OFFSET_LOW+DROP",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "OFFSET_LOW+DROP"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "OFFSET_LOW",
+          "supply": "DROP",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "26a38c8a0c7258b0c31a693f5a3abed7a72883c0e4decf782f0c3e68b2023363"
+      },
+      {
+        "adaptive": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": "RAMP_UP+ALTERNATING"
+        },
+        "case": "rise-and-reversal",
+        "expected": "RAMP_UP+ALTERNATING",
+        "fixed": {
+          "audited": "1100",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter"
+          ],
+          "temporal": "RAMP_UP+ALTERNATING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "RAMP_UP",
+          "supply": "ALTERNATING",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "1a1849fb1b8b2c37e816148ab237bb6f187055c9dffe3c483a02483cb7febafb"
+      },
+      {
+        "adaptive": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_HIGH",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH"
+        },
+        "case": "load",
+        "expected": "LOAD_HIGH",
+        "fixed": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_HIGH",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "d2e4ab8c9ab16f78ce8daab1bc8b94fa097a99d42b29d8ab2fc6282b0c31885c"
+      },
+      {
+        "adaptive": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_LOW",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "LOAD_LOW"
+        },
+        "case": "load-reduction",
+        "expected": "LOAD_LOW",
+        "fixed": {
+          "audited": "0010",
+          "automatic": [],
+          "binary": null,
+          "direction": "LOAD_LOW",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "LOAD_LOW"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_LOW",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "3c48b7f81997e8066bfb8428620638625a2c3f8db34210032f869f72f9e6e547"
+      },
+      {
+        "adaptive": {
+          "audited": "0011",
+          "automatic": [
+            "supply"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "meter",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "case": "tracking-slow",
+        "expected": "LOAD_HIGH+TRACKING",
+        "fixed": {
+          "audited": "0011",
+          "automatic": [
+            "meter"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "supply",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "TRACKING"
+        },
+        "seed": 9311,
+        "windowSha256": "60a0114ceb22db69600a3e9b46b373a7b9d7f91f3eb6c240dec5b638e5389c07"
+      },
+      {
+        "adaptive": {
+          "audited": "0011",
+          "automatic": [
+            "supply"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "meter",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "case": "tracking-stuck",
+        "expected": "LOAD_HIGH+TRACKING",
+        "fixed": {
+          "audited": "0011",
+          "automatic": [
+            "meter"
+          ],
+          "binary": null,
+          "direction": "LOAD_HIGH+TRACKING",
+          "opened": [
+            "supply",
+            "valve",
+            "load"
+          ],
+          "temporal": "LOAD_HIGH+TRACKING"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "LOAD_HIGH",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "TRACKING"
+        },
+        "seed": 9311,
+        "windowSha256": "0b1ad2c2d9d61384671aecc1596c45f883bad121b97c31d11ba726e024cbcef2"
+      },
+      {
+        "adaptive": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply",
+            "load",
+            "valve"
+          ],
+          "temporal": null
+        },
+        "case": "unlisted-pair",
+        "expected": null,
+        "fixed": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 9311,
+        "windowSha256": "71150ba4cf563eaf3c085ba786e292b2de9d0550a73b2d12395bb1549ee53880"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "short-offset",
+        "expected": null,
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "UNKNOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "0580f1f3096f327eb4199eee242e500d2ba4fd4f74d79753726b7c6069fa9ed6"
+      },
+      {
+        "adaptive": {
+          "audited": "1000",
+          "automatic": [
+            "load",
+            "valve"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "sign-switch",
+        "expected": null,
+        "fixed": {
+          "audited": "1000",
+          "automatic": [
+            "load"
+          ],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "UNKNOWN",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "5d36967d854c8e0bfed4cfca28e81fc0554afb6b373b25aed3d8bfd93fb2ba5f"
+      },
+      {
+        "adaptive": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "supply",
+            "load",
+            "valve"
+          ],
+          "temporal": null
+        },
+        "case": "missing",
+        "expected": null,
+        "fixed": {
+          "audited": "????",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "UNKNOWN",
+          "meter": "UNKNOWN",
+          "supply": "UNKNOWN",
+          "valve": "UNKNOWN"
+        },
+        "seed": 9311,
+        "windowSha256": "8e52164b0ccbe80cb1c73b35d0693b13bf4e431b3e622fe9cc74c843ea47523c"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-steady",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "e59a39dab3e7d5bf06692203a7803ae404b113020c18c0057568c1c1ffe911f1"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-setpoint-up",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "14b3e0edad64031988709d142ac68864d676a9320ae503ecf6ac0c8b64e65b7e"
+      },
+      {
+        "adaptive": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "meter",
+            "valve",
+            "supply",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "case": "normal-setpoint-down",
+        "expected": "NONE",
+        "fixed": {
+          "audited": "0000",
+          "automatic": [],
+          "binary": "NONE",
+          "direction": "NONE",
+          "opened": [
+            "supply",
+            "valve",
+            "meter",
+            "load"
+          ],
+          "temporal": "NONE"
+        },
+        "initialKey": "----",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "ABSENT"
+        },
+        "seed": 9311,
+        "windowSha256": "36bc87c8aafdfdc6cb5091efc572d87b913b676816035d793eeb9cb244b964b1"
+      },
+      {
+        "adaptive": {
+          "audited": "000?",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "meter",
+            "load",
+            "supply"
+          ],
+          "temporal": null
+        },
+        "case": "valve-lag-unexcited",
+        "expected": null,
+        "fixed": {
+          "audited": "000?",
+          "automatic": [],
+          "binary": null,
+          "direction": null,
+          "opened": [
+            "supply",
+            "meter",
+            "load"
+          ],
+          "temporal": null
+        },
+        "initialKey": "---?",
+        "responses": {
+          "load": "ABSENT",
+          "meter": "ABSENT",
+          "supply": "ABSENT",
+          "valve": "UNKNOWN"
+        },
+        "seed": 9311,
+        "windowSha256": "bf2945640bc3181dcee8bb95ed838ad5447f98a5d674c32d7efb41dac9ece20f"
+      }
+    ],
+    "controls": {
+      "binaryAccepted": 0,
+      "directionAccepted": 0,
+      "distinctWindows": 19,
+      "temporalAccepted": 0,
+      "total": 20
+    },
+    "direction": {
+      "automatic": 88,
+      "correct": 36,
+      "medianChecks": 4.0,
+      "opened": 200,
+      "unresolved": 36,
+      "wrong": 0
+    },
+    "fixed": {
+      "binary": {
+        "automatic": 72,
+        "correct": 12,
+        "medianChecks": 4.0,
+        "opened": 216,
+        "unresolved": 60,
+        "wrong": 0
+      },
+      "direction": {
+        "automatic": 72,
+        "correct": 36,
+        "medianChecks": 4.0,
+        "opened": 216,
+        "unresolved": 36,
+        "wrong": 0
+      },
+      "temporal": {
+        "automatic": 72,
+        "correct": 64,
+        "medianChecks": 4.0,
+        "opened": 216,
+        "unresolved": 8,
+        "wrong": 0
+      }
+    },
+    "temporal": {
+      "automatic": 88,
+      "correct": 64,
+      "medianChecks": 4.0,
+      "opened": 200,
+      "unresolved": 8,
+      "wrong": 0
+    },
+    "total": 72
+  }
+}
