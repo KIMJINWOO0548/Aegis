@@ -6,7 +6,9 @@ import report from '../../docs/evidence/equipment-ai-v4-residuals.json';
 describe('offline equipment diagnosis', () => {
   it('opens with a labeled synthetic composite event and separate onset times', () => {
     const html = renderToStaticMarkup(<DiagnosisLab/>);
-    expect(html).toContain('합성 시험');
+    expect(html).toContain('장비 진단 실험실</h2>');
+    expect(html).toContain('유량·압력 합성 시험');
+    expect(html).toContain('읽기 전용 재생');
     expect(html).toContain('SHADOW');
     expect(html).toContain('시험 시나리오');
     expect(html).toContain('83 ms');

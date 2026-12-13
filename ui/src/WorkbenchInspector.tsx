@@ -166,7 +166,7 @@ function EquipmentDiagnosisPanel({diagnosis, advisory}: {diagnosis:EquipmentDiag
   return <section className="wb-flow-advisory wb-equipment-diagnosis" aria-labelledby="wb-equipment-diagnosis-heading"
     lang="ko" data-state={diagnosis.state}>
     <header className="wb-flow-heading">
-      <h3 id="wb-equipment-diagnosis-heading">설비 원인 진단</h3>
+      <h3 id="wb-equipment-diagnosis-heading">장비 이상 진단</h3>
       <span className="wb-flow-calculation">SHADOW · 읽기 전용</span>
     </header>
     <p className="wb-flow-context">

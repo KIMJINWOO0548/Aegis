@@ -132,8 +132,8 @@ function DiagnosisLab() {
   const totals = report.summary;
   return <section className="diagnosis-lab" lang="ko" aria-label="장비 진단 실험실">
     <div className="dl-head">
-      <div><h2><FlaskConical size={19} aria-hidden="true"/>유량 루프 진단</h2>
-        <span>합성 시험 · SHADOW · 실시간 장비와 분리된 읽기 전용 기록</span></div>
+      <div><h2><FlaskConical size={19} aria-hidden="true"/>장비 진단 실험실</h2>
+        <span>유량·압력 합성 시험 · SHADOW · 읽기 전용 재생</span></div>
       <div className="dl-switch">
         <button type="button" aria-pressed={view==='runs'} onClick={()=>setView('runs')}>사건 분석</button>
         <button type="button" aria-pressed={view==='checks'} onClick={()=>setView('checks')}>점검 순서</button>

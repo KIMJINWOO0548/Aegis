@@ -1,16 +1,30 @@
 # Aegis Insight
 
-**Windows에서 장비 신호의 수신·품질·추세를 보고, 이상이 발생한 시점의 원본까지 확인하는 읽기 전용 계측 작업대입니다.** 여러 모듈의 상태를 한 화면에 모아 보고, 다른 업무 중에는 필요한 신호만 오버레이에 고정할 수 있습니다.
+**Aegis Insight는 여러 장비 모듈의 신호를 기록하고, 이상 징후를 로컬 AI의 예측 및 원본 데이터와 대조하는 읽기 전용 작업대입니다.** 운영자는 같은 시점의 신호를 비교하고, 판단을 보류한 이유와 추가로 확인할 근거를 살펴볼 수 있습니다.
 
 수집·기록·재생은 장비와 모듈별로 분리합니다. 진단은 각 장비에서 확인할 수 있는 신호와 단위, 운전 조건에 맞는 프로필을 사용합니다. 첫 예제는 가상의 유량·압력 루프입니다. [합성 모듈 설정](config/modules.example.json)과 [진단 프로필 설계](docs/EQUIPMENT_AI_V4_DESIGN.md#장비별로-먼저-만드는-명세)에서 공통 기능과 개별 검증 범위를 확인할 수 있습니다.
 
-[Windows x64 다운로드](https://github.com/KIMJINWOO0548/Aegis/releases/latest) · [실행 안내](scripts/windows_release/README.ko.md) · [시연 흐름과 검증 범위](docs/PORTFOLIO_WINDOWS.md)
+[Stageshow 데모 다운로드](https://github.com/KIMJINWOO0548/Aegis/raw/refs/heads/main/docs/demo/aegis-insight-demo.html) · [브라우저 데모 안내](docs/demo/README.md) · [최신 소스 실행](START_HERE.md) · [Windows x64 릴리스](https://github.com/KIMJINWOO0548/Aegis/releases/latest)
 
-[브라우저 데모 열기](docs/demo/README.md) · [데모 HTML 파일](docs/demo/aegis-insight-demo.html)
+[![합성 모듈 두 개를 비교한 뒤 T599의 진단 근거 네 가지와 원본 바이트, 직전 패킷 해시를 확인하는 시연](docs/demo/aegis-insight-demo.gif)](docs/demo/README.md)
 
-[![Aegis Insight 데모 결과. 이상 패킷 04218을 선택하고 이전 해시가 일치하는 것을 확인한다.](docs/demo/aegis-insight-preview.png)](docs/demo/README.md)
+GIF는 브라우저 데모의 여섯 장면을 요약합니다. [정지 화면](docs/demo/aegis-insight-preview.png)으로 보거나 [HTML 파일](docs/demo/aegis-insight-demo.html)을 내려받아 원하는 단계에서 멈춰 보세요. 실장비 연결 없이 미리 계산한 합성 기록을 재생합니다.
 
-공급 압력 이상을 합성 데이터로 재현하고 HEX 바이트와 해시 체인을 확인합니다. 다운로드한 HTML은 브라우저에서 바로 열 수 있습니다. [Windows 작업대 원본 캡처](docs/images/windows-workbench/aegis-main.png) · [동반 모드](docs/WINDOWS_COMPANION.md)
+## 장비 진단 실험실
+
+**현재 어떤 신호가 달라졌는지**와 **5초 뒤 유량 위험 점수가 얼마인지**를 구분합니다. 예를 들어 합성 기록 03의 마지막 틱에서 예측 점수는 `0.063`입니다. 같은 기록에서 주 유량계는 기준계보다 낮았고 공급압도 예상보다 낮았습니다. 낮은 예측 점수만 보고 현재의 이탈을 무시하지 않습니다.
+
+![실제 Diagnosis Lab에서 유량계·공급압·하류 부하·밸브 응답을 대조한 점검 결과](docs/demo/diagnosis-lab-review.png)
+
+`main`의 **Diagnosis Lab → 점검 순서**에서 기록 03과 시드 1701을 열어 보세요. 두 신호만 검토하면 세부 판단을 보류합니다. 네 가지 근거를 모두 확인하면 관측한 현상과 일치하는 후보를 표시합니다. 물리적 고장 원인은 추가 확인이 필요합니다.
+
+- [실제 작업대의 사건 분석](docs/demo/diagnosis-lab.png) · [모바일 판단 보류 화면](docs/demo/diagnosis-lab-mobile.png) · [점검 재현 방법](docs/DEMO_GUIDE.md)
+- [로컬 예측 모델](docs/LOCAL_FLOW_AI_V2_DESIGN.md)과 [관측 근거 비교](docs/EQUIPMENT_AI_V4_FLOW_PROFILES.md)는 `SHADOW`로 유지합니다. 장비 명령을 내리거나 기존 경보를 변경하지 않습니다.
+- [합성 재생 72건](docs/EQUIPMENT_AI_V4_FLOW_PROFILES.md#같은-기록과-후보로-비교)에서 시계열 현상이 64건 일치했고 약한 변화 8건은 보류했습니다. 현장 정확도와 [60 Hz 입력에서의 브라우저 60 FPS](docs/EQUIPMENT_AI_V4_FLOW_PROFILES.md#실시간-화면의-프레임과-송신-주기)는 검증이 남아 있습니다.
+
+## Windows 작업대
+
+[Windows 작업대 원본 캡처](docs/images/windows-workbench/aegis-main.png) · [동반 모드](docs/WINDOWS_COMPANION.md) · [릴리스 시연 범위](docs/PORTFOLIO_WINDOWS.md). 아래 화면은 이전 Windows 배포 후보에서 촬영했습니다. 릴리스와 최신 소스는 제공 기능이 다를 수 있습니다.
 
 ### 읽기 전용 오버레이
 
@@ -22,7 +36,7 @@
 
 - **수집 상태 확인.** 모듈별로 실제 값 0, 누락, 오래된 값, 다시 불러온 이력을 구분합니다. 선택 태그의 시각과 추세를 확인하고 원본 이력을 엽니다.
 - **사건 조사.** 경고의 근거 신호를 확인하고 운영자 확인을 남깁니다. 앱을 다시 열어 같은 사건과 이전 세션의 원본을 찾아볼 수 있습니다.
-- **이력 분석과 진단.** 합성 보관 기록에서 유량 예측 방식의 오차를 비교하고, 상태와 건수만 담은 진단 JSON을 로컬에 저장합니다. 현장 고장 탐지와 학습 모델의 실시간 적용은 별도로 검증할 범위입니다.
+- **이력 분석과 진단.** 합성 보관 기록에서 유량 예측 방식의 오차를 비교하고, 상태와 건수만 담은 진단 JSON을 로컬에 저장합니다.
 
 ## 실행과 검증
 
