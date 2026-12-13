@@ -1,12 +1,12 @@
 # Durable replay ingestion — first scalable slice
 
-The user requires large equipment with independently running CMC/PMC/scheduler modules, near-real-time acquisition and preservation of brief changes for analysis. Counts and rates are private. Use synthetic loads; do not infer customer capacity or request production details.
+Acquire independent module streams and preserve brief changes for replay. Use synthetic sources with explicit sample rates and tag counts. Report only the capacity measured in the test.
 
 ## Decision and limits
 
-Keep independent source processes and the existing authenticated snapshot protocol unchanged. Add an opt-in replay transport and a local raw archive, using the installed Python standard library. This is the first reliable ingestion slice, not a complete CMP signal/event model or a hard real-time system.
+Keep independent source processes and the existing authenticated snapshot protocol unchanged. Add an opt-in replay transport and a local raw archive, using the installed Python standard library. This phase covers numeric ingestion. Event models and hard real-time guarantees remain out of scope.
 
-Logical source IDs may identify modules such as CMP-01.CMC-01 and CMP-01.PMC-01. Optional equipmentId/moduleId configuration records the hierarchy separately. Each source has its own cursor, poll loop and failure state. Opt-in isolated execution gives each source a Python process owning its collector, archive and development advisory. The integration API keeps only bounded latest summaries and warnings; raw batches do not cross its IPC boundary. Existing single-process execution remains for comparison and compatibility.
+Logical source IDs may identify modules such as RIG-01.CTL-01 and RIG-01.MOD-01. Optional equipmentId/moduleId configuration records the hierarchy separately. Each source has its own cursor, poll loop and failure state. Opt-in isolated execution gives each source a Python process owning its collector, archive and development advisory. The integration API keeps only bounded latest summaries and warnings; raw batches do not cross its IPC boundary. Existing single-process execution remains for comparison and compatibility.
 
 ## Replay wire boundary
 
@@ -30,7 +30,7 @@ Only advance the cursor and publish/analyze after the archive commit succeeds. O
 
 ## Projection and freshness
 
-Raw sampling and UI/advisory rates are separate. Archive every available source sequence; WPF reads the latest flow projection. Evaluate the existing flow profile at1Hz while inspecting quality/range failures on all replay samples. Raw-only modules disable this profile. The fixed8-signal profile remains a legacy development profile; protocol1.1 accepts hundreds of numeric CMP tags without expanding its enums. Text/state/scheduler events and a semantic tag registry remain a separate versioned schema rather than pretending they are flow signals.
+Raw sampling and UI/advisory rates are separate. Archive every available source sequence; WPF reads the latest flow projection. Evaluate the existing flow profile at1Hz while inspecting quality/range failures on all replay samples. Raw-only modules disable this profile. The fixed8-signal profile remains a legacy development profile; protocol1.1 accepts hundreds of numeric tags without expanding its enums. Text/state/scheduler events and a semantic tag registry remain a separate versioned schema rather than pretending they are flow signals.
 
 Replay frames may be older than the latest-only6second bound, but never future-dated beyond the existing5second tolerance. Validate sequence ordering, device/run identity and bounded envelope before any commit. Only a recent observed timestamp can produce CONNECTED/GOOD; receipt of an old replay page is not fresh data. Missing/invalid input resets advisory warmup; recovery must use valid fresh input. Replay archive preserves invalid physical values with source quality; diagnostics may classify them BAD without rewriting the raw evidence.
 

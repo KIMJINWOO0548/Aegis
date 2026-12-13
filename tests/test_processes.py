@@ -26,7 +26,7 @@ from scripts.benchmark_emulators import running_stack, wait_until
 TOKEN = "module-worker-test-" + "x" * 32
 
 
-def source(device="CMP-01.PMC-01", port=19101):
+def source(device="RIG-01.MOD-01", port=19101):
     return SourceConfig(deviceId=device, baseUrl=f"http://127.0.0.1:{port}")
 
 
@@ -243,7 +243,7 @@ def test_recent_observations_from_an_expired_worker_summary_are_stale(tmp_path):
 
 
 def test_archive_failure_frame_never_refreshes_a_worker_or_changes_another_module(tmp_path):
-    collector = ProcessCollector([source(), source("CMP-01.CMC-01", 19102)], tmp_path)
+    collector = ProcessCollector([source(), source("RIG-01.CTL-01", 19102)], tmp_path)
     first, second = collector._workers
     first.process = SimpleNamespace(pid=123, poll=lambda: None,
         stdout=io.BytesIO(archive_identity_failure_frame(first.source.deviceId)))
@@ -312,7 +312,7 @@ def test_real_workers_restart_independently_and_stop_on_parent_pipe_eof(tmp_path
     monkeypatch.setenv("AEGIS_EMULATOR_TOKEN", TOKEN)
 
     async def check():
-        collector = ProcessCollector([source(), source("CMP-01.CMC-01", 19102)], tmp_path)
+        collector = ProcessCollector([source(), source("RIG-01.CTL-01", 19102)], tmp_path)
         await collector.start()
         try:
             deadline = time.monotonic() + 15

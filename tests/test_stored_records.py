@@ -26,7 +26,7 @@ def raw(path, *, gap=False):
     async def write():
         s=RawArchive(path); await s.start()
         await s.append([snapshot(0),snapshot(1,value=None,quality='MISSING')],AT,
-                       equipment_id='CMP-01',module_id='PMC-01')
+                       equipment_id='RIG-01',module_id='MOD-01')
         if gap:await s.append([snapshot(4)],AT,gap=(2,3))
         await s.close()
     asyncio.run(write())
@@ -75,7 +75,7 @@ def test_dual_projection_preserves_null_originals_receipt_and_namespaced_evidenc
     assert legacy['provenance']['declaredOrigin']=='SYNTHETIC'
     assert legacy['provenance']['acquisitionMethod']=='NOT_RECORDED'
     assert legacy['provenance']['sourceAccessMode']=='NOT_RECORDED'
-    assert legacy['hierarchy']['equipmentId']=='CMP-01'
+    assert legacy['hierarchy']['equipmentId']=='RIG-01'
     assert r['sources'][0]['gapEvidence']['count']==1
     assert r['sources'][1]['gapEvidence']['count'] is None
     assert [s['path'].read_bytes() for s in ss]==before
@@ -102,11 +102,11 @@ def test_window_uses_receipt_utc_half_open_and_not_original_time(tmp_path):
 def test_namespaces_do_not_collapse_equal_physical_looking_samples(tmp_path):
     ss=sources(tmp_path,both=False)
     f=json.loads((ROOT/'examples/adapter-input.synthetic.json').read_bytes())
-    rec=f['pages'][0]['response']['records'][0];rec['deviceId']='CMP-01.PMC-01'
+    rec=f['pages'][0]['response']['records'][0];rec['deviceId']='RIG-01.MOD-01'
     rec['sourceMetadata']=dict(observedAtUtc=snapshot(0)['observedAtUtc'],timestampStatus='PROVIDED',
         sequence=0,sequenceStatus='PROVIDED',runId=RUN,runIdStatus='PROVIDED')
     rec['signals']=snapshot(0)['signals'];p=tmp_path/'other.db';adapter(p,both=False,fixture=f)
-    ss[1]['path']=p;r=query(ss,device_id='CMP-01.PMC-01')
+    ss[1]['path']=p;r=query(ss,device_id='RIG-01.MOD-01')
     assert len(r['records'])==3 and len({json.dumps(x['identity'],sort_keys=True) for x in r['records']})==3
 
 

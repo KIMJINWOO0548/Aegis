@@ -2,6 +2,8 @@
 
 **Windows에서 장비 신호의 수신·품질·추세를 보고, 이상이 발생한 시점의 원본까지 확인하는 읽기 전용 계측 작업대입니다.** 여러 모듈의 상태를 한 화면에 모아 보고, 다른 업무 중에는 필요한 신호만 오버레이에 고정할 수 있습니다.
 
+수집·기록·재생은 장비와 모듈별로 분리합니다. 진단은 각 장비에서 확인할 수 있는 신호와 단위, 운전 조건에 맞는 프로필을 사용합니다. 첫 예제는 가상의 유량·압력 루프입니다. [합성 모듈 설정](config/modules.example.json)과 [진단 프로필 설계](docs/EQUIPMENT_AI_V4_DESIGN.md#장비별로-먼저-만드는-명세)에서 공통 기능과 개별 검증 범위를 확인할 수 있습니다.
+
 [Windows x64 다운로드](https://github.com/KIMJINWOO0548/Aegis/releases/latest) · [실행 안내](scripts/windows_release/README.ko.md) · [시연 흐름과 검증 범위](docs/PORTFOLIO_WINDOWS.md)
 
 [브라우저 데모 열기](docs/demo/README.md) · [데모 HTML 파일](docs/demo/aegis-insight-demo.html)

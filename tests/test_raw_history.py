@@ -16,7 +16,7 @@ from aegis.archive import RawArchive
 AT = datetime(2026, 11, 9, 12, tzinfo=timezone.utc)
 RUN = "11111111-1111-4111-8111-111111111111"
 OTHER_RUN = "22222222-2222-4222-8222-222222222222"
-DEVICE = "CMP-01.PMC-01"
+DEVICE = "RIG-01.MOD-01"
 
 
 def sample(sequence=0, *, at=None, run=RUN, device=DEVICE, signals=None):

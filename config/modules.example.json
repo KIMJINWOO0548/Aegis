@@ -1,0 +1,7 @@
+{
+  "sources": [
+    {"deviceId": "RIG-01.CTL-01", "equipmentId": "RIG-01", "moduleId": "CTL-01", "baseUrl": "http://127.0.0.1:8771", "transport": "replay", "pollIntervalMs": 100, "analysisProfile": "raw"},
+    {"deviceId": "RIG-01.MOD-01", "equipmentId": "RIG-01", "moduleId": "MOD-01", "baseUrl": "http://127.0.0.1:8772", "transport": "replay", "pollIntervalMs": 100, "analysisProfile": "flow"},
+    {"deviceId": "RIG-01.SCHEDULER", "equipmentId": "RIG-01", "moduleId": "SCHEDULER", "baseUrl": "http://127.0.0.1:8773", "transport": "replay", "pollIntervalMs": 100, "analysisProfile": "raw"}
+  ]
+}

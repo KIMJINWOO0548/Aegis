@@ -5,7 +5,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x00000287ABE46450&g
         monkeypatch.setenv("AEGIS_EMULATOR_TOKEN", TOKEN)
     
         async def check():
-            collector = ProcessCollector([source(), source("CMP-01.CMC-01", 19102)], tmp_path)
+            collector = ProcessCollector([source(), source("RIG-01.CTL-01", 19102)], tmp_path)
             await collector.start()
             try:
                 deadline = time.monotonic() + 15
@@ -43,7 +43,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
     async def check():
-        collector = ProcessCollector([source(), source("CMP-01.CMC-01", 19102)], tmp_path)
+        collector = ProcessCollector([source(), source("RIG-01.CTL-01", 19102)], tmp_path)
         await collector.start()
         try:
             deadline = time.monotonic() + 15
@@ -71,7 +71,7 @@ fault = 'future'
             now = datetime.now(timezone.utc)
             run = str(uuid4())
             samples = [frame(run, 0, now - timedelta(milliseconds=10)), frame(run, 1, now)]
-            payload = {"streamVersion": "1.0", "deviceId": "CMP-01.PMC-01", "runId": run,
+            payload = {"streamVersion": "1.0", "deviceId": "RIG-01.MOD-01", "runId": run,
                        "oldestSequence": 0, "latestSequence": 1, "snapshots": samples}
             if fault == "future":
                 samples[1]["observedAtUtc"] = (now + timedelta(seconds=6)).isoformat()
@@ -87,12 +87,12 @@ fault = 'future'
             await archive.start()
             try:
                 async with httpx.AsyncClient(transport=httpx.MockTransport(lambda _: httpx.Response(200, json=payload))) as client:
-                    collector = Collector([SourceConfig(deviceId="CMP-01.PMC-01", baseUrl="http://127.0.0.1:9101", transport="replay")],
+                    collector = Collector([SourceConfig(deviceId="RIG-01.MOD-01", baseUrl="http://127.0.0.1:9101", transport="replay")],
                         {"AEGIS_EMULATOR_TOKEN": TOKEN}, archive=archive, client=client, utc_now=lambda: now)
                     await collector.poll_once(0)
                     assert collector.connections()[0]["state"] == "REJECTED"
-                    assert await archive.cursor("CMP-01.PMC-01") is None
-                    assert collector.observations("CMP-01.PMC-01") == []
+                    assert await archive.cursor("RIG-01.MOD-01") is None
+                    assert collector.observations("RIG-01.MOD-01") == []
                     with sqlite3.connect(tmp_path / "invalid.sqlite3") as db:
                         assert db.execute("SELECT count(*) FROM raw_batches").fetchone()[0] == 0
             finally:

@@ -53,7 +53,7 @@ def test_selected_run_evidence_is_scoped_to_the_store_and_not_the_receipt_window
     from aegis.archive import RawArchive
     from uuid import uuid4
 
-    device = 'CMP-01.PMC-01'
+    device = 'RIG-01.MOD-01'
     path = tmp_path / 'raw.sqlite'
     other = tmp_path / 'other.sqlite'
     next_run = str(uuid4())

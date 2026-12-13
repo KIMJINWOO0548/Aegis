@@ -30,6 +30,6 @@ New coverage includes strict paging and empty caught-up pages; same-run and abse
 
 Rebuilt wheel: `aegis_equipment_emulator-0.1.0-py3-none-any.whl`, **6,517 bytes**, SHA-256 `68ff71679c4e804487ad335e6c4d47f53d3babc713692fd18df9a1cc834a7c5a`. An isolated-mode interpreter loaded the extracted wheel outside the checkout, generated an eight-signal legacy snapshot and a 512-signal replay frame successfully.
 
-Limits: this is deterministic synthetic replay, not a physical device buffer. The source replay window is lost on process restart and expires after 4096 sample intervals; permanent raw history and committed consumer cursors belong to the consumer archive. No customer data, arbitrary CMP tag registry, scheduler event model, hard real-time guarantee or sustained end-to-end capacity was verified by these standalone tests.
+Limits: this is deterministic synthetic replay, not a physical device buffer. The source replay window is lost on process restart and expires after 4096 sample intervals; permanent raw history and committed consumer cursors belong to the consumer archive. No customer data, device-specific tag registry, scheduler event model, hard real-time guarantee or sustained end-to-end capacity was verified by these standalone tests.
 
 Final standalone recheck, 2026-10-19: the complete `python -m unittest discover -s tests -v` command passed **25 tests in 9.382 seconds**, zero failures/errors. Parent acquisition/process/desktop results are reported separately in `../../docs/DURABLE_INGESTION_REPORT.md`.

@@ -216,13 +216,13 @@ class ReplayTests(EmulatorTest):
     def test_pages_preserve_raw_samples_and_return_strictly_later_sequences(self):
         module = self.module()
         with patch("aegis_emulator.core.time.monotonic", return_value=100.0) as clock:
-            generator = module.SnapshotGenerator("CMP-01.PMC-01", seed=9, interval_ms=10)
+            generator = module.SnapshotGenerator("RIG-01.MOD-01", seed=9, interval_ms=10)
             first = generator.snapshot()
             clock.return_value = 101.0
             page = generator.batch(-1, 50, None)
             self.assertEqual(set(page), {"streamVersion", "deviceId", "runId", "oldestSequence", "latestSequence", "snapshots"})
             self.assertEqual(page["streamVersion"], "1.0")
-            self.assertEqual(page["deviceId"], "CMP-01.PMC-01")
+            self.assertEqual(page["deviceId"], "RIG-01.MOD-01")
             self.assertEqual(page["runId"], first["runId"])
             self.assertEqual((page["oldestSequence"], page["latestSequence"]), (0, 100))
             self.assertEqual([row["sequence"] for row in page["snapshots"]], list(range(50)))
@@ -236,7 +236,7 @@ class ReplayTests(EmulatorTest):
     def test_retention_bounds_and_changed_run_allow_restart_catchup(self):
         module = self.module()
         with patch("aegis_emulator.core.time.monotonic", return_value=0.0) as clock:
-            generator = module.SnapshotGenerator("CMP-01.CMC-01", interval_ms=10)
+            generator = module.SnapshotGenerator("RIG-01.CTL-01", interval_ms=10)
             clock.return_value = 50.0
             page = generator.batch(-1, 256, None)
             self.assertEqual((page["oldestSequence"], page["latestSequence"]), (905, 5000))
@@ -258,7 +258,7 @@ class ReplayTests(EmulatorTest):
     def test_transient_is_preserved_between_slower_latest_reads(self):
         module = self.module()
         with patch("aegis_emulator.core.time.monotonic", return_value=0.0) as clock:
-            generator = module.SnapshotGenerator("CMP-01.PMC-01", interval_ms=10, scenario="TRANSIENT")
+            generator = module.SnapshotGenerator("RIG-01.MOD-01", interval_ms=10, scenario="TRANSIENT")
             self.assertGreater(generator.snapshot()["signals"][1]["value"], 9.0)
             clock.return_value = 2.0
             self.assertGreater(generator.snapshot()["signals"][1]["value"], 9.0)
@@ -273,7 +273,7 @@ class ReplayTests(EmulatorTest):
     def test_hundreds_of_replay_signals_are_byte_bounded_without_losing_sequences(self):
         module = self.module()
         with patch("aegis_emulator.core.time.monotonic", return_value=0.0) as clock:
-            generator = module.SnapshotGenerator("CMP-01.PMC-01", interval_ms=10, signal_count=256)
+            generator = module.SnapshotGenerator("RIG-01.MOD-01", interval_ms=10, signal_count=256)
             clock.return_value = 1.0
             legacy = generator.snapshot()
             self.assertEqual(legacy["protocolVersion"], "1.0")

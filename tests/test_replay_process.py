@@ -20,7 +20,7 @@ def test_hundreds_of_signals_survive_api_restart_and_keep_subsecond_fault(tmp_pa
             return rows if len(rows) == 2 and all(row["state"] in {"CONNECTED", "STALE"} and row["lastSequence"] >= 150 for row in rows) else None
         before = wait_until(caught_up, stack.active_processes, seconds=20)
         metadata = stack.client.get("/v1/ingestion").json()
-        assert all(row["signalCount"] == 256 and row["archiveEnabled"] and row["equipmentId"] == "CMP-DEMO-01" for row in metadata)
+        assert all(row["signalCount"] == 256 and row["archiveEnabled"] and row["equipmentId"] == "RIG-DEMO-01" for row in metadata)
         stack.stop_api()
         time.sleep(.5)
         started = time.perf_counter()

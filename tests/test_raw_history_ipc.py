@@ -87,7 +87,7 @@ def test_raw_history_live_http_reads_real_module_ipc_archives_and_survives_worke
         for original in originals:
             reading = next(item for item in original["signals"] if item["signalKey"] == "actualFlowLpm")
             assert reading == {"signalKey": "actualFlowLpm", "value": None, "unit": "L/min", "quality": "MISSING"}
-        assert all(row[5:7] == ("CMP-DEMO-01", "MODULE-01") for row in stored)
+        assert all(row[5:7] == ("RIG-DEMO-01", "MODULE-01") for row in stored)
         history_url = f"/v1/devices/{target}/raw-history"
         history_query = dict(query, signals="actualFlowLpm,aux0248,not.generated")
         response = stack.client.get(history_url, params=history_query)

@@ -181,7 +181,7 @@ def running_stack(count, *, evaluate=False, scenarios=None, replay=False, signal
             if replay:
                 for index, source in enumerate(sources):
                     source.update(transport="replay", pollIntervalMs=poll_ms,
-                                  equipmentId="CMP-DEMO-01", moduleId=f"MODULE-{index + 1:02d}")
+                                  equipmentId="RIG-DEMO-01", moduleId=f"MODULE-{index + 1:02d}")
             config.write_text(json.dumps({"sources": sources}), encoding="utf-8")
             api_arguments = ["-m", "aegis.api", "--emulators", str(config), "--port", str(ports[-1])]
             stack.archive_path = Path(archive_path).resolve() if archive_path else workspace / "runtime/raw.sqlite3"

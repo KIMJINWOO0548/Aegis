@@ -26,7 +26,7 @@ def seed(path, *, gap=False):
         store = RawArchive(path)
         await store.start()
         await store.append([snapshot(0), snapshot(1, value=None, quality='MISSING')], AT,
-                           equipment_id='CMP-01', module_id='PMC-01')
+                           equipment_id='RIG-01', module_id='MOD-01')
         if gap:
             await store.append([snapshot(4), snapshot(5)], AT, gap=(2, 3))
         await store.close()
@@ -72,7 +72,7 @@ def test_fixed_wal_snapshot_has_same_raw_cursor_gap_cutoff_and_writer_progresses
                             None, None, json.dumps(item)))
         writer.execute('update ingest_cursors set sequence=5')
         writer.execute("insert into ingest_gaps values(?,?,2,3,'REPLAY_OVERFLOW')",
-                       ('CMP-01.PMC-01', RUN))
+                       ('RIG-01.MOD-01', RUN))
         writer.commit()
     copied_steps = []
     def copy(pinned, target, budget):
@@ -134,9 +134,9 @@ def test_sparse_retired_run_and_empty_archive_are_supported(tmp_path):
     "update raw_batches set payload_json='{}'",
     "update raw_batches set received_at_utc='invalid'",
     "update raw_batches set observed_at_utc='invalid'",
-    "insert into ingest_gaps values('CMP-01.PMC-01','missing',2,3,'REPLAY_OVERFLOW')",
-    f"insert into ingest_gaps values('CMP-01.PMC-01','{RUN}',0,0,'REPLAY_OVERFLOW')",
-    f"insert into ingest_gaps values('CMP-01.PMC-01','{RUN}',2,9,'REPLAY_OVERFLOW')",
+    "insert into ingest_gaps values('RIG-01.MOD-01','missing',2,3,'REPLAY_OVERFLOW')",
+    f"insert into ingest_gaps values('RIG-01.MOD-01','{RUN}',0,0,'REPLAY_OVERFLOW')",
+    f"insert into ingest_gaps values('RIG-01.MOD-01','{RUN}',2,9,'REPLAY_OVERFLOW')",
     'pragma user_version=2',
 ])
 def test_inconsistent_archive_is_rejected_without_publication(tmp_path, sql):

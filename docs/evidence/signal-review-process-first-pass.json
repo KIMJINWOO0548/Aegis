@@ -40,7 +40,7 @@
   },
   "ingestion": {
     "deviceId": "EQ-SUPPLY-01",
-    "equipmentId": "CMP-DEMO-01",
+    "equipmentId": "RIG-DEMO-01",
     "moduleId": "MODULE-01",
     "transport": "replay",
     "archiveEnabled": true,

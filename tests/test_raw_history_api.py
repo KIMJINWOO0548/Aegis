@@ -16,8 +16,8 @@ from aegis.processes import ProcessCollector
 
 
 TOKEN = "synthetic-raw-history-api-" + "x" * 32
-DEVICE = "CMP-SYNTHETIC.PMC-01"
-PEER = "CMP-SYNTHETIC.PMC-02"
+DEVICE = "RIG-01.MOD-01"
+PEER = "RIG-01.MOD-02"
 RUN = "11111111-2222-4333-8444-555555555555"
 OTHER_RUN = "99999999-8888-4777-8666-555555555555"
 AT = datetime(2026, 11, 1, tzinfo=timezone.utc)

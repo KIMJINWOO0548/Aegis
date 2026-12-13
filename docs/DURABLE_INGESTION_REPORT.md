@@ -2,17 +2,17 @@
 
 이 보고서는 첫 내구 수집 개발의246개 Python 검증과 당시 부하 기록을 보존한다. 후속 직렬화 개선·반복 측정은 [성능 보고서](PERFORMANCE.md), 새 폴더에서248개를 확인한 결과는 [재현 보고서](REPRODUCIBILITY.md)를 참고한다.
 
-2026-10-18~19. 사용자가 요청한 이상 값 대응, 수백 개 신호, CMC·PMC·스케줄러 단위 분리와 짧은 변화 보존을 위한 로컬 합성 데이터 개발 범위다. 실제 장비 구성·수집 주기는 요청하지 않았으며 고객 자료를 사용하지 않았다.
+2026-10-18~19. 합성 소스별로 수집기를 분리하고 짧은 이상과 신호 품질을 보존하는 실험이다. 예시 식별자는 문서와 보관된 시험 기록에서 공통 모듈 명칭으로 통일했다. 당시 측정값과 성공·실패 결과는 그대로 유지했다.
 
 ## 실행 구조
 
 ```mermaid
 flowchart LR
-  E1[CMC 에뮬 프로세스] --> W1[CMC 수집·기록·분석 프로세스]
-  E2[PMC 에뮬 프로세스] --> W2[PMC 수집·기록·분석 프로세스]
+  E1[모듈 A 에뮬 프로세스] --> W1[모듈 A 수집·기록·분석 프로세스]
+  E2[모듈 B 에뮬 프로세스] --> W2[모듈 B 수집·기록·분석 프로세스]
   E3[스케줄러 숫자 신호 에뮬] --> W3[스케줄러 수집·기록 프로세스]
-  W1 --> D1[(CMC 원시 DB)]
-  W2 --> D2[(PMC 원시 DB)]
+  W1 --> D1[(모듈 A 원시 DB)]
+  W2 --> D2[(모듈 B 원시 DB)]
   W3 --> D3[(스케줄러 원시 DB)]
   W1 -->|최신 요약·경고| A[통합 API·작업 프로세스 감독]
   W2 -->|최신 요약·경고| A
@@ -43,10 +43,10 @@ dotnet build Aegis.slnx --configuration Release
 
 이 명령은 합성 에뮬레이터3개, 독립 작업 프로세스3개, 통합 API와 WPF를 실행한다. 일회용 인증 토큰은 환경변수로 전달하고 출력하지 않는다. 원시 DB 경로는 실행 메시지에 표시하며 데모 종료 후에도 보존한다. `--archive`로 데모 보관 폴더를 지정할 수 있다. 일반 데모 기본값은256개 신호·100ms 표본이며, `--isolate`가 없으면 비교용 단일 수집/API 프로세스를 사용한다.
 
-수동 실행: [CMP 구성 예제](../config/cmp.example.json)의 소스 ID와 각 에뮬레이터의 `--device-id`를 일치시킨다. 에뮬 프로젝트에서 각각 `--signal-count 256 --interval-ms 100`을 사용하고, Aegis 루트에서 아래 명령으로 통합한다. API와 에뮬레이터 토큰 환경변수 설정은 [최초 연결 보고서](EMULATOR_LINK_REPORT.md)를 참고한다.
+수동 실행: [다중 모듈 구성 예제](../config/modules.example.json)의 소스 ID와 각 에뮬레이터의 `--device-id`를 일치시킨다. 에뮬 프로젝트에서 각각 `--signal-count 256 --interval-ms 100`을 사용하고, Aegis 루트에서 아래 명령으로 통합한다. API와 에뮬레이터 토큰 환경변수 설정은 [최초 연결 보고서](EMULATOR_LINK_REPORT.md)를 참고한다.
 
 ```powershell
-.venv/Scripts/python.exe -m aegis.api --emulators config/cmp.example.json --isolate --archive-directory runtime/modules --evaluate
+.venv/Scripts/python.exe -m aegis.api --emulators config/modules.example.json --isolate --archive-directory runtime/modules --evaluate
 ```
 
 `GET /v1/ingestion`에는 모듈 식별자, 신호 수, 저장 완료 순번, 마지막 원시 관측 UTC(`lastObservedAtUtc`), 저장 지연, 데이터 나이, 대기 배치, 작업 PID·재시작 수를 표시한다. 유량 태그가 없는 모듈도 분석기 시작 시각 대신 원시 관측 시각으로 신선도를 판단하며, 지연된 프로세스 메시지 수신이 오래된 원시 자료를 새 자료로 만들지 않는다. 기존 `/connections`, `/observations`, `/health`, `/diagnostics`, `/warnings`는 호환을 유지한다. 새 로컬 에뮬레이터 확장 경로는 기존 thin-demo YAML 자체에 추가하지 않았으며 별도 설계에 명시했다.

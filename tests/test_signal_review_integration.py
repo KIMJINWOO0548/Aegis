@@ -21,7 +21,7 @@ from scripts.benchmark_emulators import ROOT, running_stack, wait_until
 
 
 TOKEN = "signal-review-test-" + "x" * 32
-DEVICE = "CMP-01.PMC-01"
+DEVICE = "RIG-01.MOD-01"
 
 
 def payload(sequence, at, run):

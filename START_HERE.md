@@ -1,6 +1,6 @@
 # Aegis Insight 시작 안내
 
-이 저장소는 CMP 계열 장비 데이터를 다루는 로컬 합성 시뮬레이터 프로토타입입니다. 장비나 고객 자료로 검증된 제품이라고 주장하지 않습니다.
+Aegis는 모듈별 계측 신호를 로컬에서 수집하고 재생하는 읽기 전용 작업대입니다. [합성 모듈 설정](config/modules.example.json)으로 수집 경계를 확인하고, 가상 유량 루프로 진단을 시험합니다. 현장 장비나 고객 자료로 검증한 범위는 없습니다.
 
 최신 화면은 React/TypeScript + ASP.NET Core/SignalR + Windows WebView2입니다. [현재 실행·검증·실패 상태](docs/HYBRID_DASHBOARD.md)를 먼저 확인하세요. 아래 WPF 안내와 과거 증거는 별도로 보존합니다.
 

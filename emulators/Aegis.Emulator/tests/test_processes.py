@@ -100,7 +100,7 @@ class ProcessTests(unittest.TestCase):
 
     def test_cli_replays_hundreds_of_signals_while_legacy_snapshot_stays_unchanged(self):
         port = available_port()
-        _, legacy = self.start("CMP-01.PMC-01", port, 7, scenario="TRANSIENT", signal_count=256)
+        _, legacy = self.start("RIG-01.MOD-01", port, 7, scenario="TRANSIENT", signal_count=256)
         self.assertEqual(legacy["protocolVersion"], "1.0")
         self.assertEqual(len(legacy["signals"]), 8)
         time.sleep(0.6)

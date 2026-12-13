@@ -66,7 +66,7 @@ isolate = True
                 if replay:
                     for index, source in enumerate(sources):
                         source.update(transport="replay", pollIntervalMs=poll_ms,
-                                      equipmentId="CMP-DEMO-01", moduleId=f"MODULE-{index + 1:02d}")
+                                      equipmentId="RIG-DEMO-01", moduleId=f"MODULE-{index + 1:02d}")
                 config.write_text(json.dumps({"sources": sources}), encoding="utf-8")
                 api_arguments = ["-m", "aegis.api", "--emulators", str(config), "--port", str(ports[-1])]
                 stack.archive_path = Path(archive_path).resolve() if archive_path else workspace / "runtime/raw.sqlite3"
@@ -283,7 +283,7 @@ monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000002081CFB2D80&g
         monkeypatch.setenv("AEGIS_EMULATOR_TOKEN", TOKEN)
     
         async def check():
-            collector = ProcessCollector([source(), source("CMP-01.CMC-01", 19102)], tmp_path)
+            collector = ProcessCollector([source(), source("RIG-01.CTL-01", 19102)], tmp_path)
             await collector.start()
             try:
                 deadline = time.monotonic() + 15
@@ -434,7 +434,7 @@ E           OSError: [WinError 10014] 호출에 대한 포인터 인수를 사�
                 return rows if len(rows) == 2 and all(row["state"] in {"CONNECTED", "STALE"} and row["lastSequence"] &gt;= 150 for row in rows) else None
             before = wait_until(caught_up, stack.active_processes, seconds=20)
             metadata = stack.client.get("/v1/ingestion").json()
-            assert all(row["signalCount"] == 256 and row["archiveEnabled"] and row["equipmentId"] == "CMP-DEMO-01" for row in metadata)
+            assert all(row["signalCount"] == 256 and row["archiveEnabled"] and row["equipmentId"] == "RIG-DEMO-01" for row in metadata)
             stack.stop_api()
             time.sleep(.5)
             started = time.perf_counter()

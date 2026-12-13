@@ -69,7 +69,6 @@
 | [Control Station PlantESP 사용자 안내](https://help.controlstation.com/s/article/PlantESP-User-Guide) | 고착 가능성과 크기, 진동, 출력 이동량, 운전 중 설정 변화에 따른 모델 검토 | 같은 진동을 만든 고착·외란·정상 전환을 분리한다. 자극이 부족한 경우의 오단정까지 잰다. |
 | [Seeq 진동 원인 사례](https://www.seeq.com/resources/use-cases/root-cause-oscillation-diagnosis/) | 중복 신호 제거, 통계적 인과 지도, 전파 경로 추적 | 동일 공급원을 공유한 모듈에서 최초 증상과 원인 설비를 구분한다. 숨은 공통 원인과 시계 오차를 주입한다. |
 | [Aperio DataWise](https://aperio.ai/platform/) | 태그별 정상 패턴과 여러 신호의 관계 이상 탐지 | 센서와 실제 공정 고장을 교차 오인한 비율, 복원치가 실제 이상을 가린 비율을 공개한다. |
-| [PDF Solutions Exensio Process Control](https://www.pdf.com/products/exensio-analytics-platform/modules/process-control/) | 반도체 FDC, 공정·계측 변화, 예방정비 및 소모품 사건 분석 | CMP 단계·챔버·소모품 수명별 오탐과 제품 품질 영향, 계측 지연을 포함한 검증을 수행한다. |
 | [Oden Process AI](https://help.oden.io/process-ai/process-ai) | 제품과 라인별 조건 추천, 오프라인 품질 시험과 실시간 입력을 이용한 예측 | 같은 품질 기준에서 조치 후보의 효과와 불확실성, 차후 확보된 실제 계측값과의 차이를 보고한다. |
 | [Augury Reliability Expert](https://www.augury.com/solutions/cr/) | 전문가 검토, 진단, 수리 계획과 작업지시 초안 | 추천의 적합성, 첫 확인으로 잘못된 가설을 배제한 비율, 동일 부하 복귀 후 오종결과 재발을 측정한다. |
 | [Imubit Platform](https://imubit.com/product) | 운전 제약을 반영해 APC·DCS와 연계하는 폐루프 최적화 | Aegis는 가상 실험에서만 개입을 비교한다. 무개입 대비 최악 손실, 다른 모듈로 전가한 영향, 거절·지연까지 계산한다. |
@@ -87,7 +86,6 @@
 | [Breese·Heckerman, 판단과 실험을 결합한 고장 해결](https://arxiv.org/abs/1302.3563) | 추가 관측과 조치 후 결과를 순차적으로 이용한다. | 공개판의 후보는 이미 허용된 읽기·기록 확인에 한정한다. 능동 실험은 가상 플랜트에서만 한다. |
 | [Bruns-Smith, ICML 2021](https://proceedings.mlr.press/v139/bruns-smith21a.html) | 관측 이력의 숨은 교란과 정책 평가 편향을 명시한다. | 정비가 시행된 이력이 더 심각한 사건에 몰릴 수 있다. 전후 비교로 인과적 개선을 선언하지 않는다. |
 | [Rawlings·Mayne·Diehl, MPC](https://sites.engineering.ucsb.edu/~jbraw/mpc/index.html) | 제약, 미래 경로, 입력 변화 비용을 포함한 모형 예측 제어를 가상 비교군으로 둔다. | 정책 설계 모형과 채점 플랜트를 분리하고 모형 오차·해 없음·기한 초과를 시험한다. |
-| [NIST의 CMP 가상 계측 연구](https://www.nist.gov/publications/comparative-study-semiconductor-virtual-metrology-methods-and-novel-algorithmic) | 적은 계측 라벨, 드리프트와 불확실성을 고려해 품질 확인 우선순위를 정한다. | 실제 검사 생략이나 레시피 변경에 사용하지 않는다. 독립 계측이 들어온 뒤에만 오차를 채점한다. |
 | [Zaffran 외, ICML 2022](https://proceedings.mlr.press/v162/zaffran22a.html) | 시간 의존성이 있는 예측 구간의 포함률과 폭을 별도 검증한다. | 전체 포함률이 좋아도 운전 단계별로 다시 본다. 미검증 분포에 보장을 약속하지 않는다. |
 | [Kim 외, AAAI 2022](https://arxiv.org/abs/2109.05257) · [Tatbul 외, NeurIPS 2018](https://proceedings.neurips.cc/paper/2018/hash/8f468c873a32bb0619eaeb2050ba45d1-Abstract.html) | 사건 단위 최초 감지와 구간별 지속·분절을 함께 평가한다. | 한 틱의 적중으로 전체 사건을 맞힌 것으로 바꾸지 않는다. 중복 감지와 알림 폭주를 별도 집계한다. |
 
@@ -99,7 +97,6 @@
 | [UCI 447 유압 시험대](https://archive.ics.uci.edu/dataset/447/condition%2Bmonitoring%2Bof%2Bhydraulic%2Bsystems) | 2,205개 60초 주기의 압력 100Hz·유량 10Hz·온도 1Hz, 고장 조건과 심각도 구별 | 연속 운전 블록과 조건 조합을 보류한다. 안정 플래그·라벨은 입력에서 뺀다. 주기 라벨로 초 단위 선행시간을 채점하지 않는다. |
 | [Fraunhofer causRCA](https://zenodo.org/records/15876410) | 공장 정상 운전 170개와 HIL 고장 100개, 19개 시나리오의 원인 변수·진단명·경로 | 냉각·유압·프로브의 실행과 시나리오를 분리한다. 출처만으로 정답을 맞힐 수 있는지 대조한다. 게시 시각으로 물리적 미세 선후를 확정하지 않는다. |
 | [Causal Chamber 풍동 압력 제어](https://github.com/juangamella/causal-chamber/blob/main/datasets/wt_pressure_control_v1/README.md) | PID 압력 유지 중 조건 변화의 반응 방향, 지연, 예측 오차 | 실험 전체를 보류하고 미래 관측을 가린다. 풍동에서 검증한 방법의 한계를 명시한다. |
-| [PHM Society 2016 CMP 과제](https://phmsociety.org/wp-content/uploads/2016/05/PHM16DataChallengeCFP.pdf) | CMP 제거율의 가상 계측 가능성 | 원본 입수 가능성·사용 권리·실제 제공 필드부터 확인한다. 웨이퍼와 운전 시간 순서로 분리하고 제공되지 않는 품질 항목은 미평가한다. |
 | 승인된 현장 자료 | 작업자의 최초 적시 판단, 독립 정비 확인, 정상시간당 오경보, 결과와 재발 | [기존 승인 절차](LOCAL_FLOW_AI_FIELD_HOLDOUT_RUNBOOK.md)와 별도 RCA·조치·회복 라벨이 필요하다. 현재 미확보다. |
 
 공개 자료는 이번에 설명과 적용 범위를 검토했다. 원본을 내려받아 모델을 학습하거나 성능을 측정하지 않았다. 향후 반입 시 버전·출처·권리·검증용 해시·제외 사유를 남기고, 각 데이터에 맞는 독립 입력 어댑터와 학습을 적용한다. Aegis 유량 모델을 다른 기계에 그대로 대입한 수치를 비교하지 않는다.

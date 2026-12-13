@@ -38,7 +38,7 @@ def policy(**kwargs):
 
 
 def capture(at=AT+timedelta(seconds=3), **kwargs):
-    row={'deviceId':'CMP-01.PMC-01','transport':'replay','archiveEnabled':True,
+    row={'deviceId':'RIG-01.MOD-01','transport':'replay','archiveEnabled':True,
          'lastCommittedRunId':RUN,'lastCommittedSequence':4,'archiveCommitMs':12.5,**kwargs}
     return {'format':'aegis-ingestion-capture-1','capturedAtUtc':at.isoformat(),'ingestion':[row]}
 
@@ -63,7 +63,7 @@ def test_unconfigured_is_explicit_and_receipt_age_is_not_commit_latency(tmp_path
     assert r['backups']['creationTimeStatus']=='NOT_RECORDED'
     assert r['actionsPerformed']==[] and r['sampling']=='NON_ATOMIC'
     assert s.read_bytes()==before and b.read_bytes()==original
-    assert str(s) not in json.dumps(r) and 'CMP-01' not in json.dumps(r)
+    assert str(s) not in json.dumps(r) and 'RIG-01' not in json.dumps(r)
 
 
 @pytest.mark.parametrize('age,expected',[(2,'EXCEEDED'),(2.001,'WITHIN_LIMIT')])

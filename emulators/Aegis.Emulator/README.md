@@ -1,6 +1,6 @@
 # Aegis equipment emulator
 
-An independent Python 3.12+ project that generates synthetic raw equipment signals, including explicit degradation, data-quality and brief transient scenarios. It has no runtime dependencies, Aegis imports, physical equipment connections, model output, hidden fault metadata or control commands. Run one process per device or module using distinct source IDs and ports, for example `CMP-01.CMC-01` and `CMP-01.PMC-01`.
+An independent Python 3.12+ project that generates synthetic raw equipment signals, including explicit degradation, data-quality and brief transient scenarios. It has no runtime dependencies, Aegis imports, physical equipment connections, model output, hidden fault metadata or control commands. Run one process per device or module using distinct source IDs and ports, for example `RIG-01.CTL-01` and `RIG-01.MOD-01`.
 
 ## Run independently
 
@@ -29,7 +29,7 @@ Arguments: `--device-id` is required and accepts 1-64 ASCII letters, digits, dot
 ```powershell
 python -m aegis_emulator --device-id EQ-DEG-01 --port 8773 --scenario DEG-02
 python -m aegis_emulator --device-id EQ-QUALITY-01 --port 8774 --scenario DATA-QUALITY
-python -m aegis_emulator --device-id CMP-01.PMC-01 --port 8775 --interval-ms 10 --signal-count 256 --scenario TRANSIENT
+python -m aegis_emulator --device-id RIG-01.MOD-01 --port 8775 --interval-ms 10 --signal-count 256 --scenario TRANSIENT
 ```
 
 `NORMAL` preserves the smoothly varying seeded values. `DEG-02` fixes target flow at 10 L/min and actual flow at 9.8 L/min for the first 60 seconds, then decreases actual flow by 0.08 L/min per second to a floor of 2 L/min. Its eight values remain finite and source quality remains `GOOD`.
@@ -91,7 +91,7 @@ The response contains exactly these fields:
 ```json
 {
   "streamVersion": "1.0",
-  "deviceId": "CMP-01.PMC-01",
+  "deviceId": "RIG-01.MOD-01",
   "runId": "9a2a13cf-a879-43a2-9d73-34b9c9514775",
   "oldestSequence": 0,
   "latestSequence": 100,
@@ -99,7 +99,7 @@ The response contains exactly these fields:
 }
 ```
 
-Each replay snapshot uses the same root fields as the legacy snapshot, with `protocolVersion="1.1"` and 8-512 numeric signals according to `--signal-count`. The first eight signals retain the legacy profile and scenario behavior. Additional signals are named `aux0001`, `aux0002`, and so on, with deterministic finite values, unit `count` and source quality `GOOD`. These auxiliary tags are synthetic load inputs, not a CMP equipment tag registry or scheduler event model. The enclosing `streamVersion` remains `1.0`.
+Each replay snapshot uses the same root fields as the legacy snapshot, with `protocolVersion="1.1"` and 8-512 numeric signals according to `--signal-count`. The first eight signals retain the legacy profile and scenario behavior. Additional signals are named `aux0001`, `aux0002`, and so on, with deterministic finite values, unit `count` and source quality `GOOD`. These auxiliary tags generate synthetic load. Their values do not encode device-specific semantics. The enclosing `streamVersion` remains `1.0`.
 
 The server exposes the newest 4096 sequences from the current run. An unchanged or absent `runId` returns sequences strictly later than `after`, beginning at `oldestSequence` when older samples have expired. An `after` cursor equal to `latestSequence` returns an empty page; a cursor beyond it returns 400. A valid different `runId` identifies a consumer's old process run and restarts reading at the new run's oldest retained sequence, ignoring that old cursor.
 

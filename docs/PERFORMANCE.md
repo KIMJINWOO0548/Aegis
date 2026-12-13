@@ -50,7 +50,7 @@
 
 원본: [A1](evidence/portfolio/before-r1.json), [B1](evidence/portfolio/after-r1.json), [A2](evidence/portfolio/before-r2.json), [B2](evidence/portfolio/after-r2.json). [이전 소스 식별](evidence/portfolio/baseline-source-hashes.json), [개선 소스 식별](evidence/portfolio/candidate-source-hashes.json). 탐색용 `after-100hz.json`은 실행 중 다른 검사와 겹쳐 비교 대상에서 제외했다고 파일에 명시했다.
 
-같은 Python 의존성으로 이전 경로도 다시 실행할 수 있도록 [동결한 이전 Python 소스](evidence/portfolio/baseline-source.zip)를 보존했다. 압축에는 소스와 측정 스크립트만 있으며 토큰·DB·가상환경은 없다. 압축 내부의 변경 대상 해시도 위 이전 소스 식별과 대조했다.
+같은 Python 의존성으로 이전 경로도 다시 실행할 수 있도록 [이전 Python 소스와 재현용 측정 스크립트](evidence/portfolio/baseline-source.zip)를 제공한다. 재현용 스크립트의 합성 장비 이름만 현재 예제와 같은 `RIG-DEMO-01`로 통일했다. 수집기·저장소·에뮬레이터의 코드는 이전 소스 해시와 일치한다. 압축에는 소스와 측정 스크립트만 있으며 토큰·DB·가상환경은 없다.
 
 ```powershell
 Expand-Archive docs/evidence/portfolio/baseline-source.zip runtime/comparison-A

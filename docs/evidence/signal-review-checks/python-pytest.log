@@ -252,7 +252,7 @@ monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001E49DACF950>
         monkeypatch.setenv("AEGIS_EMULATOR_TOKEN", TOKEN)
     
         async def check():
-            collector = ProcessCollector([source(), source("CMP-01.CMC-01", 19102)], tmp_path)
+            collector = ProcessCollector([source(), source("RIG-01.CTL-01", 19102)], tmp_path)
             await collector.start()
             try:
                 deadline = time.monotonic() + 15
@@ -291,7 +291,7 @@ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
     async def check():
-        collector = ProcessCollector([source(), source("CMP-01.CMC-01", 19102)], tmp_path)
+        collector = ProcessCollector([source(), source("RIG-01.CTL-01", 19102)], tmp_path)
         await collector.start()
         try:
             deadline = time.monotonic() + 15
