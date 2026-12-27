@@ -1,0 +1,37 @@
+.fd-study { --fd-size: 13px; display: grid; gap: 14px; min-width: 0; grid-template-columns: minmax(0,1fr); }
+.fd-study :is(table, p, label, select, summary, .dl-controls > span) { font-size: var(--fd-size); }
+.fd-study :is(select, summary) { min-height: 44px; }
+.fd-study .dl-controls p { flex: 1 1 240px; }
+.fd-policy, .fd-panel header, .fd-legend { display: flex; align-items: center; gap: 6px 14px; flex-wrap: wrap; }
+.fd-policy strong { color: var(--status-warn); font-size: var(--fd-size); }
+.fd-policy p { flex: 1 1 260px; }
+.fd-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; align-items: start; }
+.fd-panel { border: var(--line); background: var(--bg-panel); min-width: 0; }
+.fd-panel header { padding: 13px 16px; justify-content: space-between; }
+.fd-panel h3, .fd-panel h4 { font-size: max(14px, var(--fd-size)); font-weight: 600; }
+.fd-study :is(b, header span, .fd-legend, select) { font-family: var(--mono); font-weight: 500; }
+.fd-panel header span, .fd-legend { font-size: var(--fd-size); color: var(--text-secondary); }
+.fd-panel :is(tfoot, summary) { background: var(--bg-elevated); }
+.fd-panel :is(tbody,tfoot) tr > :last-child, .fd-pairs strong { color: var(--accent-cyan); }
+.fd-panel > p, .fd-pairs { padding: 14px 16px; line-height: 1.7; }
+.fd-pairs { border-bottom: var(--line); }
+.fd-pairs p { margin-top: 8px; }
+.fd-track { display: flex; height: 5px; margin-block: 8px; }
+.fd-track i:nth-child(1) { background: var(--accent-cyan); }
+.fd-track i:nth-child(2) { background: var(--text-muted); }
+.fd-track i:nth-child(3) { background: var(--status-warn); }
+.fd-legend span:first-child { color: var(--accent-cyan); }
+.fd-legend span:last-child { color: var(--status-warn); }
+.fd-panel summary { padding: 12px 16px; cursor: pointer; color: var(--accent-cyan); }
+.fd-study :is(select,summary):focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
+@media (max-width: 1080px) {
+  .fd-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 720px) {
+  .fd-study { --fd-size: 15px; }
+  .fd-panel :is(th,td) { padding: 10px 8px; white-space: normal; overflow-wrap: anywhere; }
+  .fd-panel :is(header,summary), .fd-panel > p, .fd-pairs { padding: 12px; }
+  .fd-panel table { table-layout: fixed; }
+  .fd-panel th:first-child { width: 42%; }
+  .fd-study .dl-controls p { flex-basis: 100%; }
+}

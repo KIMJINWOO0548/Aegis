@@ -8,6 +8,7 @@ import './diagnosis-lab.css';
 const FlowConsensus = lazy(() => import('./FlowConsensus'));
 const FlowRecovery = lazy(() => import('./FlowRecovery'));
 const FlowChecks = lazy(() => import('./FlowChecks'));
+const FlowDetection = lazy(() => import('./FlowDetection'));
 
 type Run = typeof report.runs[number];
 const cases: Record<string, string> = {
@@ -125,7 +126,7 @@ export function StressComparison(){
 }
 
 function DiagnosisLab() {
-  const [view, setView] = useState<'runs'|'checks'|'stress'|'consensus'|'recovery'>('runs');
+  const [view, setView] = useState<'runs'|'checks'|'stress'|'consensus'|'recovery'|'detection'>('runs');
   const [scenario, setScenario] = useState('valve-lag');
   const [seed, setSeed] = useState(seeds[0]);
   const run = report.runs.find(row => row.case === scenario && row.seed === seed);
@@ -136,13 +137,16 @@ function DiagnosisLab() {
         <span>유량·압력 합성 시험 · SHADOW · 읽기 전용 재생</span></div>
       <div className="dl-switch">
         <button type="button" aria-pressed={view==='runs'} onClick={()=>setView('runs')}>사건 분석</button>
+        <button type="button" aria-pressed={view==='detection'} onClick={()=>setView('detection')}>감지 비교</button>
         <button type="button" aria-pressed={view==='checks'} onClick={()=>setView('checks')}>점검 순서</button>
         <button type="button" aria-pressed={view==='stress'} onClick={()=>setView('stress')}>계측 반례</button>
         <button type="button" aria-pressed={view==='consensus'} onClick={()=>setView('consensus')}>계측 비교</button>
         <button type="button" aria-pressed={view==='recovery'} onClick={()=>setView('recovery')}>회복 검증</button>
       </div>
     </div>
-    {view === 'recovery' ? <Suspense fallback={<p role="status">회복 근거를 불러오는 중…</p>}>
+    {view === 'detection' ? <Suspense fallback={<p role="status">감지 비교를 불러오는 중…</p>}>
+      <FlowDetection/>
+    </Suspense> : view === 'recovery' ? <Suspense fallback={<p role="status">회복 근거를 불러오는 중…</p>}>
       <FlowRecovery/>
     </Suspense> : view === 'consensus' ? <Suspense fallback={<p role="status">계측 비교를 불러오는 중…</p>}>
       <FlowConsensus profiles={profiles}/>

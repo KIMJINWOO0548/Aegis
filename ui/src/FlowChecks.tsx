@@ -2,6 +2,7 @@ import {useRef, useState} from 'react';
 import {ArrowRight, RotateCcw, Undo2} from 'lucide-react';
 import report from '../../docs/evidence/equipment-ai-v4-flow-checks.json';
 import temporal from '../../docs/evidence/equipment-ai-v4-flow-profiles.json';
+import FlowActionReview from './FlowActionReview';
 import './flow-checks.css';
 
 type Finding = {
@@ -97,6 +98,10 @@ export function History({rows, scenario, seed, auditState}: HistoryProps) {
   const disclosed = rows.some(row => row.finding);
   const record = disclosed ? temporal.runs.find(row => row.case === scenario && row.seed === seed) : undefined;
   const {profiles, known, status, opened} = reviewProfiles(rows, record?.findings, auditState);
+  // replayChecks keeps the original finding objects. A second seed can have the same signature.
+  const source: Run | undefined = status === 'MATCH' && record && record.match !== 'NONE'
+    && record.match === profiles[0].id && opened.size === report.order.length && rows.length === report.order.length
+    ? report.runs.find(run => run.case === scenario && run.seed === seed) : undefined;
   const verdict = status === 'MATCH' ? '세부 현상 일치' : status === 'CONFLICT' ? '근거 상충'
     : status === 'AMBIGUOUS' ? '복수 후보 · 판단 보류' : '판단 보류';
   return <>
@@ -114,6 +119,8 @@ export function History({rows, scenario, seed, auditState}: HistoryProps) {
         : status === 'PENDING' ? '직접 펼친 기록 중 시계열을 구분할 수 있는 항목만 반영합니다. 네 항목을 모두 확인해야 합니다.'
         : '잔차의 방향과 지속시간으로 구분한 합성 현상입니다. 물리적 원인은 별도 확인이 필요합니다.'}</p>
     </section>}
+    {record && source && rows.every(row => row.finding === source.findings[row.id]) &&
+      <FlowActionReview key={`${scenario}-${seed}-${record.windowSha256}`} record={record}/>}
     <section className="fck-history" aria-label="점검 이력">
     <h3>점검 이력 <span>{rows.length}건</span></h3>
     {rows.length === 0 && <p>확인한 기록이 없습니다.</p>}

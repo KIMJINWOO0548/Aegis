@@ -27,7 +27,9 @@
 .dl-head span, .dl-controls, .dl-grid header span, .diagnosis-lab p,
 .diagnosis-lab footer, .dl-truth { color: var(--text-secondary); font-size: 12px; }
 .dl-switch { display: inline-flex; padding: 2px; background: var(--bg-panel); border: var(--line); border-radius: 6px; }
-.dl-switch button { padding: 0 14px; background: transparent; border: 0; border-radius: 4px; }
+.dl-switch button { padding: 0 14px; min-height: 44px; min-width: 44px; background: transparent; border: 0; border-radius: 4px; }
+.dl-head .dl-switch { max-width: 100%; flex-wrap: wrap; }
+.dl-head span { font-size: 13px; }
 .dl-switch button[aria-pressed=true] { color: var(--accent-cyan); background: var(--bg-elevated); }
 .diagnosis-lab button:hover { color: var(--text-primary); }
 .dl-controls { gap: 12px 26px; border-top: var(--line); padding-top: 16px; }
@@ -124,9 +126,9 @@
   .dl-controls > span { display: none; }
   .dl-controls label { display: grid; width: 100%; gap: 4px; }
   .dl-controls select { min-width: 0; width: 100%; }
-  .dl-switch button { min-height: 40px; }
-  .dl-head .dl-switch { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
-  .dl-head .dl-switch button { padding: 0 3px; }
+  .dl-head span, .dl-switch button { font-size: 15px; }
+  .dl-head .dl-switch { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .dl-head .dl-switch button { padding: 0 3px; justify-content: center; }
   .dl-path b, .dl-path div > span:last-child { font-size: 11px; }
   .dl-values :is(td, th) { padding: 10px 4px; font-size: 11px; }
   .dl-values { overflow: auto; }

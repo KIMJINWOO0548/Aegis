@@ -10,6 +10,44 @@ function sample(name = 'valve-lag') {
   return run;
 }
 
+describe('incident review handoff', () => {
+  it('keeps all observed deviations in the same run and withholds normal and undecided records', () => {
+    let drafts = 0, compound = 0;
+    for (const record of profiles.runs) {
+      const run = report.runs.find(r => r.case === record.case && r.seed === record.seed)!;
+      const {rows, auditState} = replayChecks(run, [{kind:'review'}]);
+      const html = renderToStaticMarkup(<History rows={rows} scenario={run.case} seed={run.seed} auditState={auditState}/>);
+      if (!record.match || record.match === 'NONE') {
+        expect(html).not.toContain('class="fck-review"');
+        continue;
+      }
+      const ids = rows.filter(row => row.finding?.outcome === 'PRESENT').map(row => row.id);
+      expect(html).toContain('class="fck-review"');
+      expect(html).toContain('회복 미확인');
+      expect([...html.matchAll(/data-review="(\w+)"/g)].map(match => match[1])).toEqual(ids);
+      expect(html.match(/<select /g)).toHaveLength(ids.length);
+      drafts++;
+      if (ids.length > 1) compound++;
+    }
+    expect([profiles.runs.length, drafts, compound]).toEqual([51, 32, 9]);
+  });
+
+  it('blocks partial, conflicting, skipped, duplicate and cross-run evidence', () => {
+    const run = sample('pressure-and-sensor');
+    const {rows} = replayChecks(run, [{kind:'review'}]);
+    function view(items = rows, audit = 'CONSISTENT', seed = run.seed) {
+      return renderToStaticMarkup(<History rows={items} scenario={run.case} seed={seed} auditState={audit}/>);
+    }
+    expect(view()).toContain('class="fck-review"');
+    expect(view(rows.slice(0, 2))).not.toContain('class="fck-review"');
+    expect(view(rows, 'CONFLICT')).not.toContain('class="fck-review"');
+    expect(view(rows, 'INCOMPLETE')).not.toContain('class="fck-review"');
+    expect(view([...rows.slice(0, 3), rows[2]])).not.toContain('class="fck-review"');
+    expect(view([{...rows[0], finding:undefined}, ...rows.slice(1)])).not.toContain('class="fck-review"');
+    expect(view(rows, 'CONSISTENT', 2897)).not.toContain('class="fck-review"');
+  });
+});
+
 describe('read-only check sequence', () => {
   it('reproduces every Python recommendation, stop and audit on the recorded runs', () => {
     for (const run of report.runs) {
