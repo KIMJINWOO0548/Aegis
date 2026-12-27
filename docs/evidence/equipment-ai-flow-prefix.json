@@ -1,0 +1,3078 @@
+{
+  "actionDwellSeconds": 2,
+  "actionErrorMilliLpm": 2400,
+  "conditions": {
+    "base": {
+      "beforeActionAgainstAllReturns": 0,
+      "controls": {
+        "crossing": {
+          "commonReadyNormalSeconds": 5520.0,
+          "distinguishableBeforeAction": 48,
+          "followup": {
+            "growing": {
+              "late": 1,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 5939.5,
+              "normalConfirmations": 32,
+              "timely": 46,
+              "timelyWithoutNormalConfirmation": 14,
+              "unconfirmed": 1
+            },
+            "held": {
+              "late": 2,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 5939.5,
+              "normalConfirmations": 40,
+              "timely": 46,
+              "timelyWithoutNormalConfirmation": 6,
+              "unconfirmed": 0
+            }
+          },
+          "headroomMs": {
+            "max": 975,
+            "median": 954.5,
+            "min": 937
+          },
+          "normal": {
+            "firstReady": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 30.0,
+              "commonNormalFalseStarts": 46,
+              "events": 0,
+              "falseStarts": 46,
+              "falseStartsPerNormalHour": 30.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "persistence": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 20.869565217391305,
+              "commonNormalFalseStarts": 32,
+              "events": 0,
+              "falseStarts": 32,
+              "falseStartsPerNormalHour": 20.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5760.0,
+              "readiness": 1.0,
+              "readyFrames": 5760,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "shadow": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 22.82608695652174,
+              "commonNormalFalseStarts": 35,
+              "events": 0,
+              "falseStarts": 35,
+              "falseStartsPerNormalHour": 22.82608695652174,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "v1": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 46.95652173913044,
+              "commonNormalFalseStarts": 72,
+              "events": 0,
+              "falseStarts": 72,
+              "falseStartsPerNormalHour": 46.95652173913044,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 30.0,
+              "commonNormalFalseStarts": 46,
+              "events": 0,
+              "falseStarts": 46,
+              "falseStartsPerNormalHour": 30.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withoutML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 30.0,
+              "commonNormalFalseStarts": 46,
+              "events": 0,
+              "falseStarts": 46,
+              "falseStartsPerNormalHour": 30.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            }
+          },
+          "outcomes": {
+            "firstReady": {
+              "clean": 2,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 46,
+              "unmeasured": 0
+            },
+            "persistence": {
+              "clean": 8,
+              "notTimely": 8,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 32,
+              "unmeasured": 0
+            },
+            "shadow": {
+              "clean": 5,
+              "notTimely": 8,
+              "otherFalseStart": 0,
+              "sameAfterFork": 4,
+              "shared": 31,
+              "unmeasured": 0
+            },
+            "v1": {
+              "clean": 0,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 48,
+              "unmeasured": 0
+            },
+            "withML": {
+              "clean": 2,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 46,
+              "unmeasured": 0
+            },
+            "withoutML": {
+              "clean": 2,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 46,
+              "unmeasured": 0
+            }
+          },
+          "pairs": 48
+        },
+        "early": {
+          "commonReadyNormalSeconds": 5520.0,
+          "distinguishableBeforeAction": 48,
+          "followup": {
+            "growing": {
+              "late": 1,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 5939.5,
+              "normalConfirmations": 0,
+              "timely": 46,
+              "timelyWithoutNormalConfirmation": 46,
+              "unconfirmed": 1
+            },
+            "held": {
+              "late": 2,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 5939.5,
+              "normalConfirmations": 0,
+              "timely": 46,
+              "timelyWithoutNormalConfirmation": 46,
+              "unconfirmed": 0
+            }
+          },
+          "headroomMs": {
+            "max": 15980,
+            "median": 5455.0,
+            "min": 1947
+          },
+          "normal": {
+            "firstReady": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.6521739130434783,
+              "commonNormalFalseStarts": 1,
+              "events": 0,
+              "falseStarts": 1,
+              "falseStartsPerNormalHour": 0.6521739130434783,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "persistence": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5760.0,
+              "readiness": 1.0,
+              "readyFrames": 5760,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "shadow": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "v1": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 14.347826086956522,
+              "commonNormalFalseStarts": 22,
+              "events": 0,
+              "falseStarts": 22,
+              "falseStartsPerNormalHour": 14.347826086956522,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.6521739130434783,
+              "commonNormalFalseStarts": 1,
+              "events": 0,
+              "falseStarts": 1,
+              "falseStartsPerNormalHour": 0.6521739130434783,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withoutML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.6521739130434783,
+              "commonNormalFalseStarts": 1,
+              "events": 0,
+              "falseStarts": 1,
+              "falseStartsPerNormalHour": 0.6521739130434783,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            }
+          },
+          "outcomes": {
+            "firstReady": {
+              "clean": 47,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 1,
+              "unmeasured": 0
+            },
+            "persistence": {
+              "clean": 40,
+              "notTimely": 8,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            },
+            "shadow": {
+              "clean": 40,
+              "notTimely": 8,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            },
+            "v1": {
+              "clean": 26,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 22,
+              "unmeasured": 0
+            },
+            "withML": {
+              "clean": 47,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 1,
+              "unmeasured": 0
+            },
+            "withoutML": {
+              "clean": 47,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 1,
+              "unmeasured": 0
+            }
+          },
+          "pairs": 48
+        },
+        "last": {
+          "commonReadyNormalSeconds": 5520.0,
+          "distinguishableBeforeAction": 0,
+          "followup": {
+            "growing": {
+              "late": 1,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 5939.5,
+              "normalConfirmations": 46,
+              "timely": 46,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 1
+            },
+            "held": {
+              "late": 2,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 5939.5,
+              "normalConfirmations": 48,
+              "timely": 46,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 0
+            }
+          },
+          "headroomMs": {
+            "max": 0,
+            "median": 0.0,
+            "min": 0
+          },
+          "normal": {
+            "firstReady": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 31.304347826086957,
+              "commonNormalFalseStarts": 48,
+              "events": 0,
+              "falseStarts": 48,
+              "falseStartsPerNormalHour": 31.304347826086957,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "persistence": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 26.08695652173913,
+              "commonNormalFalseStarts": 40,
+              "events": 0,
+              "falseStarts": 40,
+              "falseStartsPerNormalHour": 25.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5760.0,
+              "readiness": 1.0,
+              "readyFrames": 5760,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "shadow": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 31.304347826086957,
+              "commonNormalFalseStarts": 48,
+              "events": 0,
+              "falseStarts": 48,
+              "falseStartsPerNormalHour": 31.304347826086957,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "v1": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 37.82608695652174,
+              "commonNormalFalseStarts": 58,
+              "events": 0,
+              "falseStarts": 58,
+              "falseStartsPerNormalHour": 37.82608695652174,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 31.304347826086957,
+              "commonNormalFalseStarts": 48,
+              "events": 0,
+              "falseStarts": 48,
+              "falseStartsPerNormalHour": 31.304347826086957,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withoutML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 31.304347826086957,
+              "commonNormalFalseStarts": 48,
+              "events": 0,
+              "falseStarts": 48,
+              "falseStartsPerNormalHour": 31.304347826086957,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            }
+          },
+          "outcomes": {
+            "firstReady": {
+              "clean": 0,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 48,
+              "unmeasured": 0
+            },
+            "persistence": {
+              "clean": 0,
+              "notTimely": 8,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 40,
+              "unmeasured": 0
+            },
+            "shadow": {
+              "clean": 0,
+              "notTimely": 8,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 40,
+              "unmeasured": 0
+            },
+            "v1": {
+              "clean": 0,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 48,
+              "unmeasured": 0
+            },
+            "withML": {
+              "clean": 0,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 48,
+              "unmeasured": 0
+            },
+            "withoutML": {
+              "clean": 0,
+              "notTimely": 0,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 48,
+              "unmeasured": 0
+            }
+          },
+          "pairs": 48
+        }
+      },
+      "delivery": {
+        "compute_ms": 0,
+        "delay_ms": 0,
+        "omit": false,
+        "wait_ms": 2000
+      },
+      "events": {
+        "firstReady": {
+          "beforeActionMisses": 0,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 0,
+          "medianTimelyObservedLeadSeconds": 5.5,
+          "medianTimelyReceivedLeadSeconds": 5.4555,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 48,
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "beforeActionMisses": 8,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 8,
+          "medianTimelyObservedLeadSeconds": 4.0,
+          "medianTimelyReceivedLeadSeconds": 3.96,
+          "missedEvents": 0,
+          "normalReadySeconds": 3456.0,
+          "readiness": 1.0,
+          "readyFrames": 5760,
+          "timelyEvents": 40,
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "beforeActionMisses": 8,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 8,
+          "medianTimelyObservedLeadSeconds": 3.5,
+          "medianTimelyReceivedLeadSeconds": 3.465,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 40,
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "beforeActionMisses": 0,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 0,
+          "medianTimelyObservedLeadSeconds": 6.5,
+          "medianTimelyReceivedLeadSeconds": 6.4625,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 48,
+          "unlabeledStarts": 0
+        },
+        "withML": {
+          "beforeActionMisses": 0,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 0,
+          "medianTimelyObservedLeadSeconds": 5.5,
+          "medianTimelyReceivedLeadSeconds": 5.4555,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 48,
+          "unlabeledStarts": 0
+        },
+        "withoutML": {
+          "beforeActionMisses": 0,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 0,
+          "medianTimelyObservedLeadSeconds": 5.5,
+          "medianTimelyReceivedLeadSeconds": 5.4555,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 48,
+          "unlabeledStarts": 0
+        }
+      },
+      "examples": [
+        {
+          "actionSecond": 59,
+          "direction": -1,
+          "rateMilliLpmPerSecond": 200,
+          "returns": {
+            "crossing": {
+              "firstDifferentSecond": 58,
+              "firstUsableMs": 58025,
+              "firstUsableSequence": 58,
+              "firstWireMs": 58025,
+              "firstWireSequence": 58,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 5965,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 5965,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 975,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            },
+            "early": {
+              "firstDifferentSecond": 52,
+              "firstUsableMs": 52028,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52028,
+              "firstWireSequence": 52,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 5965,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 5965,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 6972,
+              "outcomes": {
+                "firstReady": "clean",
+                "persistence": "clean",
+                "shadow": "clean",
+                "v1": "shared",
+                "withML": "clean",
+                "withoutML": "clean"
+              }
+            },
+            "last": {
+              "firstDifferentSecond": 59,
+              "firstUsableMs": 59032,
+              "firstUsableSequence": 59,
+              "firstWireMs": 59032,
+              "firstWireSequence": 59,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 5965,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 5965,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            }
+          },
+          "seed": 12109
+        },
+        {
+          "actionSecond": 53,
+          "direction": -1,
+          "rateMilliLpmPerSecond": 400,
+          "returns": {
+            "crossing": {
+              "firstDifferentSecond": 52,
+              "firstUsableMs": 52032,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52032,
+              "firstWireSequence": 52,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 2937,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 2937,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 968,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "sameAfterFork",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            },
+            "early": {
+              "firstDifferentSecond": 49,
+              "firstUsableMs": 49056,
+              "firstUsableSequence": 49,
+              "firstWireMs": 49056,
+              "firstWireSequence": 49,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 2937,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 2937,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 3944,
+              "outcomes": {
+                "firstReady": "clean",
+                "persistence": "clean",
+                "shadow": "clean",
+                "v1": "shared",
+                "withML": "clean",
+                "withoutML": "clean"
+              }
+            },
+            "last": {
+              "firstDifferentSecond": 53,
+              "firstUsableMs": 53039,
+              "firstUsableSequence": 53,
+              "firstWireMs": 53039,
+              "firstWireSequence": 53,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 2937,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 2937,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            }
+          },
+          "seed": 12113
+        },
+        {
+          "actionSecond": 59,
+          "direction": 1,
+          "rateMilliLpmPerSecond": 200,
+          "returns": {
+            "crossing": {
+              "firstDifferentSecond": 58,
+              "firstUsableMs": 58049,
+              "firstUsableSequence": 58,
+              "firstWireMs": 58049,
+              "firstWireSequence": 58,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 5941,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 5941,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 951,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            },
+            "early": {
+              "firstDifferentSecond": 52,
+              "firstUsableMs": 52052,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52052,
+              "firstWireSequence": 52,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 5941,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 5941,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 6948,
+              "outcomes": {
+                "firstReady": "clean",
+                "persistence": "clean",
+                "shadow": "clean",
+                "v1": "shared",
+                "withML": "clean",
+                "withoutML": "clean"
+              }
+            },
+            "last": {
+              "firstDifferentSecond": 59,
+              "firstUsableMs": 59056,
+              "firstUsableSequence": 59,
+              "firstWireMs": 59056,
+              "firstWireSequence": 59,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 5941,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 5941,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            }
+          },
+          "seed": 12133
+        }
+      ],
+      "uniqueEvents": 48
+    },
+    "expiry": {
+      "beforeActionAgainstAllReturns": 0,
+      "controls": {
+        "crossing": {
+          "commonReadyNormalSeconds": 5040.0,
+          "distinguishableBeforeAction": 24,
+          "followup": {
+            "growing": {
+              "late": 8,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 24,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 16
+            },
+            "held": {
+              "late": 24,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 24,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 0
+            }
+          },
+          "headroomMs": {
+            "max": 975,
+            "median": 470.5,
+            "min": 0
+          },
+          "normal": {
+            "firstReady": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 22.857142857142858,
+              "commonNormalFalseStarts": 32,
+              "events": 0,
+              "falseStarts": 32,
+              "falseStartsPerNormalHour": 22.857142857142858,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "persistence": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 17.142857142857142,
+              "commonNormalFalseStarts": 24,
+              "events": 0,
+              "falseStarts": 24,
+              "falseStartsPerNormalHour": 16.071428571428573,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5376.0,
+              "readiness": 0.9416666666666667,
+              "readyFrames": 5424,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "shadow": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 17.142857142857142,
+              "commonNormalFalseStarts": 24,
+              "events": 0,
+              "falseStarts": 24,
+              "falseStartsPerNormalHour": 17.142857142857142,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "v1": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 22.857142857142858,
+              "commonNormalFalseStarts": 32,
+              "events": 0,
+              "falseStarts": 32,
+              "falseStartsPerNormalHour": 22.857142857142858,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 17.142857142857142,
+              "commonNormalFalseStarts": 24,
+              "events": 0,
+              "falseStarts": 24,
+              "falseStartsPerNormalHour": 17.142857142857142,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withoutML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 17.142857142857142,
+              "commonNormalFalseStarts": 24,
+              "events": 0,
+              "falseStarts": 24,
+              "falseStartsPerNormalHour": 17.142857142857142,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            }
+          },
+          "outcomes": {
+            "firstReady": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "persistence": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "shadow": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "v1": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "withML": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "withoutML": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            }
+          },
+          "pairs": 48
+        },
+        "early": {
+          "commonReadyNormalSeconds": 5040.0,
+          "distinguishableBeforeAction": 24,
+          "followup": {
+            "growing": {
+              "late": 8,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 0,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 24,
+              "unconfirmed": 16
+            },
+            "held": {
+              "late": 24,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 0,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 24,
+              "unconfirmed": 0
+            }
+          },
+          "headroomMs": {
+            "max": 15980,
+            "median": 2499.5,
+            "min": 0
+          },
+          "normal": {
+            "firstReady": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "persistence": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5376.0,
+              "readiness": 0.9416666666666667,
+              "readyFrames": 5424,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "shadow": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "v1": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withoutML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            }
+          },
+          "outcomes": {
+            "firstReady": {
+              "clean": 24,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            },
+            "persistence": {
+              "clean": 24,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            },
+            "shadow": {
+              "clean": 24,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            },
+            "v1": {
+              "clean": 24,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            },
+            "withML": {
+              "clean": 24,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            },
+            "withoutML": {
+              "clean": 24,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            }
+          },
+          "pairs": 48
+        },
+        "last": {
+          "commonReadyNormalSeconds": 5040.0,
+          "distinguishableBeforeAction": 0,
+          "followup": {
+            "growing": {
+              "late": 8,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 24,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 16
+            },
+            "held": {
+              "late": 24,
+              "medianPairedDelayMs": 1007.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 28,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 0
+            }
+          },
+          "headroomMs": {
+            "max": 0,
+            "median": 0.0,
+            "min": 0
+          },
+          "normal": {
+            "firstReady": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 17.142857142857142,
+              "commonNormalFalseStarts": 24,
+              "events": 0,
+              "falseStarts": 24,
+              "falseStartsPerNormalHour": 17.142857142857142,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "persistence": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 17.142857142857142,
+              "commonNormalFalseStarts": 24,
+              "events": 0,
+              "falseStarts": 24,
+              "falseStartsPerNormalHour": 16.071428571428573,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5376.0,
+              "readiness": 0.9416666666666667,
+              "readyFrames": 5424,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "shadow": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 22.857142857142858,
+              "commonNormalFalseStarts": 32,
+              "events": 0,
+              "falseStarts": 32,
+              "falseStartsPerNormalHour": 22.857142857142858,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "v1": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 18.571428571428573,
+              "commonNormalFalseStarts": 26,
+              "events": 0,
+              "falseStarts": 26,
+              "falseStartsPerNormalHour": 18.571428571428573,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 22.857142857142858,
+              "commonNormalFalseStarts": 32,
+              "events": 0,
+              "falseStarts": 32,
+              "falseStartsPerNormalHour": 22.857142857142858,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withoutML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 17.142857142857142,
+              "commonNormalFalseStarts": 24,
+              "events": 0,
+              "falseStarts": 24,
+              "falseStartsPerNormalHour": 17.142857142857142,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5040.0,
+              "readiness": 0.8916666666666667,
+              "readyFrames": 5136,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            }
+          },
+          "outcomes": {
+            "firstReady": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "persistence": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "shadow": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "v1": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "withML": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "withoutML": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            }
+          },
+          "pairs": 48
+        }
+      },
+      "delivery": {
+        "compute_ms": 0,
+        "delay_ms": 3001,
+        "omit": false,
+        "wait_ms": 2000
+      },
+      "events": {
+        "firstReady": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 11.0,
+          "medianTimelyReceivedLeadSeconds": 10.956499999999998,
+          "missedEvents": 0,
+          "normalReadySeconds": 3168.0,
+          "readiness": 0.8916666666666667,
+          "readyFrames": 5136,
+          "timelyEvents": 24,
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 8.0,
+          "medianTimelyReceivedLeadSeconds": 7.9465,
+          "missedEvents": 0,
+          "normalReadySeconds": 3408.0,
+          "readiness": 0.9416666666666667,
+          "readyFrames": 5424,
+          "timelyEvents": 24,
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 7.0,
+          "medianTimelyReceivedLeadSeconds": 6.9510000000000005,
+          "missedEvents": 0,
+          "normalReadySeconds": 3168.0,
+          "readiness": 0.8916666666666667,
+          "readyFrames": 5136,
+          "timelyEvents": 24,
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 12.0,
+          "medianTimelyReceivedLeadSeconds": 11.9635,
+          "missedEvents": 0,
+          "normalReadySeconds": 3168.0,
+          "readiness": 0.8916666666666667,
+          "readyFrames": 5136,
+          "timelyEvents": 24,
+          "unlabeledStarts": 0
+        },
+        "withML": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 11.0,
+          "medianTimelyReceivedLeadSeconds": 10.956499999999998,
+          "missedEvents": 0,
+          "normalReadySeconds": 3168.0,
+          "readiness": 0.8916666666666667,
+          "readyFrames": 5136,
+          "timelyEvents": 24,
+          "unlabeledStarts": 0
+        },
+        "withoutML": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 11.0,
+          "medianTimelyReceivedLeadSeconds": 10.956499999999998,
+          "missedEvents": 0,
+          "normalReadySeconds": 3168.0,
+          "readiness": 0.8916666666666667,
+          "readyFrames": 5136,
+          "timelyEvents": 24,
+          "unlabeledStarts": 0
+        }
+      },
+      "examples": [
+        {
+          "actionSecond": 59,
+          "direction": -1,
+          "rateMilliLpmPerSecond": 200,
+          "returns": {
+            "crossing": {
+              "firstDifferentSecond": 58,
+              "firstUsableMs": 58025,
+              "firstUsableSequence": 58,
+              "firstWireMs": 58025,
+              "firstWireSequence": 58,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 2944,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 2944,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 975,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            },
+            "early": {
+              "firstDifferentSecond": 52,
+              "firstUsableMs": 54001,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52028,
+              "firstWireSequence": 52,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 2944,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 2944,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 4999,
+              "outcomes": {
+                "firstReady": "clean",
+                "persistence": "clean",
+                "shadow": "clean",
+                "v1": "clean",
+                "withML": "clean",
+                "withoutML": "clean"
+              }
+            },
+            "last": {
+              "firstDifferentSecond": 59,
+              "firstUsableMs": 59032,
+              "firstUsableSequence": 59,
+              "firstWireMs": 59032,
+              "firstWireSequence": 59,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 2944,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 2944,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            }
+          },
+          "seed": 12109
+        },
+        {
+          "actionSecond": 53,
+          "direction": -1,
+          "rateMilliLpmPerSecond": 400,
+          "returns": {
+            "crossing": {
+              "firstDifferentSecond": 52,
+              "firstUsableMs": 54001,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52032,
+              "firstWireSequence": 52,
+              "followup": {
+                "growing": {
+                  "delayMs": null,
+                  "leadMs": null,
+                  "normalConfirmations": 0,
+                  "pairedReady": false
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": -2053,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "notTimely",
+                "persistence": "notTimely",
+                "shadow": "notTimely",
+                "v1": "notTimely",
+                "withML": "notTimely",
+                "withoutML": "notTimely"
+              }
+            },
+            "early": {
+              "firstDifferentSecond": 49,
+              "firstUsableMs": 54001,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52001,
+              "firstWireSequence": 49,
+              "followup": {
+                "growing": {
+                  "delayMs": null,
+                  "leadMs": null,
+                  "normalConfirmations": 0,
+                  "pairedReady": false
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": -2053,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "notTimely",
+                "persistence": "notTimely",
+                "shadow": "notTimely",
+                "v1": "notTimely",
+                "withML": "notTimely",
+                "withoutML": "notTimely"
+              }
+            },
+            "last": {
+              "firstDifferentSecond": 53,
+              "firstUsableMs": 54001,
+              "firstUsableSequence": 53,
+              "firstWireMs": 53039,
+              "firstWireSequence": 53,
+              "followup": {
+                "growing": {
+                  "delayMs": null,
+                  "leadMs": null,
+                  "normalConfirmations": 0,
+                  "pairedReady": false
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": -2053,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "notTimely",
+                "persistence": "notTimely",
+                "shadow": "notTimely",
+                "v1": "notTimely",
+                "withML": "notTimely",
+                "withoutML": "notTimely"
+              }
+            }
+          },
+          "seed": 12113
+        },
+        {
+          "actionSecond": 59,
+          "direction": 1,
+          "rateMilliLpmPerSecond": 200,
+          "returns": {
+            "crossing": {
+              "firstDifferentSecond": 58,
+              "firstUsableMs": 58049,
+              "firstUsableSequence": 58,
+              "firstWireMs": 58049,
+              "firstWireSequence": 58,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 3972,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 3972,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 951,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            },
+            "early": {
+              "firstDifferentSecond": 52,
+              "firstUsableMs": 54001,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52052,
+              "firstWireSequence": 52,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 3972,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 3972,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 4999,
+              "outcomes": {
+                "firstReady": "clean",
+                "persistence": "clean",
+                "shadow": "clean",
+                "v1": "clean",
+                "withML": "clean",
+                "withoutML": "clean"
+              }
+            },
+            "last": {
+              "firstDifferentSecond": 59,
+              "firstUsableMs": 59056,
+              "firstUsableSequence": 59,
+              "firstWireMs": 59056,
+              "firstWireSequence": 59,
+              "followup": {
+                "growing": {
+                  "delayMs": 1007,
+                  "leadMs": 3972,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1007,
+                  "leadMs": 3972,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            }
+          },
+          "seed": 12133
+        }
+      ],
+      "uniqueEvents": 48
+    },
+    "limit": {
+      "beforeActionAgainstAllReturns": 0,
+      "controls": {
+        "crossing": {
+          "commonReadyNormalSeconds": 5520.0,
+          "distinguishableBeforeAction": 24,
+          "followup": {
+            "growing": {
+              "late": 23,
+              "medianPairedDelayMs": 962.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 32,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 1
+            },
+            "held": {
+              "late": 24,
+              "medianPairedDelayMs": 962.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 40,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 0
+            }
+          },
+          "headroomMs": {
+            "max": 975,
+            "median": 470.5,
+            "min": 0
+          },
+          "normal": {
+            "firstReady": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 30.0,
+              "commonNormalFalseStarts": 46,
+              "events": 0,
+              "falseStarts": 46,
+              "falseStartsPerNormalHour": 30.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "persistence": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 20.869565217391305,
+              "commonNormalFalseStarts": 32,
+              "events": 0,
+              "falseStarts": 32,
+              "falseStartsPerNormalHour": 20.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5760.0,
+              "readiness": 1.0,
+              "readyFrames": 5760,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "shadow": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 22.82608695652174,
+              "commonNormalFalseStarts": 35,
+              "events": 0,
+              "falseStarts": 35,
+              "falseStartsPerNormalHour": 22.82608695652174,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "v1": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 46.95652173913044,
+              "commonNormalFalseStarts": 72,
+              "events": 0,
+              "falseStarts": 72,
+              "falseStartsPerNormalHour": 46.95652173913044,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 30.0,
+              "commonNormalFalseStarts": 46,
+              "events": 0,
+              "falseStarts": 46,
+              "falseStartsPerNormalHour": 30.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withoutML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 30.0,
+              "commonNormalFalseStarts": 46,
+              "events": 0,
+              "falseStarts": 46,
+              "falseStartsPerNormalHour": 30.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            }
+          },
+          "outcomes": {
+            "firstReady": {
+              "clean": 0,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 32,
+              "unmeasured": 0
+            },
+            "persistence": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "shadow": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "v1": {
+              "clean": 0,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 32,
+              "unmeasured": 0
+            },
+            "withML": {
+              "clean": 0,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 32,
+              "unmeasured": 0
+            },
+            "withoutML": {
+              "clean": 0,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 32,
+              "unmeasured": 0
+            }
+          },
+          "pairs": 48
+        },
+        "early": {
+          "commonReadyNormalSeconds": 5520.0,
+          "distinguishableBeforeAction": 32,
+          "followup": {
+            "growing": {
+              "late": 23,
+              "medianPairedDelayMs": 962.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 0,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 24,
+              "unconfirmed": 1
+            },
+            "held": {
+              "late": 24,
+              "medianPairedDelayMs": 962.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 0,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 24,
+              "unconfirmed": 0
+            }
+          },
+          "headroomMs": {
+            "max": 15980,
+            "median": 3000.0,
+            "min": 0
+          },
+          "normal": {
+            "firstReady": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.6521739130434783,
+              "commonNormalFalseStarts": 1,
+              "events": 0,
+              "falseStarts": 1,
+              "falseStartsPerNormalHour": 0.6521739130434783,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "persistence": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5760.0,
+              "readiness": 1.0,
+              "readyFrames": 5760,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "shadow": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.0,
+              "commonNormalFalseStarts": 0,
+              "events": 0,
+              "falseStarts": 0,
+              "falseStartsPerNormalHour": 0.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "v1": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 14.347826086956522,
+              "commonNormalFalseStarts": 22,
+              "events": 0,
+              "falseStarts": 22,
+              "falseStartsPerNormalHour": 14.347826086956522,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.6521739130434783,
+              "commonNormalFalseStarts": 1,
+              "events": 0,
+              "falseStarts": 1,
+              "falseStartsPerNormalHour": 0.6521739130434783,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withoutML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 0.6521739130434783,
+              "commonNormalFalseStarts": 1,
+              "events": 0,
+              "falseStarts": 1,
+              "falseStartsPerNormalHour": 0.6521739130434783,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            }
+          },
+          "outcomes": {
+            "firstReady": {
+              "clean": 31,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 1,
+              "unmeasured": 0
+            },
+            "persistence": {
+              "clean": 24,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            },
+            "shadow": {
+              "clean": 24,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 0,
+              "unmeasured": 0
+            },
+            "v1": {
+              "clean": 16,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 16,
+              "unmeasured": 0
+            },
+            "withML": {
+              "clean": 31,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 1,
+              "unmeasured": 0
+            },
+            "withoutML": {
+              "clean": 31,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 1,
+              "unmeasured": 0
+            }
+          },
+          "pairs": 48
+        },
+        "last": {
+          "commonReadyNormalSeconds": 5520.0,
+          "distinguishableBeforeAction": 0,
+          "followup": {
+            "growing": {
+              "late": 23,
+              "medianPairedDelayMs": 962.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 46,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 1
+            },
+            "held": {
+              "late": 24,
+              "medianPairedDelayMs": 962.0,
+              "medianTimelyLeadMs": 9949.5,
+              "normalConfirmations": 48,
+              "timely": 24,
+              "timelyWithoutNormalConfirmation": 0,
+              "unconfirmed": 0
+            }
+          },
+          "headroomMs": {
+            "max": 0,
+            "median": 0.0,
+            "min": 0
+          },
+          "normal": {
+            "firstReady": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 31.304347826086957,
+              "commonNormalFalseStarts": 48,
+              "events": 0,
+              "falseStarts": 48,
+              "falseStartsPerNormalHour": 31.304347826086957,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "persistence": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 26.08695652173913,
+              "commonNormalFalseStarts": 40,
+              "events": 0,
+              "falseStarts": 40,
+              "falseStartsPerNormalHour": 25.0,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5760.0,
+              "readiness": 1.0,
+              "readyFrames": 5760,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "shadow": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 31.304347826086957,
+              "commonNormalFalseStarts": 48,
+              "events": 0,
+              "falseStarts": 48,
+              "falseStartsPerNormalHour": 31.304347826086957,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "v1": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 37.82608695652174,
+              "commonNormalFalseStarts": 58,
+              "events": 0,
+              "falseStarts": 58,
+              "falseStartsPerNormalHour": 37.82608695652174,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 31.304347826086957,
+              "commonNormalFalseStarts": 48,
+              "events": 0,
+              "falseStarts": 48,
+              "falseStartsPerNormalHour": 31.304347826086957,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            },
+            "withoutML": {
+              "beforeActionMisses": 0,
+              "commonFalseStartsPerNormalHour": 31.304347826086957,
+              "commonNormalFalseStarts": 48,
+              "events": 0,
+              "falseStarts": 48,
+              "falseStartsPerNormalHour": 31.304347826086957,
+              "inoperableEvents": 0,
+              "labeledFrames": 5760,
+              "lateEvents": 0,
+              "medianTimelyObservedLeadSeconds": null,
+              "medianTimelyReceivedLeadSeconds": null,
+              "missedEvents": 0,
+              "normalReadySeconds": 5520.0,
+              "readiness": 0.9666666666666667,
+              "readyFrames": 5568,
+              "timelyEvents": 0,
+              "unlabeledStarts": 0
+            }
+          },
+          "outcomes": {
+            "firstReady": {
+              "clean": 0,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 32,
+              "unmeasured": 0
+            },
+            "persistence": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "shadow": {
+              "clean": 0,
+              "notTimely": 24,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 24,
+              "unmeasured": 0
+            },
+            "v1": {
+              "clean": 0,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 32,
+              "unmeasured": 0
+            },
+            "withML": {
+              "clean": 0,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 32,
+              "unmeasured": 0
+            },
+            "withoutML": {
+              "clean": 0,
+              "notTimely": 16,
+              "otherFalseStart": 0,
+              "sameAfterFork": 0,
+              "shared": 32,
+              "unmeasured": 0
+            }
+          },
+          "pairs": 48
+        }
+      },
+      "delivery": {
+        "compute_ms": 0,
+        "delay_ms": 3000,
+        "omit": false,
+        "wait_ms": 2000
+      },
+      "events": {
+        "firstReady": {
+          "beforeActionMisses": 16,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 16,
+          "medianTimelyObservedLeadSeconds": 9.0,
+          "medianTimelyReceivedLeadSeconds": 7.469,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 32,
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 8.0,
+          "medianTimelyReceivedLeadSeconds": 7.9465,
+          "missedEvents": 0,
+          "normalReadySeconds": 3456.0,
+          "readiness": 1.0,
+          "readyFrames": 5760,
+          "timelyEvents": 24,
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 7.0,
+          "medianTimelyReceivedLeadSeconds": 6.9510000000000005,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 24,
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "beforeActionMisses": 16,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 16,
+          "medianTimelyObservedLeadSeconds": 10.0,
+          "medianTimelyReceivedLeadSeconds": 8.4725,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 32,
+          "unlabeledStarts": 0
+        },
+        "withML": {
+          "beforeActionMisses": 16,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 16,
+          "medianTimelyObservedLeadSeconds": 9.0,
+          "medianTimelyReceivedLeadSeconds": 7.469,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 32,
+          "unlabeledStarts": 0
+        },
+        "withoutML": {
+          "beforeActionMisses": 16,
+          "commonFalseStartsPerNormalHour": 0.0,
+          "commonNormalFalseStarts": 0,
+          "events": 48,
+          "falseStarts": 0,
+          "falseStartsPerNormalHour": 0.0,
+          "inoperableEvents": 0,
+          "labeledFrames": 5760,
+          "lateEvents": 16,
+          "medianTimelyObservedLeadSeconds": 9.0,
+          "medianTimelyReceivedLeadSeconds": 7.469,
+          "missedEvents": 0,
+          "normalReadySeconds": 3216.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 5568,
+          "timelyEvents": 32,
+          "unlabeledStarts": 0
+        }
+      },
+      "examples": [
+        {
+          "actionSecond": 59,
+          "direction": -1,
+          "rateMilliLpmPerSecond": 200,
+          "returns": {
+            "crossing": {
+              "firstDifferentSecond": 58,
+              "firstUsableMs": 58025,
+              "firstUsableSequence": 58,
+              "firstWireMs": 58025,
+              "firstWireSequence": 58,
+              "followup": {
+                "growing": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 975,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            },
+            "early": {
+              "firstDifferentSecond": 52,
+              "firstUsableMs": 54000,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52028,
+              "firstWireSequence": 52,
+              "followup": {
+                "growing": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 5000,
+              "outcomes": {
+                "firstReady": "clean",
+                "persistence": "clean",
+                "shadow": "clean",
+                "v1": "shared",
+                "withML": "clean",
+                "withoutML": "clean"
+              }
+            },
+            "last": {
+              "firstDifferentSecond": 59,
+              "firstUsableMs": 59032,
+              "firstUsableSequence": 59,
+              "firstWireMs": 59032,
+              "firstWireSequence": 59,
+              "followup": {
+                "growing": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            }
+          },
+          "seed": 12109
+        },
+        {
+          "actionSecond": 53,
+          "direction": -1,
+          "rateMilliLpmPerSecond": 400,
+          "returns": {
+            "crossing": {
+              "firstDifferentSecond": 52,
+              "firstUsableMs": 54000,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52032,
+              "firstWireSequence": 52,
+              "followup": {
+                "growing": {
+                  "delayMs": 1000,
+                  "leadMs": 0,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1000,
+                  "leadMs": 0,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "notTimely",
+                "shadow": "notTimely",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            },
+            "early": {
+              "firstDifferentSecond": 49,
+              "firstUsableMs": 52000,
+              "firstUsableSequence": 49,
+              "firstWireMs": 52000,
+              "firstWireSequence": 49,
+              "followup": {
+                "growing": {
+                  "delayMs": 1000,
+                  "leadMs": 0,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1000,
+                  "leadMs": 0,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 1000,
+              "outcomes": {
+                "firstReady": "clean",
+                "persistence": "notTimely",
+                "shadow": "notTimely",
+                "v1": "shared",
+                "withML": "clean",
+                "withoutML": "clean"
+              }
+            },
+            "last": {
+              "firstDifferentSecond": 53,
+              "firstUsableMs": 54000,
+              "firstUsableSequence": 53,
+              "firstWireMs": 53039,
+              "firstWireSequence": 53,
+              "followup": {
+                "growing": {
+                  "delayMs": 1000,
+                  "leadMs": 0,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 1000,
+                  "leadMs": 0,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "notTimely",
+                "shadow": "notTimely",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            }
+          },
+          "seed": 12113
+        },
+        {
+          "actionSecond": 59,
+          "direction": 1,
+          "rateMilliLpmPerSecond": 200,
+          "returns": {
+            "crossing": {
+              "firstDifferentSecond": 58,
+              "firstUsableMs": 58049,
+              "firstUsableSequence": 58,
+              "firstWireMs": 58049,
+              "firstWireSequence": 58,
+              "followup": {
+                "growing": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 951,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            },
+            "early": {
+              "firstDifferentSecond": 52,
+              "firstUsableMs": 54000,
+              "firstUsableSequence": 52,
+              "firstWireMs": 52052,
+              "firstWireSequence": 52,
+              "followup": {
+                "growing": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 0,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 5000,
+              "outcomes": {
+                "firstReady": "clean",
+                "persistence": "clean",
+                "shadow": "clean",
+                "v1": "shared",
+                "withML": "clean",
+                "withoutML": "clean"
+              }
+            },
+            "last": {
+              "firstDifferentSecond": 59,
+              "firstUsableMs": 59056,
+              "firstUsableSequence": 59,
+              "firstWireMs": 59056,
+              "firstWireSequence": 59,
+              "followup": {
+                "growing": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                },
+                "held": {
+                  "delayMs": 0,
+                  "leadMs": 5000,
+                  "normalConfirmations": 1,
+                  "pairedReady": true
+                }
+              },
+              "headroomMs": 0,
+              "outcomes": {
+                "firstReady": "shared",
+                "persistence": "shared",
+                "shadow": "shared",
+                "v1": "shared",
+                "withML": "shared",
+                "withoutML": "shared"
+              }
+            }
+          },
+          "seed": 12133
+        }
+      ],
+      "uniqueEvents": 48
+    }
+  },
+  "delaySequences": [
+    45,
+    51
+  ],
+  "mode": "SHADOW",
+  "modelSha256": "1703a1d22e4f78114a8a21ec057f40455251bb56dd7125ba6be04fabb02ccb5b",
+  "originalFramesSha256": "3b3572cd886b3f695be749fdbe5f9c52a5125e97a6814e0130b3fe5776e875d3",
+  "promotionEligible": false,
+  "sampleIntervalSeconds": 1,
+  "scheduleAndLabelsSha256": "096a301319d0ff1c9997727c4ba0fd614904e2105a28031784b5f6256dd8b053",
+  "schema": "flow-paired-prefix-1",
+  "seedRange": [
+    12101,
+    12148
+  ],
+  "source": "SYNTHETIC_DEVELOPMENT",
+  "sourceSha256Lf": {
+    "docs/evidence/equipment-ai-flow-ablation.json": "a25eb4725c8314bcf40a0e9790aa54063b0f24252657d552ebf9777a83a03ffa",
+    "docs/evidence/equipment-ai-flow-delivery.json": "4a1a8be517b92b95c9ebad74c0a1ec8c75733d3c768b8ec31b2f0754fe1177d4",
+    "scripts/benchmark_equipment_direction.py": "b7765a08746f66b41c56bbea4ca138790c8dc2cb49c8885bc6dc734f5c707499",
+    "scripts/benchmark_flow_ablation.py": "7ef2848bedb96050ede7565564710fc606ddfdc93d03e26bbb915bb6767bcea7",
+    "scripts/benchmark_flow_confirmation.py": "060e14e66f04a2456632020e791c1dae2c9a5466a81b446b3b8a42319830435f",
+    "scripts/benchmark_flow_delivery.py": "f92f7f28a4421dccaaf1ea778d09b19fd6483b3bb967505e559b6d88e01e6a94",
+    "scripts/benchmark_flow_detection.py": "e6a25b92667f7496952ea0bc9480bacbc3e8aa2b094b966f681b9afe422ce6a3",
+    "scripts/benchmark_flow_prefix.py": "cec9c868990dd80c964f64d1d13b85b65b4f5f105901dcb6a7d1523de59ad15a",
+    "scripts/build_flow_risk_training_fixture.py": "57246890688f20cd485965da99b991c9be837b4caa99d7d0831f1c43e80ce80a",
+    "scripts/evaluate_flow_holdout.py": "c0f8c8f68b63a0bced7e91f793ba77032c5dbde6efcc8338bca339015c29685e",
+    "scripts/flow_holdout_input.py": "25851e0a88e5c38c610bff5e0de7d4c9144f224f3f8e0ede50cdb4689ed1edbd",
+    "scripts/flow_holdout_replay.py": "da2c972a0f561af22eae15e346dd17889852b45d4f6ae4c73dbc01675af7b407",
+    "scripts/flow_persistence_baseline.py": "8989299ec33c6ed18b67b8eb6a6472cee85aaf33a3c2ab4a2d7d83f01b244752",
+    "scripts/replay_flow_early_warning.py": "e388ccaffdd886bf409161ad7a7a0d8fa5c46104a77d5d17e0ea528c1da48947",
+    "src/aegis/evaluation.py": "9e07965b384d2073be946109725de5e338d1a015706be7b0fad6568caed2438e",
+    "src/aegis/flow_early_warning.py": "bdeae702bdedbf57d0a3cb08686fa3cc7819d19479cb5aff5703a4b247108459",
+    "src/aegis/flow_forecast.py": "2fc4ad14085e149040df1ae7e422be8c457fff2d744e759d3cb1f2d7c4d129a8",
+    "src/aegis/flow_risk_model.py": "dec79ee72d25aa218087c7ac95c6ea57b7b50c2ab2699e097b796dbcbe8d0d5c"
+  }
+}
