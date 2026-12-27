@@ -1,4 +1,4 @@
-import { signalLabels, type Device, type Observation, type Snapshot } from './data';
+import { compareObservationTime, signalLabels, type Device, type Observation, type Snapshot } from './data';
 
 export const PACKET_CAPACITY = 120;
 
@@ -15,6 +15,13 @@ export interface PacketRow {
 }
 
 export type PacketBuffers = Record<string, readonly PacketRow[]>;
+
+export function observationEvent(device:Device|undefined, observation:Observation, time=Date.parse(observation.observedAtUtc)) {
+  const {signalKey,observedAtUtc} = observation;
+  return device?.review?.events.find(item => item.relatedSignalKeys.includes(signalKey)
+    && compareObservationTime(time,observedAtUtc,item.startAtUtc) >= 0
+    && compareObservationTime(time,observedAtUtc,item.lastAtUtc) <= 0);
+}
 
 export function extendPacketWindow(rows: readonly PacketRow[], newestFirst: readonly PacketRow[]) {
   const shown = new Set(rows.map(row => row.key));
@@ -43,8 +50,7 @@ export function appendPackets(previous: PacketBuffers, snapshot: Snapshot): Pack
       const lastTime = lastSeen.get(signalKey);
       if (lastTime !== undefined && (time < lastTime ||
         (time === lastTime && previousRows.some(row => row.key === key)))) return [];
-      const event = device.review?.events.some(item => item.relatedSignalKeys.includes(signalKey)
-        && Date.parse(item.startAtUtc) <= time && time <= Date.parse(item.lastAtUtc));
+      const event = observationEvent(device,observation,time);
       const issue = device.diagnostics?.evaluation === 'ANOMALOUS' &&
         device.diagnostics.issues.some(item => item.signalKey === signalKey);
       const collectorSequence = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}:(\d+):([^:]+)$/i.exec(observationId);

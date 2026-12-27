@@ -1,9 +1,10 @@
 import {memo, useState, type KeyboardEvent} from 'react';
-import {Activity, ChevronLeft, ChevronRight, Fingerprint} from 'lucide-react';
+import {Activity, ChevronLeft, ChevronRight, Fingerprint, TriangleAlert} from 'lucide-react';
 import {Tabs} from 'radix-ui';
 import {equipmentFeatures, flowForecastFeatures, formatValue, signalLabels, type ControlAdvisory, type Device, type EquipmentDiagnosis, type FlowEarlyWarning, type FlowEarlyWarningReason, type FlowForecast, type FlowForecastReason, type InferenceStatus, type Observation} from './data';
 import './workbench-inspector.css';
 import EquipmentTrace from './EquipmentTrace';
+import {observationEvent} from './workbench-data';
 
 type Evidence = {
   bytes: Uint8Array;
@@ -77,7 +78,7 @@ function FlowForecastPanel({forecast, moduleName, available, paused}: {
     </p>
     <dl className="wb-flow-score">
       <div><dt><span className="wb-mono">5</span>초 위험 점수</dt><dd><strong>{ready?.riskScore.toFixed(2) ?? '—'}</strong>
-        {ready && <small> / 1</small>}</dd></div>
+        {ready && <small>점 · 0 – 1</small>}</dd></div>
       {ready && <div className="wb-flow-threshold"><dt>검증 기준</dt><dd className="wb-mono">{ready.threshold.toFixed(2)}</dd></div>}
     </dl>
     {ready ? <>
@@ -118,8 +119,8 @@ function FlowWarning({advisory, moduleName, available, paused}: {
     </p>
     <dl className="wb-flow-score">
       <div><dt>이상 점수</dt><dd><strong>{ready?.score.toFixed(2) ?? '—'}</strong>
-        {ready && <small> / 1</small>}</dd></div>
-      {ready?.warning && <div className="wb-flow-alarm"><dt>상태</dt><dd>조기 경보</dd></div>}
+        {ready && <small>점 · 0 – 1</small>}</dd></div>
+      {ready?.warning && <div className="wb-flow-alarm"><dt>상태</dt><dd><TriangleAlert size={15} aria-hidden="true"/>조기 경보</dd></div>}
     </dl>
     {ready && <p className="wb-flow-calculation">예상 절대 편차 ÷ 기준, 최대 <span className="wb-mono">1</span></p>}
     <h4 className="wb-inspector-subheading">관측 근거</h4>
@@ -193,10 +194,7 @@ function Diagnosis({device, observation, inference, flowAvailable = false, forec
   const diagnosis = inference?.state === 'ACTIVE' ? inference.diagnosis : undefined;
   const attributions = [...(diagnosis?.attribution ?? [])].sort((a, b) => b.importance - a.importance).slice(0, 4);
   const issue = device?.diagnostics?.issues.find(item => item.signalKey === observation?.signalKey);
-  const review = device?.review;
-  const observed = observation ? Date.parse(observation.observedAtUtc) : NaN;
-  const event = observation && review?.events.find(item =>
-    item.relatedSignalKeys.includes(observation.signalKey) && observed >= Date.parse(item.startAtUtc) && observed <= Date.parse(item.lastAtUtc));
+  const event = observation && observationEvent(device,observation);
 
   return <section className="wb-inspector-section" aria-labelledby="wb-ml-heading">
     <header className="wb-inspector-heading">

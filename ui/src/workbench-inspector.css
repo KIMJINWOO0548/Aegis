@@ -72,7 +72,7 @@
 }
 
 .wb-flow-heading h3 {
-  font-size: 13px;
+  font-size: var(--reading-size,13px);
   font-weight: 650;
 }
 
@@ -82,7 +82,7 @@
 .wb-flow-score dt,
 .wb-flow-evidence dt {
   color: var(--text-secondary, #a1a1aa);
-  font-size: 11px;
+  font-size: var(--reading-size,13px);
 }
 
 .wb-flow-context > span {
@@ -102,6 +102,7 @@
 
 .wb-flow-score {
   align-items: end;
+  flex-wrap: wrap;
   padding-top: 8px;
   margin: 0 0 3px;
 }
@@ -116,11 +117,12 @@
 }
 
 .wb-flow-score strong {
-  font-size: 22px;
+  font-size: 32px;
   font-weight: 650;
 }
 
 .wb-flow-score small {
+  font-size: var(--reading-size,13px);
   color: var(--text-secondary, #a1a1aa);
 }
 
@@ -130,6 +132,9 @@
 }
 
 .wb-flow-alarm dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   color: var(--status-warn, #f59e0b);
   font-size: 12px;
   font-weight: 650;

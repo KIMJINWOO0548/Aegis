@@ -28,6 +28,23 @@ function sample(sequence: number, at = sequence, packet?: Observation['packet'])
 }
 
 describe('workbench evidence', () => {
+  it('ties packet anomaly links only to observations inside the full precision event window', () => {
+    const snapshot = sample(1,123);
+    const device = snapshot.devices[0];
+    const startAtUtc = '2026-01-01T00:00:00.1234567Z';
+    device.review = {
+      algorithmVersion:'flow-review-dotnet-dev-1',state:'READY',observedAtUtc:startAtUtc,
+      rawErrorLpm:null,trendErrorLpm:null,contextReason:null,eventCount:1,omittedEventCount:0,
+      events:[{eventId:1,disposition:'UNRESOLVED',startAtUtc,lastAtUtc:startAtUtc,
+        sampleCount:1,peakDeviationLpm:1,endReason:null,relatedSignalKeys:['actualFlowLpm']}],
+    };
+    const matches = (fraction:string) => {
+      device.observations[0].observedAtUtc = `2026-01-01T00:00:00.${fraction}Z`;
+      return appendPackets({},snapshot)[deviceId][0].anomalous;
+    };
+    expect(['1234566','1234567','12345670','1234568'].map(matches)).toEqual([false,true,true,false]);
+  });
+
   it('appends rows without shifting the viewed window or evicting its selected record', () => {
     let received = appendPackets({}, sample(0));
     const first = extendPacketWindow([],received[deviceId]).rows;

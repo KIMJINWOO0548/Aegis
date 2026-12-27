@@ -2,14 +2,17 @@ import {lazy, memo, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, 
 import {
   Activity, Archive, ArrowRight, AudioLines, BrainCircuit, ChevronRight, CircleHelp, Command,
   Cpu, Download, Gauge, Hash, ListTree, LockKeyhole, Menu, Pause, Play, Radio, RefreshCw,
-  FlaskConical, Search, Server, Settings2, ShieldCheck, TriangleAlert,
+  CircleCheck, FlaskConical, OctagonAlert, Search, Server, Settings2, ShieldCheck, TriangleAlert,
 } from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Card} from '@/components/ui/card';
 import {Input} from '@/components/ui/input';
 import {useDashboard} from './use-dashboard';
 import {currentEquipmentDiagnosis, formatValue, fresh, isCurrent, signalLabels, tagState, type Device, type Observation, type Point, type Snapshot} from './data';
-import LiveSignalChart from './LiveSignalChart';
+import LiveSignalChart, {incidentMarks, type IncidentMark} from './LiveSignalChart';
+import SignalOriginDialog, {fromMark, signalRange, type SignalOrigin} from './SignalOrigin';
+import ModuleList, {ModuleLevelBadge} from './ModuleList';
+import {rankedModules} from './module-status';
 import WorkbenchInspector from './WorkbenchInspector';
 import StoredHistory from './StoredHistory';
 import Incidents, {type IncidentArchiveTarget} from './Incidents';
@@ -33,10 +36,12 @@ const views = {
 type View = keyof typeof views;
 const emptyPackets: readonly PacketRow[] = [];
 const emptyPoints: Point[] = [];
-const packetRowHeight = 36;
 const packetOverscan = 4;
-const formatRatio = (value?: number) => value === undefined ? '—' : `${(100 * value).toFixed(1)}%`;
+const riskSegments = [1,2,3,4,5,6,7,8];
 const utcClock = (stamp: string) => stamp.slice(11, 23);
+const qualityLabels = {
+  CURRENT:'수신', HISTORY:'이력', RESTORED:'복원', FIXTURE:'예제', ABSENT:'대기', BAD:'불량', MISSING:'결측',
+};
 
 function Unlock({unlock,recheckSession,sessionUnavailable,error,checking}:{
   unlock:(token:string)=>Promise<void>;recheckSession:()=>Promise<void>;sessionUnavailable:boolean;error:string|null;checking:boolean;
@@ -81,58 +86,66 @@ function usePacketHashes(rows: readonly PacketRow[], selected: PacketRow | undef
 function RiskGauge({score}: {score?:number}) {
   return <span className="wb-risk" data-unavailable={score === undefined}>
     <span className="wb-risk-track" aria-hidden="true">
-      {Array.from({length:8},(_,index) => <i key={index} data-filled={score !== undefined && index < Math.ceil(score*8)}
+      {riskSegments.map(segment => <i key={segment} data-filled={score !== undefined && segment <= Math.ceil(score*riskSegments.length)}
         data-level={score === undefined ? undefined : score < .4 ? 'low' : score < .75 ? 'mid' : 'high'}/>)}
     </span>
     <span className="wb-mono">{score === undefined ? '—' : score.toFixed(2)}</span>
   </span>;
 }
 
-const PacketRecord = memo(function PacketRecord({row, rowIndex, active, digest, onSelect}: {
+const PacketRecord = memo(function PacketRecord({row, rowIndex, active, digest, onSelect, onOrigin}: {
   row:PacketRow;rowIndex:number;active:boolean;digest:string|null|undefined;onSelect:(row:PacketRow)=>void;
+  onOrigin:(row:PacketRow)=>void;
 }) {
+  const Icon = row.anomalous || row.status === 'BAD' ? OctagonAlert : row.status === 'GOOD' ? CircleCheck : TriangleAlert;
   return <tr aria-rowindex={rowIndex} data-anomalous={row.anomalous} data-selected={active} onClick={() => onSelect(row)}>
     <td><button type="button" className="wb-row-button wb-mono" aria-pressed={active} aria-controls="wb-packet-inspector"
-      aria-label={`Inspect ${row.channel} packet at ${utcClock(row.atUtc)} UTC`}
-      onClick={event => { event.stopPropagation();onSelect(row); }}>
-      <time dateTime={row.atUtc} title={row.atUtc}>{utcClock(row.atUtc)}</time></button></td>
+      aria-haspopup={row.anomalous ? 'dialog' : undefined}
+      aria-label={row.anomalous ? `${row.channel} 이상 시점 ${utcClock(row.atUtc)} UTC 원본 신호 열기` : `Inspect ${row.channel} packet at ${utcClock(row.atUtc)} UTC`}
+      onClick={event => { event.stopPropagation();if (row.anomalous) onOrigin(row); else onSelect(row); }}>
+      <time dateTime={row.observation.observedAtUtc} title={row.observation.observedAtUtc}>{utcClock(row.atUtc)}</time></button></td>
     <td title={row.observation.signalKey}>{row.channel}</td>
     <td className="wb-mono" title={row.observation.observationId}>{row.sequence ?? '—'}</td>
     <td><RiskGauge score={row.risk}/></td>
-    <td><span className="wb-packet-state" data-status={row.status}><i aria-hidden="true"/>{row.status}</span></td>
+    <td><span className="wb-packet-state" data-status={row.status}><Icon size={14} aria-hidden="true"/>{row.status}</span></td>
     <td className="wb-mono wb-hash" title={digest ?? undefined}>{digest?.slice(0,12) ?? '—'}</td>
   </tr>;
 });
 
-const PacketTable = memo(function PacketTable({rows, selected, digests, onSelect, filtered, hasPackets, pending, onShowLatest}: {
+const PacketTable = memo(function PacketTable({rows, selected, digests, onSelect, onOrigin, filtered, hasPackets, pending, onShowLatest}: {
   rows:readonly PacketRow[];selected:PacketRow|undefined;digests:ReadonlyMap<PacketRow,string|null>;
+  onOrigin:(row:PacketRow)=>void;
   onSelect:(row:PacketRow)=>void;filtered:boolean;hasPackets:boolean;pending:number;onShowLatest:()=>void;
 }) {
-  const scroll = useRef<HTMLDivElement>(null);
-  const jumpAfterUpdate = useRef(false);
+  const scroll = useRef<HTMLElement>(null);
+  const jumpAfterUpdate = useRef<readonly PacketRow[] | null>(null);
   const [scrollTop,setScrollTop] = useState(0);
   const [height,setHeight] = useState(350);
+  const [packetRowHeight,setPacketRowHeight] = useState(36);
   useEffect(() => {
     const container = scroll.current;
     if (!container) return;
-    const observer = new ResizeObserver(([entry]) => setHeight(entry.contentRect.height));
+    const observer = new ResizeObserver(([entry]) => {
+      setHeight(entry.contentRect.height);
+      setPacketRowHeight(Number(getComputedStyle(container).getPropertyValue('--row-height')));
+    });
     observer.observe(container);
     return () => observer.disconnect();
   },[]);
-  function scrollToLatest() {
+  const scrollToLatest = useCallback(() => {
     const container = scroll.current;
     if (!container) return;
     container.scrollTop = container.scrollHeight;
     setScrollTop(container.scrollTop);
-  }
+  },[]);
   useLayoutEffect(() => {
-    if (!jumpAfterUpdate.current) return;
-    jumpAfterUpdate.current = false;
+    if (!jumpAfterUpdate.current || jumpAfterUpdate.current === rows) return;
+    jumpAfterUpdate.current = null;
     scrollToLatest();
-  },[rows]);
+  },[rows,scrollToLatest]);
   function showLatest() {
     if (pending) {
-      jumpAfterUpdate.current = true;
+      jumpAfterUpdate.current = rows;
       onShowLatest();
     } else {
       scrollToLatest();
@@ -154,20 +167,21 @@ const PacketTable = memo(function PacketTable({rows, selected, digests, onSelect
         <span id="wb-pending-packets" className="sr-only">{pending} new packets in the buffer</span>
       </div>
     </header>
-    <div className="wb-table-scroll" ref={scroll} role="region" aria-label="Raw packets" tabIndex={0}
+    {/* biome-ignore lint/a11y/noNoninteractiveTabindex: keyboard users can scroll both axes without entering every virtual row. */}
+    <section className="wb-table-scroll" ref={scroll} aria-label="Raw packets" tabIndex={0}
       onScroll={event => setScrollTop(event.currentTarget.scrollTop)}>
       <table className="wb-table" aria-rowcount={rows.length+1}>
         <thead><tr><th scope="col">Time <small>UTC</small></th><th scope="col">Channel</th><th scope="col">Sequence ID</th>
           <th scope="col">AI Risk Score</th><th scope="col">Status</th><th scope="col">SHA-256</th></tr></thead>
         <tbody>
-          {start > 0&&<tr className="wb-virtual-space" aria-hidden="true"><td colSpan={6} style={{height:start * packetRowHeight}}/></tr>}
+          {start > 0&&<tr className="wb-virtual-space" inert><td colSpan={6} style={{height:start * packetRowHeight}}/></tr>}
           {rows.slice(start,end).map((row,index) => <PacketRecord key={row.key} row={row} rowIndex={start + index + 2} active={selected?.key === row.key}
-            digest={row.observation.packet?.sha256 ?? digests.get(row)} onSelect={onSelect}/>)}
-          {end < rows.length&&<tr className="wb-virtual-space" aria-hidden="true"><td colSpan={6} style={{height:(rows.length - end) * packetRowHeight}}/></tr>}
+            digest={row.observation.packet?.sha256 ?? digests.get(row)} onSelect={onSelect} onOrigin={onOrigin}/>)}
+          {end < rows.length&&<tr className="wb-virtual-space" inert><td colSpan={6} style={{height:(rows.length - end) * packetRowHeight}}/></tr>}
         </tbody>
       </table>
-      {!rows.length&&<div className="wb-empty"><Radio size={19} aria-hidden="true"/><p>{filtered ? '필터와 일치하는 패킷이 없습니다.' : '수신된 관측 레코드가 없습니다.'}</p></div>}
-    </div>
+      {!rows.length&&<div className="wb-empty"><Radio size={19} aria-hidden="true"/><p>{filtered ? '일치하는 패킷이 없습니다. 검색어를 지워 전체 목록을 확인하세요.' : '수신된 관측 레코드가 없습니다.'}</p></div>}
+    </section>
   </section>;
 });
 
@@ -176,18 +190,18 @@ function Metrics({inference, selected, digest}: {inference:Snapshot['inference']
   const advertised = selected?.observation.packet?.bytesBase64 ? selected.observation.packet.sha256 : undefined;
   const integrity = !digest ? '—' : advertised ? (digest === advertised.toLowerCase() ? 'VALID' : 'MISMATCH') : 'Computed';
   const indicators = [
-    {label:'Inference Latency', icon:Gauge, value:model?.latencyMs === undefined ? '—' : model.latencyMs.toFixed(1), unit:model?.latencyMs === undefined ? '' : 'ms', note:model ? 'Model runtime' : 'Model unavailable'},
-    {label:'Model Confidence', icon:BrainCircuit, value:formatRatio(model?.confidence), note:model ? 'Inference result' : 'Awaiting model'},
-    {label:'Anomaly Score', icon:Activity, value:(model?.anomalyScore ?? selected?.risk)?.toFixed(2) ?? '—', note:'Normalized risk'},
-    {label:'Hash Integrity', icon:ShieldCheck, value:integrity, note:advertised ? 'Source SHA-256' : 'Record SHA-256'},
+    {label:'Inference Latency', icon:Gauge, value:model?.latencyMs?.toFixed(1) ?? '—', unit:'ms', note:'상한 기준 미설정'},
+    {label:'Model Confidence', icon:BrainCircuit, value:model?.confidence === undefined ? '—' : (100*model.confidence).toFixed(1), unit:'%', note:'척도 0 – 100 %'},
+    {label:'Anomaly Score', icon:Activity, value:(model?.anomalyScore ?? selected?.risk)?.toFixed(2) ?? '—', unit:'점', note:'척도 0 – 1 점'},
+    {label:'Hash Integrity', icon:ShieldCheck, value:integrity, note:advertised ? '원본 SHA-256 대조' : 'SHA-256 · 대조 불가'},
   ];
-  return <div className="wb-kpis" aria-label="Key indicators">
+  return <section className="wb-kpis" aria-label="Key indicators">
     {indicators.map(({label,icon:Icon,value,unit,note}) => <div className="wb-kpi" key={label}>
       <span className="wb-kpi-label"><Icon size={13} aria-hidden="true"/>{label}</span>
-      <div><strong className="wb-mono" data-value={value}>{value}</strong>{unit&&<span className="wb-mono wb-kpi-unit">{unit}</span>}</div>
-      <span className="wb-kpi-note">{note}</span>
+      <div><strong className={unit ? 'wb-mono wb-kpi-number' : 'wb-mono'} data-value={value}>{value}</strong>{unit&&<span className="wb-mono wb-kpi-unit">{unit}</span>}</div>
+      <span className="wb-kpi-note wb-mono">{note}</span>
     </div>)}
-  </div>;
+  </section>;
 }
 
 type Dashboard = ReturnType<typeof useDashboard>;
@@ -211,6 +225,7 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
   const [selectedDevice,setSelectedDevice] = useState('');
   const [signal,setSignal] = useState('actualFlowLpm');
   const [selection,setSelection] = useState<{deviceId:string;row:PacketRow}>();
+  const [origin,setOrigin] = useState<SignalOrigin>();
   const [frozen,setFrozen] = useState<Pick<Dashboard,'snapshot'|'history'|'packets'|'now'|'streamEpoch'|'forecastSources'> & {available:boolean}>();
   const [archive,setArchive] = useState<{signal?:string;incident?:IncidentArchiveTarget;returnView:View}>();
   const [lastIncident,setLastIncident] = useState<string>();
@@ -221,6 +236,8 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
   const device:Device|undefined = devices.find(item => item.deviceId === selectedDevice) ?? devices[0];
   const deviceId = device?.deviceId;
   const available = dashboard.connected && !dashboard.error;
+  const modules = useMemo(() => rankedModules(snapshot,now,available,!!frozen),[snapshot,now,available,frozen]);
+  const activeModule = modules.find(item => item.device.deviceId === deviceId);
   const warningAt = device?.diagnostics?.earlyWarning?.observedAtUtc;
   const snapshotCurrent = isCurrent(snapshot,device,now,frozen?.available ?? available);
   const equipmentDiagnosis = currentEquipmentDiagnosis(snapshot,device,now,available,!!frozen);
@@ -250,6 +267,7 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
   const state = tagState(snapshot,device,observation,now,available);
   const events = device?.review?.events;
   const incidents = useMemo(() => events?.filter(event => event.relatedSignalKeys.includes(signal)),[events,signal]);
+  const marks = useMemo(() => incidentMarks(points,incidents),[points,incidents]);
   const {getLiveHistory,subscribeLiveHistory} = dashboard;
   const liveSource = useMemo(() => !frozen && deviceId ? {
     getPoints: () => getLiveHistory()[deviceId]?.[signal] ?? emptyPoints,
@@ -274,6 +292,16 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
     setSelection({deviceId,row});
     if (matchMedia('(max-width: 1040px)').matches) document.getElementById('wb-packet-inspector')?.scrollIntoView({block:'start'});
   },[deviceId]);
+  const inspectOrigin = useCallback((row:PacketRow) => {
+    if (!deviceId) return;
+    const channel = row.observation.signalKey;
+    const series = (frozen?.history ?? getLiveHistory())[deviceId]?.[channel] ?? emptyPoints;
+    setSelection({deviceId,row});
+    setOrigin({deviceId,signal:channel,points:series,observation:row.observation});
+  },[deviceId,frozen,getLiveHistory]);
+  const inspectMark = useCallback((mark:IncidentMark, series:readonly Point[]) => {
+    if (deviceId) setOrigin(fromMark(deviceId,signal,mark,series));
+  },[deviceId,signal]);
 
   useEffect(() => {
     function shortcut(event: KeyboardEvent) {
@@ -337,21 +365,21 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
           <span className="wb-status-pill" data-ok={model} title={snapshot?.inference.message}>{model ? 'Active' : 'Unregistered'}</span>
         </div>
       </section>
+      <ModuleList modules={modules} selectedId={deviceId} onSelect={id => {
+        if (id !== deviceId) {setSelectedDevice(id);setSelection(undefined);}
+        show(view === 'archive' ? 'signals' : view);
+      }}/>
       <section className="wb-channels" aria-labelledby="channel-list-title">
         <header><h2 id="channel-list-title">Sensor channels</h2><span className="wb-mono">{device?.observations.length ?? 0}</span></header>
-        <label className="sr-only" htmlFor="wb-module">Sensor module</label>
-        <select id="wb-module" value={device?.deviceId ?? ''} disabled={!devices.length} onChange={event => {
-          setSelectedDevice(event.target.value);setSelection(undefined);show(view === 'archive' ? 'signals' : view);
-        }}>
-          {!devices.length&&<option value="">모듈 수신 대기</option>}
-          {devices.map(item => <option key={item.deviceId} value={item.deviceId}>{item.moduleId ?? item.deviceId}</option>)}
-        </select>
         <ul>{Object.entries(signalLabels).map(([key,label]) => {
           const reading = device?.observations.find(item => item.signalKey === key);
           const state = tagState(snapshot,device,reading,now,available);
+          const QualityIcon = state === 'CURRENT' ? CircleCheck : state === 'BAD' ? OctagonAlert :
+            state === 'ABSENT' || state === 'FIXTURE' ? CircleHelp : TriangleAlert;
           return <li key={key}><button type="button" className="wb-channel" aria-pressed={signal === key} data-state={state}
             title={key} onClick={() => {setSignal(key);setSelection(undefined);show(view === 'investigate' ? view : 'signals');}}>
-            <i aria-hidden="true"/><span>{label}</span><span className="wb-mono">{formatValue(reading?.value)}</span>
+            <span>{label}</span><span className="wb-mono">{formatValue(reading?.value)}</span>
+            <span className="wb-quality"><QualityIcon size={13} aria-hidden="true"/>{frozen && state === 'CURRENT' ? '정지' : qualityLabels[state]}</span>
           </button></li>;
         })}</ul>
       </section>
@@ -373,32 +401,53 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
           <Metrics inference={snapshot?.inference} selected={selected} digest={digest}/>
           <section className="wb-signal" id="signal-chart-panel" aria-labelledby="signal-chart-title">
             <header className="wb-panel-heading wb-signal-heading">
-              <div><div className="wb-heading-label"><Activity size={15} aria-hidden="true"/><h2 id="signal-chart-title">Signal Monitor</h2></div>
-                <div className="wb-signal-context"><span>{signalLabels[signal]}</span><code>{signal}</code></div></div>
-              <div className="wb-signal-value" data-state={state}><strong className="wb-mono">{formatValue(observation?.value)}</strong>
-                <span>{observation?.unit ?? ''}</span></div>
+              <div className="wb-signal-info">
+                <div className="wb-heading-label"><Activity size={16} aria-hidden="true"/>
+                  <h2 id="signal-chart-title" tabIndex={-1}>{signalLabels[signal] ?? signal}</h2><code>{signal}</code></div>
+                <div className="wb-signal-context">
+                  <code title={deviceId}>{device?.moduleId ?? deviceId ?? '모듈 수신 대기'}</code>
+                  {activeModule && <><ModuleLevelBadge level={activeModule.level}/>
+                    {activeModule.level !== 'normal' && <span>{activeModule.reason}</span>}</>}
+                </div>
+              </div>
+              <div className="wb-signal-reading">
+                <div className="wb-signal-value" data-state={state}><strong className="wb-mono">{formatValue(observation?.value)}</strong>
+                  <span>{observation?.unit ?? ''}</span></div>
+                <span className="wb-signal-range wb-mono">{signalRange(observation)}</span>
+              </div>
             </header>
             {notice&&<p className="wb-notice" role="status">{notice}</p>}
             <div className="wb-chart">
-              {points.length > 0 && <LiveSignalChart points={points} liveSource={liveSource} label={signalLabels[signal] ?? signal}
-                unit={observation?.unit ?? ''} thresholds={observation?.thresholds} incidents={incidents}/>}
+              {points.length > 0 && <LiveSignalChart key={JSON.stringify([deviceId,signal])} points={points} liveSource={liveSource} label={signalLabels[signal] ?? signal}
+                unit={observation?.unit ?? ''} thresholds={observation?.thresholds} incidents={incidents} onInspect={inspectMark}/>}
               {!samples&&<div className="wb-chart-empty wb-empty"><Activity size={20} aria-hidden="true"/><p>표시할 채널 관측값을 기다리는 중입니다.</p></div>}
             </div>
-            <div className="wb-chart-scale wb-mono" aria-label={samples ? 'Time range UTC' : undefined}>
-              {samples&&[points[0],points[points.length-1]].map((point,index) => {
+            <div className="wb-chart-scale wb-mono">
+              {samples&&(['start','end'] as const).map(edge => {
+                const point = edge === 'start' ? points[0] : points[points.length-1];
                 const stamp = new Date(point.t).toISOString();
-                return <time key={index} dateTime={stamp}>{stamp.slice(11,19)}{index === 1 ? ' UTC' : ''}</time>;
+                return <time key={edge} dateTime={stamp}>{stamp.slice(11,19)}{edge === 'end' ? ' UTC' : ''}</time>;
               })}
             </div>
             <footer className="wb-chart-foot">
               <span><i className="wb-legend-signal" aria-hidden="true"/>Signal</span>
               <span><i className="wb-legend-limit" aria-hidden="true"/>{observation?.thresholds ? 'Thresholds' : 'Display guides'}</span>
-              <span><i className="wb-legend-anomaly" aria-hidden="true"/>Anomaly</span>
+              {marks.length ? <div className="wb-anomalies">
+                {marks.map(mark => {
+                  const stamp = mark.point?.observedAtUtc ?? mark.incident.startAtUtc;
+                  return <button className="wb-anomaly-link" type="button"
+                    key={`${mark.incident.startAtUtc}-${mark.incident.eventId}`} aria-haspopup="dialog" onClick={() => inspectMark(mark,points)}>
+                    <OctagonAlert size={15} aria-hidden="true"/>{stamp === mark.incident.startAtUtc ? '이상' : '구간 내 관측'}
+                    <time dateTime={stamp} title={stamp}>{utcClock(new Date(stamp).toISOString())}</time>
+                    <span className="sr-only">UTC 원본 신호 열기</span><ChevronRight size={15} aria-hidden="true"/>
+                  </button>;
+                })}
+              </div> : <span><i className="wb-legend-anomaly" aria-hidden="true"/>Anomaly</span>}
               <span className="wb-chart-source">{frozen ? 'Paused' : source}{!frozen && state !== 'CURRENT' && state !== 'FIXTURE' && ` · ${state.toLowerCase()}`} · <span className="wb-mono">{points.length}</span> samples</span>
             </footer>
           </section>
           <PacketTable key={deviceId} rows={filteredRows} selected={selected} digests={digests} filtered={!!query.trim()}
-            onSelect={inspectPacket} hasPackets={!!rows.length} pending={pending} onShowLatest={showLatest}/>
+            onSelect={inspectPacket} onOrigin={inspectOrigin} hasPackets={!!rows.length} pending={pending} onShowLatest={showLatest}/>
         </> : <div className="instrument-history wb-secondary-view">
           {view === 'lab' && <Suspense fallback={<p role="status">합성 시험 근거를 불러오는 중…</p>}>
             <DiagnosisLab/>
@@ -430,7 +479,8 @@ function Workbench({dashboard}: {dashboard:Dashboard}) {
         forecastAvailable={forecastAvailable} flowPaused={!!frozen} equipmentDiagnosis={equipmentDiagnosis}/>}
     </div>
 
-    <footer className="wb-status" aria-label="Runtime status">
+    {origin && <SignalOriginDialog origin={origin} onClose={() => setOrigin(undefined)}/>}
+    <footer className="wb-status">
       <span><Server size={12} aria-hidden="true"/>ASP.NET Core <i data-ok={dashboard.gatewayConnected} aria-hidden="true"/>{dashboard.gatewayConnected ? 'Connected' : 'Offline'}</span>
       <span title="Selected module browser buffer"><ListTree size={12} aria-hidden="true"/>RingBuffer
         <progress max={PACKET_CAPACITY} value={received.length} aria-label="RingBuffer occupancy"/>

@@ -1,7 +1,7 @@
 import {memo, useEffect, useRef} from 'react';
-import {formatValue, type Point} from './data';
+import {compareObservationTime, formatValue, type Point} from './data';
 
-type IncidentWindow = {startAtUtc: string; lastAtUtc: string};
+type IncidentWindow = {startAtUtc: string; lastAtUtc: string; eventId?: number};
 type SignalLayer = {
   points: readonly Point[];
   incidents?: readonly IncidentWindow[];
@@ -11,12 +11,38 @@ export type LivePointSource = {
   getPoints: () => readonly Point[];
   subscribe: (listener: () => void) => () => void;
 };
-type LiveSignalChartProps = SignalLayer & {label: string; unit: string; liveSource?: LivePointSource};
+export type IncidentMark = {incident:IncidentWindow; point?:Point};
+type DrawnMark = IncidentMark & {x:number; y:number};
+type LiveSignalChartProps = SignalLayer & {
+  label: string; unit: string; liveSource?: LivePointSource;
+  onInspect?:(mark:IncidentMark, points:readonly Point[])=>void;
+};
 
 const maxPlotSamples = 1024;
 const maxIncidentMarks = 32;
 const inset = 9;
 const emptyIncidentWindows: readonly IncidentWindow[] = [];
+
+export function incidentMarks(points:readonly Point[], incidents:readonly IncidentWindow[] = emptyIncidentWindows) {
+  const marks:IncidentMark[] = [];
+  if (!points.length) return marks;
+  const first = Math.max(0, points.length - maxPlotSamples);
+  for (const incident of incidents.slice(-maxIncidentMarks)) {
+    const from = Date.parse(incident.startAtUtc), to = Date.parse(incident.lastAtUtc);
+    if (!Number.isFinite(from) || !Number.isFinite(to) || from > points[points.length-1].t || to < points[first].t || from > to) continue;
+    let left = first, right = points.length;
+    while (left < right) {
+      const mid = (left + right) >>> 1;
+      if (compareObservationTime(points[mid].t,points[mid].observedAtUtc,incident.startAtUtc,from) < 0) left = mid + 1;
+      else right = mid;
+    }
+    while (points[left]?.marker) left++;
+    const sample = points[left];
+    const point = sample && compareObservationTime(sample.t,sample.observedAtUtc,incident.lastAtUtc,to) <= 0 ? sample : undefined;
+    marks.push({incident,point});
+  }
+  return marks;
+}
 
 export function drawLiveSignal(
   context: CanvasRenderingContext2D,
@@ -89,32 +115,17 @@ export function drawLiveSignal(
   if (segmentSize === 1) context.lineTo(previousX + 1, previousY);
   context.stroke();
 
-  const anomalyMarks: [x: number, y: number][] = [];
-  for (let i = Math.max(0, incidents.length - maxIncidentMarks); i < incidents.length; i++) {
-    const from = Date.parse(incidents[i].startAtUtc);
-    const to = Date.parse(incidents[i].lastAtUtc);
-    if (!Number.isFinite(from) || !Number.isFinite(to) || from > end || to < start || from > to) continue;
-
-    let left = first;
-    let right = points.length;
-    while (left < right) {
-      const mid = (left + right) >>> 1;
-      if (points[mid].t < from) left = mid + 1;
-      else right = mid;
-    }
-    const sample = points[left];
-    if (sample && sample.t <= to && sample.v !== null) {
-      anomalyMarks.push([xFor(sample.t), yFor(sample.v)]);
-    } else {
-      anomalyMarks.push([xFor(Math.max(from, start)), inset + 3]);
-    }
-  }
+  if (!incidents.length) return;
+  const anomalyMarks = incidentMarks(points,incidents).map(({incident,point}) => ({
+    incident,point,x:xFor(point?.t ?? Math.max(start,Date.parse(incident.startAtUtc))),
+    y:point?.v == null ? inset + 3 : yFor(point.v),
+  }));
   if (!anomalyMarks.length) return;
 
   context.beginPath();
   context.strokeStyle = '#EF4444';
   context.lineWidth = 1;
-  for (const [x] of anomalyMarks) {
+  for (const {x} of anomalyMarks) {
     context.moveTo(x, inset);
     context.lineTo(x, bottom);
   }
@@ -122,15 +133,17 @@ export function drawLiveSignal(
 
   context.beginPath();
   context.fillStyle = '#EF4444';
-  for (const [x, y] of anomalyMarks) {
+  for (const {x,y} of anomalyMarks) {
     context.moveTo(x + 2, y);
     context.arc(x, y, 2, 0, Math.PI * 2);
   }
   context.fill();
+  return anomalyMarks;
 }
 
-function LiveSignalChart({points, label, unit, incidents, thresholds, liveSource}: LiveSignalChartProps) {
+function LiveSignalChart({points, label, unit, incidents, thresholds, liveSource, onInspect}: LiveSignalChartProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const drawn = useRef<{points:readonly Point[]; marks:DrawnMark[]} | null>(null);
   const layer = useRef<SignalLayer>({points, incidents, thresholds});
   const invalidate = useRef<(() => void) | null>(null);
 
@@ -152,7 +165,8 @@ function LiveSignalChart({points, label, unit, incidents, thresholds, liveSource
         if (canvas.width !== bufferWidth) canvas.width = bufferWidth;
         if (canvas.height !== bufferHeight) canvas.height = bufferHeight;
         context.setTransform(bufferWidth / width, 0, 0, bufferHeight / height, 0, 0);
-        drawLiveSignal(context, width, height, layer.current);
+        const marks = drawLiveSignal(context, width, height, layer.current);
+        drawn.current = marks ? {points:layer.current.points,marks} : null;
       });
     };
     const observer = new ResizeObserver(([entry]) => {
@@ -181,7 +195,16 @@ function LiveSignalChart({points, label, unit, incidents, thresholds, liveSource
 
   const latest = points.at(-1)?.v;
   const description = latest == null ? `${label} 시그널 · 현재 값 없음` : `${label} 시그널 · ${formatValue(latest)} ${unit}`;
+  // Pointer hit testing uses the last painted frame, even if a new snapshot arrived.
+  // The time links below the plot offer the same navigation by keyboard.
   return <canvas ref={canvasRef} className="live-signal-canvas" role="img" aria-label={description}
+    onClick={onInspect && (event => {
+      const frame = drawn.current;
+      if (!frame) return;
+      const x = event.clientX - event.currentTarget.getBoundingClientRect().left;
+      const nearest = frame.marks.reduce((a,b) => Math.abs(b.x-x) < Math.abs(a.x-x) ? b : a);
+      if (Math.abs(nearest.x-x) <= 22) onInspect(nearest,frame.points);
+    })}
     style={{display: 'block', width: '100%', height: '100%'}}>{description}</canvas>;
 }
 
