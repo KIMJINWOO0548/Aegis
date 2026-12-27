@@ -1,0 +1,588 @@
+{
+  "hz": 60,
+  "mode": "SHADOW",
+  "promotionEligible": false,
+  "runs": [
+    {
+      "blockedReason": null,
+      "case": "complete",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "VERIFIED",
+      "group": "control",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": []
+    },
+    {
+      "blockedReason": null,
+      "case": "extra-recurrence",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": 76800,
+      "earliestTick": 75600,
+      "expected": "RECURRENT",
+      "group": "control",
+      "linked": "RECURRENT",
+      "observationOnly": "RECURRENT",
+      "reference": "RECURRENT",
+      "referenceAbsoluteTick": 76800,
+      "referenceTick": 75600,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": []
+    },
+    {
+      "blockedReason": null,
+      "case": "deadline-last",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": 109199,
+      "earliestTick": 107999,
+      "expected": "RECURRENT",
+      "group": "control",
+      "linked": "RECURRENT",
+      "observationOnly": "RECURRENT",
+      "reference": "RECURRENT",
+      "referenceAbsoluteTick": 109199,
+      "referenceTick": 107999,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": []
+    },
+    {
+      "blockedReason": null,
+      "case": "deadline-exact",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "VERIFIED",
+      "group": "control",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": []
+    },
+    {
+      "blockedReason": null,
+      "case": "incomplete",
+      "changedReceipts": [],
+      "claimedEnd": 109199,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "INCONCLUSIVE",
+      "group": "control",
+      "linked": "INCONCLUSIVE",
+      "observationOnly": "INCONCLUSIVE",
+      "reference": "INCONCLUSIVE",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": true,
+      "sourceEnd": 109199,
+      "witnessDifferences": []
+    },
+    {
+      "blockedReason": null,
+      "case": "early-confirmation",
+      "changedReceipts": [],
+      "claimedEnd": 76801,
+      "earliestAbsoluteTick": 76800,
+      "earliestTick": 75600,
+      "expected": "RECURRENT",
+      "group": "control",
+      "linked": "RECURRENT",
+      "observationOnly": "RECURRENT",
+      "reference": "RECURRENT",
+      "referenceAbsoluteTick": 76800,
+      "referenceTick": 75600,
+      "sameVisibleInput": true,
+      "sourceEnd": 76801,
+      "witnessDifferences": []
+    },
+    {
+      "blockedReason": null,
+      "case": "short-cycles",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "INCONCLUSIVE",
+      "group": "control",
+      "linked": "INCONCLUSIVE",
+      "observationOnly": "INCONCLUSIVE",
+      "reference": "INCONCLUSIVE",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": []
+    },
+    {
+      "blockedReason": null,
+      "case": "multiple-confirmations",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": 69600,
+      "earliestTick": 68400,
+      "expected": "RECURRENT",
+      "group": "control",
+      "linked": "RECURRENT",
+      "observationOnly": "RECURRENT",
+      "reference": "RECURRENT",
+      "referenceAbsoluteTick": 69600,
+      "referenceTick": 68400,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": []
+    },
+    {
+      "blockedReason": "INCIDENT_MISMATCH",
+      "case": "header-asset",
+      "changedReceipts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "header",
+      "linked": "BLOCKED",
+      "observationOnly": "RECURRENT",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE",
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": "INCIDENT_MISMATCH",
+      "case": "header-run",
+      "changedReceipts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "header",
+      "linked": "BLOCKED",
+      "observationOnly": "RECURRENT",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE",
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": "INCIDENT_MISMATCH",
+      "case": "header-incident",
+      "changedReceipts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "header",
+      "linked": "BLOCKED",
+      "observationOnly": "RECURRENT",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE",
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": "WORK_MISMATCH",
+      "case": "header-work",
+      "changedReceipts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "header",
+      "linked": "BLOCKED",
+      "observationOnly": "RECURRENT",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE",
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": "WORK_MISMATCH",
+      "case": "header-origin",
+      "changedReceipts": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "claimedEnd": 109201,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "header",
+      "linked": "BLOCKED",
+      "observationOnly": "RECURRENT",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE",
+        "WORK_CLOCK",
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "window-asset",
+      "changedReceipts": [
+        2
+      ],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "window-run",
+      "changedReceipts": [
+        2
+      ],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "window-incident",
+      "changedReceipts": [
+        2
+      ],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "window-work",
+      "changedReceipts": [
+        2
+      ],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "window-reuse",
+      "changedReceipts": [
+        2
+      ],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": true,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WINDOW_SOURCE"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "shift-origin",
+      "changedReceipts": [],
+      "claimedEnd": 109201,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "WORK_CLOCK"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "pad-horizon",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "INCONCLUSIVE",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109199,
+      "witnessDifferences": [
+        "WORK_CLOCK"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "erase-cycle",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "RECURRENT",
+      "referenceAbsoluteTick": 76800,
+      "referenceTick": 75600,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "insert-cycle",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": 76800,
+      "earliestTick": 75600,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "RECURRENT",
+      "observationOnly": "RECURRENT",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "erase-log",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "RECURRENT",
+      "referenceAbsoluteTick": 109199,
+      "referenceTick": 107999,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "insert-log",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": 109199,
+      "earliestTick": 107999,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "RECURRENT",
+      "observationOnly": "RECURRENT",
+      "reference": "VERIFIED",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "move-log",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": 109198,
+      "earliestTick": 107998,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "RECURRENT",
+      "observationOnly": "RECURRENT",
+      "reference": "RECURRENT",
+      "referenceAbsoluteTick": 109199,
+      "referenceTick": 107999,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "RECURRENCE_LOG"
+      ]
+    },
+    {
+      "blockedReason": null,
+      "case": "mask-quality",
+      "changedReceipts": [],
+      "claimedEnd": 109200,
+      "earliestAbsoluteTick": null,
+      "earliestTick": null,
+      "expected": "BLOCKED",
+      "group": "internal",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "reference": "INCONCLUSIVE",
+      "referenceAbsoluteTick": null,
+      "referenceTick": null,
+      "sameVisibleInput": false,
+      "sourceEnd": 109200,
+      "witnessDifferences": [
+        "MEASUREMENTS"
+      ]
+    }
+  ],
+  "schema": "incident-source-audit-1",
+  "source": "SYNTHETIC_COUNTEREXAMPLES",
+  "sourceSha256Lf": {
+    "scripts/benchmark_flow_incident.py": "303c7a8d62ddc678eabb0f2fe28fa0b0cdf54a2b207f02a056821a7f6e04d419",
+    "scripts/benchmark_flow_incident_sources.py": "b739b8b240876bd7e8a9af3662e38b9e2fc4abbe0bc85b5f9eb2c0e9f9f3e5b0",
+    "src/aegis/flow_direction.py": "d41017572e65277356d61a56c8f1773f596e6f9bf8253351ddd044ddeeab08a2",
+    "src/aegis/flow_incident.py": "a5c23405816d07f120c394d1f370d47469f3aeb0deb6cb762cc7559a2f131b03",
+    "src/aegis/flow_recovery.py": "dab2154b85102e6cdaaace5c4ed7a262ac8da122351472a0e170c1853ef3a4f3"
+  },
+  "summary": {
+    "addedRecurrences": 2,
+    "changed": 18,
+    "controlMatches": 8,
+    "controls": 8,
+    "equalInputsWithForeignReceipts": 5,
+    "incorrectRecovery": 4,
+    "internalWithNoDifference": 0,
+    "lostRecurrences": 2,
+    "mistimedRecurrences": 1,
+    "onlyDifferingWitness": {
+      "MEASUREMENTS": 1,
+      "RECURRENCE_LOG": 5,
+      "WINDOW_SOURCE": 5,
+      "WORK_CLOCK": 2
+    },
+    "quarantined": 5,
+    "stateChanges": 6,
+    "total": 26,
+    "unsupportedRecovery": 10,
+    "unsupportedRecurrence": 3
+  }
+}

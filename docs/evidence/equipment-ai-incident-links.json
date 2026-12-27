@@ -1,0 +1,165 @@
+{
+  "hz": 60,
+  "mode": "SHADOW",
+  "promotionEligible": false,
+  "runs": [
+    {
+      "blockedReason": null,
+      "case": "complete",
+      "expected": "VERIFIED",
+      "linked": "VERIFIED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": null,
+      "case": "recurrence",
+      "expected": "RECURRENT",
+      "linked": "RECURRENT",
+      "observationOnly": "RECURRENT",
+      "recurrenceTick": 75600
+    },
+    {
+      "blockedReason": null,
+      "case": "too-early",
+      "expected": "INCONCLUSIVE",
+      "linked": "INCONCLUSIVE",
+      "observationOnly": "INCONCLUSIVE",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": null,
+      "case": "shared-meter",
+      "expected": "INCONCLUSIVE",
+      "linked": "INCONCLUSIVE",
+      "observationOnly": "INCONCLUSIVE",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "INCIDENT_MISMATCH",
+      "case": "other-asset",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "INCIDENT_MISMATCH",
+      "case": "other-run",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "INCIDENT_MISMATCH",
+      "case": "other-incident",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "INCIDENT_MISMATCH",
+      "case": "other-window",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "WORK_MISMATCH",
+      "case": "other-work",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "WORK_MISMATCH",
+      "case": "wrong-origin",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "WORK_TIME",
+      "case": "overlap",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "UNCONFIRMED_WORK",
+      "case": "unconfirmed-work",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "WORK_COUNT",
+      "case": "no-work",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "WORK_COUNT",
+      "case": "two-work-records",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": "VERIFIED",
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "FOLLOWUP_COUNT",
+      "case": "no-observation",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": null,
+      "recurrenceTick": null
+    },
+    {
+      "blockedReason": "FOLLOWUP_COUNT",
+      "case": "two-observations",
+      "expected": "BLOCKED",
+      "linked": "BLOCKED",
+      "observationOnly": null,
+      "recurrenceTick": null
+    }
+  ],
+  "schema": "incident-link-benchmark-1",
+  "source": "SYNTHETIC_COUNTEREXAMPLES",
+  "sourceSha256Lf": {
+    "scripts/benchmark_flow_incident.py": "303c7a8d62ddc678eabb0f2fe28fa0b0cdf54a2b207f02a056821a7f6e04d419",
+    "src/aegis/flow_direction.py": "d41017572e65277356d61a56c8f1773f596e6f9bf8253351ddd044ddeeab08a2",
+    "src/aegis/flow_incident.py": "a5c23405816d07f120c394d1f370d47469f3aeb0deb6cb762cc7559a2f131b03",
+    "src/aegis/flow_recovery.py": "dab2154b85102e6cdaaace5c4ed7a262ac8da122351472a0e170c1853ef3a4f3"
+  },
+  "summary": {
+    "blocked": 12,
+    "linkedMisattributions": 0,
+    "missedRecurrences": 0,
+    "missedVerified": 0,
+    "observationOnlyMisattributions": 10,
+    "paired": 14,
+    "total": 16
+  },
+  "template": {
+    "asset_id": "lab-a",
+    "context": {
+      "load_band": "NOMINAL",
+      "mode": "AUTO",
+      "recipe": "R1",
+      "target_lpm": 10.0
+    },
+    "end_tick_exclusive": 600,
+    "incident_id": "event-1",
+    "run_id": "run-1",
+    "window_sha256": "cb353fe8e97794274a308c615d31d28c6115abbc414b4ada38971b544b998333"
+  }
+}
