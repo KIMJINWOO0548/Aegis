@@ -18,6 +18,8 @@ GIF는 브라우저 데모의 여섯 장면을 요약합니다. [정지 화면](
 
 `main`의 **Diagnosis Lab → 점검 순서**에서 기록 03과 시드 1701을 열어 보세요. 두 신호만 검토하면 세부 판단을 보류합니다. 네 가지 근거를 모두 확인하면 관측한 현상과 일치하는 후보를 표시합니다. 물리적 고장 원인은 추가 확인이 필요합니다.
 
+**조치 검토 초안**을 펼치면 유량계 편차와 공급압 저하의 점검 방법, 반증 조건, 회복 확인 방법을 각각 검토할 수 있습니다. 의견은 JSON으로 기기에 저장합니다. [비교 설계와 판단 기준](docs/EQUIPMENT_AI_INCIDENT_REVIEW.md)에서 조치 검토와 실제 회복을 구분하는 방법을 설명합니다.
+
 - [실제 작업대의 사건 분석](docs/demo/diagnosis-lab.png) · [모바일 판단 보류 화면](docs/demo/diagnosis-lab-mobile.png) · [점검 재현 방법](docs/DEMO_GUIDE.md)
 - [로컬 예측 모델](docs/LOCAL_FLOW_AI_V2_DESIGN.md)과 [관측 근거 비교](docs/EQUIPMENT_AI_V4_FLOW_PROFILES.md)는 `SHADOW`로 유지합니다. 장비 명령을 내리거나 기존 경보를 변경하지 않습니다.
 - [합성 재생 72건](docs/EQUIPMENT_AI_V4_FLOW_PROFILES.md#같은-기록과-후보로-비교)에서 시계열 현상이 64건 일치했고 약한 변화 8건은 보류했습니다. 현장 정확도와 [60 Hz 입력에서의 브라우저 60 FPS](docs/EQUIPMENT_AI_V4_FLOW_PROFILES.md#실시간-화면의-프레임과-송신-주기)는 검증이 남아 있습니다.
