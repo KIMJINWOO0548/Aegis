@@ -5,6 +5,7 @@ import asyncio
 import json
 import math
 import random
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
@@ -23,7 +24,8 @@ ACTION_DWELL_SECONDS = 2
 FAULT_CAP_MILLI_LPM = 3400
 RECOVERY_START_OFFSET = 38
 RECOVERY_SECONDS = 10
-NUISANCES = {"spike": (28, 29), "bias": (22, 31), "missing": (24, 27)}
+PULSES = {"spike": (28, 29), "pulse2": (28, 30), "pulse3": (28, 31)}
+NUISANCES = {**PULSES, "bias": (22, 31), "missing": (24, 27)}
 
 
 @dataclass(frozen=True)
@@ -123,7 +125,7 @@ def run_labels(
     for first, last in sorted(excluded):
         if first > cursor:
             normal.append(interval(cursor, first))
-        cursor = last
+        cursor = max(cursor, last)
     if cursor < RUN_SECONDS:
         normal.append(interval(cursor, RUN_SECONDS))
     return {
@@ -136,13 +138,12 @@ def run_labels(
     }
 
 
-async def write_run(
-    archive: RawArchive,
+def iter_run(
     plan: Plan,
     start: datetime,
     identity: dict[str, str],
     seed: int,
-) -> None:
+) -> Iterator[tuple[RawSnapshot, datetime]]:
     rng = random.Random(seed)
     initial_setpoint = rng.uniform(9.2, 10.8)
     change = rng.choice((-0.55, -0.35, 0.35, 0.55))
@@ -166,7 +167,7 @@ async def write_run(
             if window is not None and window[0] <= second < window[1]
             else None
         )
-        brief_flow_loss = 1.8 if current_nuisance == "spike" else 0.0
+        brief_flow_loss = 1.8 if current_nuisance in PULSES else 0.0
         physical_flow = (
             setpoint - settling + fault_error + 0.07 * swing - brief_flow_loss
         )
@@ -207,6 +208,17 @@ async def write_run(
             }
         )
         receipt = at + timedelta(milliseconds=20 + (second * 7 + seed) % 45)
+        yield snapshot, receipt
+
+
+async def write_run(
+    archive: RawArchive,
+    plan: Plan,
+    start: datetime,
+    identity: dict[str, str],
+    seed: int,
+) -> None:
+    for snapshot, receipt in iter_run(plan, start, identity, seed):
         await archive.append_validated([snapshot], receipt)
 
 

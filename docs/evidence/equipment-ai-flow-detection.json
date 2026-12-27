@@ -1,0 +1,637 @@
+{
+  "inputs": {
+    "archives": [
+      {
+        "databaseSha256": "e49f8d6f9f774059fe0d72239ce88f0aea4282a2715fec0531619eabd94cc5a8",
+        "file": "archive.sqlite3",
+        "walSha256": null
+      }
+    ],
+    "labelsSha256": "3662acd0cafd39dfabadb387dd530866fe29349e41aebb97ee8d49f8a3dfcdaa",
+    "modelSha256": "1703a1d22e4f78114a8a21ec057f40455251bb56dd7125ba6be04fabb02ccb5b",
+    "modelVersion": "flow-risk-logistic-v1",
+    "splitManifestSha256": "e5018f1b9d2d417a4740f2e19d18912fe3728e2772bc2283daadcedc15ce3bd9"
+  },
+  "mode": "SHADOW",
+  "policy": {
+    "dwellSeconds": 2.0,
+    "limitLpm": 1.5,
+    "scoreThreshold": 0.3250895439538034,
+    "union": [
+      "shadow",
+      "persistence"
+    ]
+  },
+  "promotionEligible": false,
+  "runs": [
+    {
+      "agreement": {
+        "event": {},
+        "normal": {
+          "bothNegative": 107,
+          "incomplete": 4
+        },
+        "unlabeled": {
+          "bothNegative": 9
+        }
+      },
+      "commonReadyNormalFrames": 107,
+      "commonReadyNormalSeconds": 106.0,
+      "deviceId": "FLOW-SYNTH-11",
+      "frames": 121,
+      "labeledFrames": 111,
+      "missingSequences": 0,
+      "models": {
+        "persistence": {
+          "alertOnsets": [],
+          "commonNormalFalseStarts": 0,
+          "events": [],
+          "falseStarts": 0,
+          "normalReadySeconds": 111.0,
+          "readiness": 1.0,
+          "readyFrames": 111,
+          "states": {
+            "READY": 121
+          },
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "alertOnsets": [],
+          "commonNormalFalseStarts": 0,
+          "events": [],
+          "falseStarts": 0,
+          "normalReadySeconds": 106.0,
+          "readiness": 0.963963963963964,
+          "readyFrames": 107,
+          "states": {
+            "READY": 117,
+            "WARMING": 4
+          },
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "alertOnsets": [],
+          "commonNormalFalseStarts": 0,
+          "events": [],
+          "falseStarts": 0,
+          "normalReadySeconds": 106.0,
+          "readiness": 0.963963963963964,
+          "readyFrames": 107,
+          "states": {
+            "READY": 117,
+            "UNAVAILABLE": 4
+          },
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T09:50:23+00:00",
+              "receivedAtUtc": "2026-01-05T09:50:23.042000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 0,
+          "events": [],
+          "falseStarts": 0,
+          "normalReadySeconds": 106.0,
+          "readiness": 0.963963963963964,
+          "readyFrames": 107,
+          "states": {
+            "READY": 117,
+            "WARMING": 4
+          },
+          "unlabeledStarts": 1
+        }
+      },
+      "runId": "989b19e5-02a8-5132-b57a-5bae649e55ea",
+      "staleFrames": 0
+    },
+    {
+      "agreement": {
+        "event": {
+          "bothNegative": 20,
+          "bothPositive": 27,
+          "shadowOnly": 1
+        },
+        "normal": {
+          "bothNegative": 63,
+          "incomplete": 6
+        },
+        "unlabeled": {
+          "incomplete": 3
+        }
+      },
+      "commonReadyNormalFrames": 63,
+      "commonReadyNormalSeconds": 61.0,
+      "deviceId": "FLOW-SYNTH-12",
+      "frames": 121,
+      "labeledFrames": 117,
+      "missingSequences": 0,
+      "models": {
+        "persistence": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T09:55:55+00:00",
+              "receivedAtUtc": "2026-01-05T09:55:55.042000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 0,
+          "events": [
+            {
+              "actionAtUtc": "2026-01-05T09:56:03+00:00",
+              "firstAlert": {
+                "observedAtUtc": "2026-01-05T09:55:55+00:00",
+                "receivedAtUtc": "2026-01-05T09:55:55.042000+00:00"
+              },
+              "observedDetectionDelaySeconds": 17.0,
+              "observedLeadSeconds": 8.0,
+              "onsetAtUtc": "2026-01-05T09:55:38+00:00",
+              "preActionReadyFrames": 25,
+              "receivedDetectionDelaySeconds": 17.042,
+              "receivedLeadSeconds": 7.958,
+              "recoveryAtUtc": "2026-01-05T09:56:26+00:00",
+              "status": "TIMELY"
+            }
+          ],
+          "falseStarts": 0,
+          "normalReadySeconds": 68.0,
+          "readiness": 1.0,
+          "readyFrames": 117,
+          "states": {
+            "READY": 118,
+            "UNAVAILABLE": 3
+          },
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T09:55:55+00:00",
+              "receivedAtUtc": "2026-01-05T09:55:55.042000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 0,
+          "events": [
+            {
+              "actionAtUtc": "2026-01-05T09:56:03+00:00",
+              "firstAlert": {
+                "observedAtUtc": "2026-01-05T09:55:55+00:00",
+                "receivedAtUtc": "2026-01-05T09:55:55.042000+00:00"
+              },
+              "observedDetectionDelaySeconds": 17.0,
+              "observedLeadSeconds": 8.0,
+              "onsetAtUtc": "2026-01-05T09:55:38+00:00",
+              "preActionReadyFrames": 25,
+              "receivedDetectionDelaySeconds": 17.042,
+              "receivedLeadSeconds": 7.958,
+              "recoveryAtUtc": "2026-01-05T09:56:26+00:00",
+              "status": "TIMELY"
+            }
+          ],
+          "falseStarts": 0,
+          "normalReadySeconds": 61.0,
+          "readiness": 0.9487179487179487,
+          "readyFrames": 111,
+          "states": {
+            "READY": 112,
+            "UNAVAILABLE": 3,
+            "WARMING": 6
+          },
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T09:55:55+00:00",
+              "receivedAtUtc": "2026-01-05T09:55:55.042000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 0,
+          "events": [
+            {
+              "actionAtUtc": "2026-01-05T09:56:03+00:00",
+              "firstAlert": {
+                "observedAtUtc": "2026-01-05T09:55:55+00:00",
+                "receivedAtUtc": "2026-01-05T09:55:55.042000+00:00"
+              },
+              "observedDetectionDelaySeconds": 17.0,
+              "observedLeadSeconds": 8.0,
+              "onsetAtUtc": "2026-01-05T09:55:38+00:00",
+              "preActionReadyFrames": 25,
+              "receivedDetectionDelaySeconds": 17.042,
+              "receivedLeadSeconds": 7.958,
+              "recoveryAtUtc": "2026-01-05T09:56:26+00:00",
+              "status": "TIMELY"
+            }
+          ],
+          "falseStarts": 0,
+          "normalReadySeconds": 61.0,
+          "readiness": 0.9487179487179487,
+          "readyFrames": 111,
+          "states": {
+            "READY": 112,
+            "UNAVAILABLE": 9
+          },
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T09:55:51+00:00",
+              "receivedAtUtc": "2026-01-05T09:55:51.059000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 0,
+          "events": [
+            {
+              "actionAtUtc": "2026-01-05T09:56:03+00:00",
+              "firstAlert": {
+                "observedAtUtc": "2026-01-05T09:55:51+00:00",
+                "receivedAtUtc": "2026-01-05T09:55:51.059000+00:00"
+              },
+              "observedDetectionDelaySeconds": 13.0,
+              "observedLeadSeconds": 12.0,
+              "onsetAtUtc": "2026-01-05T09:55:38+00:00",
+              "preActionReadyFrames": 25,
+              "receivedDetectionDelaySeconds": 13.059,
+              "receivedLeadSeconds": 11.941,
+              "recoveryAtUtc": "2026-01-05T09:56:26+00:00",
+              "status": "TIMELY"
+            }
+          ],
+          "falseStarts": 0,
+          "normalReadySeconds": 61.0,
+          "readiness": 0.9487179487179487,
+          "readyFrames": 111,
+          "states": {
+            "READY": 112,
+            "UNAVAILABLE": 3,
+            "WARMING": 6
+          },
+          "unlabeledStarts": 0
+        }
+      },
+      "runId": "f6d78f67-5542-5695-98c9-c84111958f4c",
+      "staleFrames": 0
+    },
+    {
+      "agreement": {
+        "event": {},
+        "normal": {
+          "bothNegative": 116,
+          "incomplete": 4
+        },
+        "unlabeled": {}
+      },
+      "commonReadyNormalFrames": 116,
+      "commonReadyNormalSeconds": 115.0,
+      "deviceId": "FLOW-SYNTH-13",
+      "frames": 121,
+      "labeledFrames": 120,
+      "missingSequences": 0,
+      "models": {
+        "persistence": {
+          "alertOnsets": [],
+          "commonNormalFalseStarts": 0,
+          "events": [],
+          "falseStarts": 0,
+          "normalReadySeconds": 120.0,
+          "readiness": 1.0,
+          "readyFrames": 120,
+          "states": {
+            "READY": 121
+          },
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "alertOnsets": [],
+          "commonNormalFalseStarts": 0,
+          "events": [],
+          "falseStarts": 0,
+          "normalReadySeconds": 115.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 116,
+          "states": {
+            "READY": 117,
+            "WARMING": 4
+          },
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "alertOnsets": [],
+          "commonNormalFalseStarts": 0,
+          "events": [],
+          "falseStarts": 0,
+          "normalReadySeconds": 115.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 116,
+          "states": {
+            "READY": 117,
+            "UNAVAILABLE": 4
+          },
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T10:00:28+00:00",
+              "receivedAtUtc": "2026-01-05T10:00:28.034000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 1,
+          "events": [],
+          "falseStarts": 1,
+          "normalReadySeconds": 115.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 116,
+          "states": {
+            "READY": 117,
+            "WARMING": 4
+          },
+          "unlabeledStarts": 0
+        }
+      },
+      "runId": "3350ae08-2d03-596c-a5d4-aa3e83e6cbd8",
+      "staleFrames": 0
+    },
+    {
+      "agreement": {
+        "event": {
+          "bothNegative": 13,
+          "bothPositive": 31,
+          "persistenceOnly": 2,
+          "shadowOnly": 2
+        },
+        "normal": {
+          "bothNegative": 68,
+          "incomplete": 4
+        },
+        "unlabeled": {}
+      },
+      "commonReadyNormalFrames": 68,
+      "commonReadyNormalSeconds": 67.0,
+      "deviceId": "FLOW-SYNTH-14",
+      "frames": 121,
+      "labeledFrames": 120,
+      "missingSequences": 0,
+      "models": {
+        "persistence": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T10:05:59+00:00",
+              "receivedAtUtc": "2026-01-05T10:05:59.027000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 0,
+          "events": [
+            {
+              "actionAtUtc": "2026-01-05T10:06:04+00:00",
+              "firstAlert": {
+                "observedAtUtc": "2026-01-05T10:05:59+00:00",
+                "receivedAtUtc": "2026-01-05T10:05:59.027000+00:00"
+              },
+              "observedDetectionDelaySeconds": 11.0,
+              "observedLeadSeconds": 5.0,
+              "onsetAtUtc": "2026-01-05T10:05:48+00:00",
+              "preActionReadyFrames": 16,
+              "receivedDetectionDelaySeconds": 11.027,
+              "receivedLeadSeconds": 4.973,
+              "recoveryAtUtc": "2026-01-05T10:06:36+00:00",
+              "status": "TIMELY"
+            }
+          ],
+          "falseStarts": 0,
+          "normalReadySeconds": 72.0,
+          "readiness": 1.0,
+          "readyFrames": 120,
+          "states": {
+            "READY": 121
+          },
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T10:06:01+00:00",
+              "receivedAtUtc": "2026-01-05T10:06:01.041000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 0,
+          "events": [
+            {
+              "actionAtUtc": "2026-01-05T10:06:04+00:00",
+              "firstAlert": {
+                "observedAtUtc": "2026-01-05T10:06:01+00:00",
+                "receivedAtUtc": "2026-01-05T10:06:01.041000+00:00"
+              },
+              "observedDetectionDelaySeconds": 13.0,
+              "observedLeadSeconds": 3.0,
+              "onsetAtUtc": "2026-01-05T10:05:48+00:00",
+              "preActionReadyFrames": 16,
+              "receivedDetectionDelaySeconds": 13.041,
+              "receivedLeadSeconds": 2.959,
+              "recoveryAtUtc": "2026-01-05T10:06:36+00:00",
+              "status": "TIMELY"
+            }
+          ],
+          "falseStarts": 0,
+          "normalReadySeconds": 67.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 116,
+          "states": {
+            "READY": 117,
+            "WARMING": 4
+          },
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T10:05:59+00:00",
+              "receivedAtUtc": "2026-01-05T10:05:59.027000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 0,
+          "events": [
+            {
+              "actionAtUtc": "2026-01-05T10:06:04+00:00",
+              "firstAlert": {
+                "observedAtUtc": "2026-01-05T10:05:59+00:00",
+                "receivedAtUtc": "2026-01-05T10:05:59.027000+00:00"
+              },
+              "observedDetectionDelaySeconds": 11.0,
+              "observedLeadSeconds": 5.0,
+              "onsetAtUtc": "2026-01-05T10:05:48+00:00",
+              "preActionReadyFrames": 16,
+              "receivedDetectionDelaySeconds": 11.027,
+              "receivedLeadSeconds": 4.973,
+              "recoveryAtUtc": "2026-01-05T10:06:36+00:00",
+              "status": "TIMELY"
+            }
+          ],
+          "falseStarts": 0,
+          "normalReadySeconds": 67.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 116,
+          "states": {
+            "READY": 117,
+            "UNAVAILABLE": 4
+          },
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "alertOnsets": [
+            {
+              "observedAtUtc": "2026-01-05T10:05:55+00:00",
+              "receivedAtUtc": "2026-01-05T10:05:55.044000+00:00"
+            }
+          ],
+          "commonNormalFalseStarts": 0,
+          "events": [
+            {
+              "actionAtUtc": "2026-01-05T10:06:04+00:00",
+              "firstAlert": {
+                "observedAtUtc": "2026-01-05T10:05:55+00:00",
+                "receivedAtUtc": "2026-01-05T10:05:55.044000+00:00"
+              },
+              "observedDetectionDelaySeconds": 7.0,
+              "observedLeadSeconds": 9.0,
+              "onsetAtUtc": "2026-01-05T10:05:48+00:00",
+              "preActionReadyFrames": 16,
+              "receivedDetectionDelaySeconds": 7.044,
+              "receivedLeadSeconds": 8.956,
+              "recoveryAtUtc": "2026-01-05T10:06:36+00:00",
+              "status": "TIMELY"
+            }
+          ],
+          "falseStarts": 0,
+          "normalReadySeconds": 67.0,
+          "readiness": 0.9666666666666667,
+          "readyFrames": 116,
+          "states": {
+            "READY": 117,
+            "WARMING": 4
+          },
+          "unlabeledStarts": 0
+        }
+      },
+      "runId": "16fe958d-ed4a-5f9b-a6fd-49c0897d68ae",
+      "staleFrames": 0
+    }
+  ],
+  "schema": "flow-detection-comparison-1",
+  "source": "PUBLIC_SYNTHETIC_HOLDOUT",
+  "summary": {
+    "commonReadyNormalSeconds": 349.0,
+    "metrics": {
+      "persistence": {
+        "beforeActionMisses": 0,
+        "commonFalseStartsPerNormalHour": 0.0,
+        "commonNormalFalseStarts": 0,
+        "events": 2,
+        "falseStarts": 0,
+        "falseStartsPerNormalHour": 0.0,
+        "inoperableEvents": 0,
+        "labeledFrames": 468,
+        "lateEvents": 0,
+        "medianTimelyObservedLeadSeconds": 6.5,
+        "medianTimelyReceivedLeadSeconds": 6.4655000000000005,
+        "missedEvents": 0,
+        "normalReadySeconds": 371.0,
+        "readiness": 1.0,
+        "readyFrames": 468,
+        "timelyEvents": 2,
+        "unlabeledStarts": 0
+      },
+      "shadow": {
+        "beforeActionMisses": 0,
+        "commonFalseStartsPerNormalHour": 0.0,
+        "commonNormalFalseStarts": 0,
+        "events": 2,
+        "falseStarts": 0,
+        "falseStartsPerNormalHour": 0.0,
+        "inoperableEvents": 0,
+        "labeledFrames": 468,
+        "lateEvents": 0,
+        "medianTimelyObservedLeadSeconds": 5.5,
+        "medianTimelyReceivedLeadSeconds": 5.4585,
+        "missedEvents": 0,
+        "normalReadySeconds": 349.0,
+        "readiness": 0.9615384615384616,
+        "readyFrames": 450,
+        "timelyEvents": 2,
+        "unlabeledStarts": 0
+      },
+      "union": {
+        "beforeActionMisses": 0,
+        "commonFalseStartsPerNormalHour": 0.0,
+        "commonNormalFalseStarts": 0,
+        "events": 2,
+        "falseStarts": 0,
+        "falseStartsPerNormalHour": 0.0,
+        "inoperableEvents": 0,
+        "labeledFrames": 468,
+        "lateEvents": 0,
+        "medianTimelyObservedLeadSeconds": 6.5,
+        "medianTimelyReceivedLeadSeconds": 6.4655000000000005,
+        "missedEvents": 0,
+        "normalReadySeconds": 349.0,
+        "readiness": 0.9615384615384616,
+        "readyFrames": 450,
+        "timelyEvents": 2,
+        "unlabeledStarts": 0
+      },
+      "v1": {
+        "beforeActionMisses": 0,
+        "commonFalseStartsPerNormalHour": 10.315186246418339,
+        "commonNormalFalseStarts": 1,
+        "events": 2,
+        "falseStarts": 1,
+        "falseStartsPerNormalHour": 10.315186246418339,
+        "inoperableEvents": 0,
+        "labeledFrames": 468,
+        "lateEvents": 0,
+        "medianTimelyObservedLeadSeconds": 10.5,
+        "medianTimelyReceivedLeadSeconds": 10.4485,
+        "missedEvents": 0,
+        "normalReadySeconds": 349.0,
+        "readiness": 0.9615384615384616,
+        "readyFrames": 450,
+        "timelyEvents": 2,
+        "unlabeledStarts": 1
+      }
+    },
+    "versus": {
+      "persistence": {
+        "bothTimely": 2,
+        "gained": 0,
+        "lost": 0,
+        "medianReceivedGainSeconds": 0.0,
+        "receivedGainsSeconds": [
+          0.0,
+          0.0
+        ]
+      },
+      "shadow": {
+        "bothTimely": 2,
+        "gained": 0,
+        "lost": 0,
+        "medianReceivedGainSeconds": 1.007,
+        "receivedGainsSeconds": [
+          0.0,
+          2.014
+        ]
+      },
+      "v1": {
+        "bothTimely": 2,
+        "gained": 0,
+        "lost": 0,
+        "medianReceivedGainSeconds": -3.983,
+        "receivedGainsSeconds": [
+          -3.983,
+          -3.983
+        ]
+      }
+    }
+  }
+}

@@ -52,6 +52,8 @@ class _Method:
 
 
 class _Comparators:
+    methods = METHODS
+
     def __init__(self, key: RunKey, model: FlowRiskModel):
         self.evaluator = Evaluator(key[0])
         self.shadow = ShadowFlowForecast(model, None)
@@ -147,14 +149,22 @@ def replay_run(
     key: RunKey, batches: Iterable[ArchiveBatch], labels: Labels, model: FlowRiskModel
 ) -> dict:
     """Score first warning onsets, retaining label-blind model state across intervals."""
+    return _score_run(key, batches, labels, _Comparators(key, model))
+
+
+def _score_run(
+    key: RunKey,
+    batches: Iterable[ArchiveBatch],
+    labels: Labels,
+    comparators: _Comparators,
+) -> dict:
     normals = labels.normal_intervals
     if normals is None:
         raise ValueError(
             "Holdout replay requires explicitly verified normal intervals."
         )
     episodes = labels.episodes
-    comparators = _Comparators(key, model)
-    methods = {name: _Method() for name in METHODS}
+    methods = {name: _Method() for name in comparators.methods}
     previous = first = None
     previous_ready: set[str] = set()
     previous_active: set[str] = set()

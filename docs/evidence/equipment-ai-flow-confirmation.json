@@ -1,0 +1,911 @@
+{
+  "inputs": {
+    "archiveSha256": "62084a7844212781ac3570c61e8a0c24eb6b6548e4d2b5ff29bfb74446e9ae10",
+    "labelsSha256": "5458be345c38b9bc555bcbb304d85ff3c7244085779e7b95d4442b7c028639f5",
+    "modelSha256": "1703a1d22e4f78114a8a21ec057f40455251bb56dd7125ba6be04fabb02ccb5b"
+  },
+  "mode": "SHADOW",
+  "promotionEligible": false,
+  "runs": [
+    {
+      "commonReadyNormalSeconds": 115.0,
+      "deviceId": "LAB-TREND-3101",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": null,
+        "nuisance": null
+      },
+      "runId": "27e1e6df-0a68-5763-be48-01e4e4cec7c3",
+      "seed": 3101
+    },
+    {
+      "commonReadyNormalSeconds": 115.0,
+      "deviceId": "LAB-TREND-3102",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 2,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": null,
+        "nuisance": "spike"
+      },
+      "runId": "1b129449-2f78-56b8-b86f-ae1c7c5644a2",
+      "seed": 3102
+    },
+    {
+      "commonReadyNormalSeconds": 106.0,
+      "deviceId": "LAB-TREND-3103",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 1
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 1
+        }
+      },
+      "plan": {
+        "fault": null,
+        "nuisance": "bias"
+      },
+      "runId": "67cdd598-d13b-5f4e-9375-3722236e86d1",
+      "seed": 3103
+    },
+    {
+      "commonReadyNormalSeconds": 109.0,
+      "deviceId": "LAB-TREND-3104",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": null,
+          "status": null,
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": null,
+        "nuisance": "missing"
+      },
+      "runId": "805482fd-6ecc-582e-ab3e-f545f0c2277c",
+      "seed": 3104
+    },
+    {
+      "commonReadyNormalSeconds": 67.0,
+      "deviceId": "LAB-TREND-3105",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 12.937,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 9.961,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 6.94,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 9.961,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 13.944,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": -1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 80
+        },
+        "nuisance": null
+      },
+      "runId": "ee4b2d14-b036-5f4c-a8d8-5d3bc72e49eb",
+      "seed": 3105
+    },
+    {
+      "commonReadyNormalSeconds": 67.0,
+      "deviceId": "LAB-TREND-3106",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 14.95,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 10.967,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 11.974,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 11.974,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 1,
+          "receivedLeadSeconds": 15.957,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": 1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 80
+        },
+        "nuisance": "spike"
+      },
+      "runId": "11c64c16-e495-56ba-bd99-3752f3e0db2d",
+      "seed": 3106
+    },
+    {
+      "commonReadyNormalSeconds": 58.0,
+      "deviceId": "LAB-TREND-3107",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 10.946,
+          "status": "TIMELY",
+          "unlabeledStarts": 1
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 7.97,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 5.956,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 7.97,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 11.953,
+          "status": "TIMELY",
+          "unlabeledStarts": 1
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": -1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 125
+        },
+        "nuisance": "bias"
+      },
+      "runId": "b728a202-dca7-5587-bd36-707072f00d68",
+      "seed": 3107
+    },
+    {
+      "commonReadyNormalSeconds": 61.0,
+      "deviceId": "LAB-TREND-3108",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 10.945,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 7.969,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 8.976,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 8.976,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 11.952,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": 1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 125
+        },
+        "nuisance": "missing"
+      },
+      "runId": "490a3bc8-9f14-5e63-b32a-4b48a846db6d",
+      "seed": 3108
+    },
+    {
+      "commonReadyNormalSeconds": 67.0,
+      "deviceId": "LAB-TREND-3109",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 6.972,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 3.951,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 2.944,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 3.951,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 7.979,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": -1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 200
+        },
+        "nuisance": null
+      },
+      "runId": "7934b19a-d8af-5481-828d-b39c7c591dc2",
+      "seed": 3109
+    },
+    {
+      "commonReadyNormalSeconds": 67.0,
+      "deviceId": "LAB-TREND-3110",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 6.971,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 3.95,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 4.957,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 4.957,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 1,
+          "receivedLeadSeconds": 7.978,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": 1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 200
+        },
+        "nuisance": "spike"
+      },
+      "runId": "f2aae6f3-0108-5fef-8627-8cbd9e834090",
+      "seed": 3110
+    },
+    {
+      "commonReadyNormalSeconds": 58.0,
+      "deviceId": "LAB-TREND-3111",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 3.946,
+          "status": "TIMELY",
+          "unlabeledStarts": 1
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 1.977,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 0.97,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 1.977,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 4.953,
+          "status": "TIMELY",
+          "unlabeledStarts": 1
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": -1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 400
+        },
+        "nuisance": "bias"
+      },
+      "runId": "f42c23cc-826a-5134-92dd-d1a9258120ba",
+      "seed": 3111
+    },
+    {
+      "commonReadyNormalSeconds": 61.0,
+      "deviceId": "LAB-TREND-3112",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 3.945,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 1.976,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 2.938,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 2.938,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 4.952,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": 1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 400
+        },
+        "nuisance": "missing"
+      },
+      "runId": "c672eca2-3965-5100-9495-c309169ae4ca",
+      "seed": 3112
+    },
+    {
+      "commonReadyNormalSeconds": 67.0,
+      "deviceId": "LAB-TREND-3113",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 1.951,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 0.944,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": -0.063,
+          "status": "LATE",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 0.944,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 2.958,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": -1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 800
+        },
+        "nuisance": null
+      },
+      "runId": "e766e985-6c96-5d81-994d-95ae5391d2a7",
+      "seed": 3113
+    },
+    {
+      "commonReadyNormalSeconds": 67.0,
+      "deviceId": "LAB-TREND-3114",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 1.95,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 0.943,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 1.95,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 1.95,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 1,
+          "receivedLeadSeconds": 2.957,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": 1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 800
+        },
+        "nuisance": "spike"
+      },
+      "runId": "cf3797e3-49a0-5263-883c-8d2531770edf",
+      "seed": 3114
+    },
+    {
+      "commonReadyNormalSeconds": 58.0,
+      "deviceId": "LAB-TREND-3115",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 1.956,
+          "status": "TIMELY",
+          "unlabeledStarts": 1
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": -0.058,
+          "status": "LATE",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": -0.058,
+          "status": "LATE",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": -0.058,
+          "status": "LATE",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 2.963,
+          "status": "TIMELY",
+          "unlabeledStarts": 1
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": -1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 1200
+        },
+        "nuisance": "bias"
+      },
+      "runId": "849c7017-bafe-57d1-a97d-b576e7c99700",
+      "seed": 3115
+    },
+    {
+      "commonReadyNormalSeconds": 61.0,
+      "deviceId": "LAB-TREND-3116",
+      "models": {
+        "confirmed": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 0.948,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "persistence": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": -0.059,
+          "status": "LATE",
+          "unlabeledStarts": 0
+        },
+        "shadow": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 0.948,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "union": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 0.948,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        },
+        "v1": {
+          "falseStarts": 0,
+          "receivedLeadSeconds": 1.955,
+          "status": "TIMELY",
+          "unlabeledStarts": 0
+        }
+      },
+      "plan": {
+        "fault": {
+          "direction": 1,
+          "onset": 45,
+          "rate_milli_lpm_per_second": 1200
+        },
+        "nuisance": "missing"
+      },
+      "runId": "495c9e35-6268-549f-9465-75372a484403",
+      "seed": 3116
+    }
+  ],
+  "sampleIntervalSeconds": 1,
+  "schema": "flow-confirmation-study-1",
+  "source": "SYNTHETIC_DEVELOPMENT",
+  "summary": {
+    "commonReadyNormalSeconds": 1204.0,
+    "metrics": {
+      "confirmed": {
+        "beforeActionMisses": 0,
+        "commonFalseStartsPerNormalHour": 0.0,
+        "commonNormalFalseStarts": 0,
+        "events": 12,
+        "falseStarts": 0,
+        "falseStartsPerNormalHour": 0.0,
+        "inoperableEvents": 0,
+        "labeledFrames": 1872,
+        "lateEvents": 0,
+        "medianTimelyObservedLeadSeconds": 5.5,
+        "medianTimelyReceivedLeadSeconds": 5.4585,
+        "missedEvents": 0,
+        "normalReadySeconds": 1204.0,
+        "readiness": 0.9615384615384616,
+        "readyFrames": 1800,
+        "timelyEvents": 12,
+        "unlabeledStarts": 4
+      },
+      "persistence": {
+        "beforeActionMisses": 2,
+        "commonFalseStartsPerNormalHour": 0.0,
+        "commonNormalFalseStarts": 0,
+        "events": 12,
+        "falseStarts": 0,
+        "falseStartsPerNormalHour": 0.0,
+        "inoperableEvents": 0,
+        "labeledFrames": 1872,
+        "lateEvents": 2,
+        "medianTimelyObservedLeadSeconds": 4.0,
+        "medianTimelyReceivedLeadSeconds": 3.9505,
+        "missedEvents": 0,
+        "normalReadySeconds": 1292.0,
+        "readiness": 1.0,
+        "readyFrames": 1872,
+        "timelyEvents": 10,
+        "unlabeledStarts": 0
+      },
+      "shadow": {
+        "beforeActionMisses": 2,
+        "commonFalseStartsPerNormalHour": 0.0,
+        "commonNormalFalseStarts": 0,
+        "events": 12,
+        "falseStarts": 0,
+        "falseStartsPerNormalHour": 0.0,
+        "inoperableEvents": 0,
+        "labeledFrames": 1872,
+        "lateEvents": 2,
+        "medianTimelyObservedLeadSeconds": 4.0,
+        "medianTimelyReceivedLeadSeconds": 3.9505,
+        "missedEvents": 0,
+        "normalReadySeconds": 1204.0,
+        "readiness": 0.9615384615384616,
+        "readyFrames": 1800,
+        "timelyEvents": 10,
+        "unlabeledStarts": 0
+      },
+      "union": {
+        "beforeActionMisses": 1,
+        "commonFalseStartsPerNormalHour": 0.0,
+        "commonNormalFalseStarts": 0,
+        "events": 12,
+        "falseStarts": 0,
+        "falseStartsPerNormalHour": 0.0,
+        "inoperableEvents": 0,
+        "labeledFrames": 1872,
+        "lateEvents": 1,
+        "medianTimelyObservedLeadSeconds": 4.0,
+        "medianTimelyReceivedLeadSeconds": 3.951,
+        "missedEvents": 0,
+        "normalReadySeconds": 1204.0,
+        "readiness": 0.9615384615384616,
+        "readyFrames": 1800,
+        "timelyEvents": 11,
+        "unlabeledStarts": 0
+      },
+      "v1": {
+        "beforeActionMisses": 0,
+        "commonFalseStartsPerNormalHour": 14.950166112956811,
+        "commonNormalFalseStarts": 5,
+        "events": 12,
+        "falseStarts": 5,
+        "falseStartsPerNormalHour": 14.950166112956811,
+        "inoperableEvents": 0,
+        "labeledFrames": 1872,
+        "lateEvents": 0,
+        "medianTimelyObservedLeadSeconds": 6.5,
+        "medianTimelyReceivedLeadSeconds": 6.4655000000000005,
+        "missedEvents": 0,
+        "normalReadySeconds": 1204.0,
+        "readiness": 0.9615384615384616,
+        "readyFrames": 1800,
+        "timelyEvents": 12,
+        "unlabeledStarts": 4
+      }
+    },
+    "versus": {
+      "persistence": {
+        "bothTimely": 10,
+        "gained": 2,
+        "lost": 0,
+        "medianReceivedGainSeconds": 2.976,
+        "receivedGainsSeconds": [
+          2.976,
+          3.983,
+          2.976,
+          2.976,
+          3.021,
+          3.021,
+          1.969,
+          1.969,
+          1.007,
+          1.007
+        ]
+      },
+      "shadow": {
+        "bothTimely": 10,
+        "gained": 2,
+        "lost": 0,
+        "medianReceivedGainSeconds": 2.495,
+        "receivedGainsSeconds": [
+          5.997,
+          2.976,
+          4.99,
+          1.969,
+          4.028,
+          2.014,
+          2.976,
+          1.007,
+          0.0,
+          0.0
+        ]
+      },
+      "union": {
+        "bothTimely": 11,
+        "gained": 1,
+        "lost": 0,
+        "medianReceivedGainSeconds": 1.969,
+        "receivedGainsSeconds": [
+          2.976,
+          2.976,
+          2.976,
+          1.969,
+          3.021,
+          2.014,
+          1.969,
+          1.007,
+          1.007,
+          0.0,
+          0.0
+        ]
+      },
+      "v1": {
+        "bothTimely": 12,
+        "gained": 0,
+        "lost": 0,
+        "medianReceivedGainSeconds": -1.007,
+        "receivedGainsSeconds": [
+          -1.007,
+          -1.007,
+          -1.007,
+          -1.007,
+          -1.007,
+          -1.007,
+          -1.007,
+          -1.007,
+          -1.007,
+          -1.007,
+          -1.007,
+          -1.007
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "conditions": {
+    "delayed": {
+      "changed": [],
+      "commonReadyNormalSeconds": 4644.0,
+      "comparison": {
+        "bothTimely": 48,
+        "earlier": 0,
+        "equal": 48,
+        "gained": 0,
+        "later": 0,
+        "lost": 0,
+        "medianReceivedGainSeconds": 0.0
+      },
+      "metrics": {
+        "withML": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 23.25581395348837,
+          "commonNormalFalseStarts": 30,
+          "events": 72,
+          "falseStarts": 30,
+          "falseStartsPerNormalHour": 23.25581395348837,
+          "inoperableEvents": 0,
+          "labeledFrames": 8496,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 9.0,
+          "medianTimelyReceivedLeadSeconds": 7.4795,
+          "missedEvents": 0,
+          "normalReadySeconds": 4644.0,
+          "readiness": 0.963276836158192,
+          "readyFrames": 8184,
+          "timelyEvents": 48,
+          "unlabeledStarts": 8
+        },
+        "withoutML": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 23.25581395348837,
+          "commonNormalFalseStarts": 30,
+          "events": 72,
+          "falseStarts": 30,
+          "falseStartsPerNormalHour": 23.25581395348837,
+          "inoperableEvents": 0,
+          "labeledFrames": 8496,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 9.0,
+          "medianTimelyReceivedLeadSeconds": 7.4795,
+          "missedEvents": 0,
+          "normalReadySeconds": 4644.0,
+          "readiness": 0.963276836158192,
+          "readyFrames": 8184,
+          "timelyEvents": 48,
+          "unlabeledStarts": 8
+        }
+      },
+      "staleFrames": 0
+    },
+    "expired": {
+      "changed": [
+        {
+          "deviceId": "LAB-PAIR-4249",
+          "withML": [
+            "TIMELY",
+            4.943
+          ],
+          "withoutML": [
+            "TIMELY",
+            3.936
+          ]
+        },
+        {
+          "deviceId": "LAB-PAIR-4250",
+          "withML": [
+            "TIMELY",
+            4.942
+          ],
+          "withoutML": [
+            "TIMELY",
+            3.98
+          ]
+        },
+        {
+          "deviceId": "LAB-PAIR-4251",
+          "withML": [
+            "TIMELY",
+            4.941
+          ],
+          "withoutML": [
+            "TIMELY",
+            3.979
+          ]
+        },
+        {
+          "deviceId": "LAB-PAIR-4252",
+          "withML": [
+            "TIMELY",
+            4.94
+          ],
+          "withoutML": [
+            "TIMELY",
+            3.978
+          ]
+        },
+        {
+          "deviceId": "LAB-PAIR-4253",
+          "withML": [
+            "TIMELY",
+            4.939
+          ],
+          "withoutML": [
+            "TIMELY",
+            3.977
+          ]
+        },
+        {
+          "deviceId": "LAB-PAIR-4254",
+          "withML": [
+            "TIMELY",
+            4.938
+          ],
+          "withoutML": [
+            "TIMELY",
+            3.976
+          ]
+        }
+      ],
+      "commonReadyNormalSeconds": 4572.0,
+      "comparison": {
+        "bothTimely": 36,
+        "earlier": 6,
+        "equal": 30,
+        "gained": 0,
+        "later": 0,
+        "lost": 0,
+        "medianReceivedGainSeconds": 0.0
+      },
+      "metrics": {
+        "withML": {
+          "beforeActionMisses": 36,
+          "commonFalseStartsPerNormalHour": 23.62204724409449,
+          "commonNormalFalseStarts": 30,
+          "events": 72,
+          "falseStarts": 30,
+          "falseStartsPerNormalHour": 23.62204724409449,
+          "inoperableEvents": 0,
+          "labeledFrames": 8496,
+          "lateEvents": 36,
+          "medianTimelyObservedLeadSeconds": 10.0,
+          "medianTimelyReceivedLeadSeconds": 9.9725,
+          "missedEvents": 0,
+          "normalReadySeconds": 4572.0,
+          "readiness": 0.8870056497175142,
+          "readyFrames": 7536,
+          "timelyEvents": 36,
+          "unlabeledStarts": 8
+        },
+        "withoutML": {
+          "beforeActionMisses": 36,
+          "commonFalseStartsPerNormalHour": 23.62204724409449,
+          "commonNormalFalseStarts": 30,
+          "events": 72,
+          "falseStarts": 30,
+          "falseStartsPerNormalHour": 23.62204724409449,
+          "inoperableEvents": 0,
+          "labeledFrames": 8496,
+          "lateEvents": 36,
+          "medianTimelyObservedLeadSeconds": 10.0,
+          "medianTimelyReceivedLeadSeconds": 9.9725,
+          "missedEvents": 0,
+          "normalReadySeconds": 4572.0,
+          "readiness": 0.8870056497175142,
+          "readyFrames": 7536,
+          "timelyEvents": 36,
+          "unlabeledStarts": 8
+        }
+      },
+      "staleFrames": 504
+    },
+    "missing": {
+      "changed": [],
+      "commonReadyNormalSeconds": 4644.0,
+      "comparison": {
+        "bothTimely": 48,
+        "earlier": 0,
+        "equal": 48,
+        "gained": 0,
+        "later": 0,
+        "lost": 0,
+        "medianReceivedGainSeconds": 0.0
+      },
+      "metrics": {
+        "withML": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 23.25581395348837,
+          "commonNormalFalseStarts": 30,
+          "events": 72,
+          "falseStarts": 30,
+          "falseStartsPerNormalHour": 23.25581395348837,
+          "inoperableEvents": 0,
+          "labeledFrames": 8496,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 8.5,
+          "medianTimelyReceivedLeadSeconds": 8.458,
+          "missedEvents": 0,
+          "normalReadySeconds": 4644.0,
+          "readiness": 0.9209039548022598,
+          "readyFrames": 7824,
+          "timelyEvents": 48,
+          "unlabeledStarts": 8
+        },
+        "withoutML": {
+          "beforeActionMisses": 24,
+          "commonFalseStartsPerNormalHour": 23.25581395348837,
+          "commonNormalFalseStarts": 30,
+          "events": 72,
+          "falseStarts": 30,
+          "falseStartsPerNormalHour": 23.25581395348837,
+          "inoperableEvents": 0,
+          "labeledFrames": 8496,
+          "lateEvents": 24,
+          "medianTimelyObservedLeadSeconds": 8.5,
+          "medianTimelyReceivedLeadSeconds": 8.458,
+          "missedEvents": 0,
+          "normalReadySeconds": 4644.0,
+          "readiness": 0.9209039548022598,
+          "readyFrames": 7824,
+          "timelyEvents": 48,
+          "unlabeledStarts": 8
+        }
+      },
+      "staleFrames": 0
+    },
+    "original": {
+      "changed": [],
+      "commonReadyNormalSeconds": 4644.0,
+      "comparison": {
+        "bothTimely": 72,
+        "earlier": 0,
+        "equal": 72,
+        "gained": 0,
+        "later": 0,
+        "lost": 0,
+        "medianReceivedGainSeconds": 0.0
+      },
+      "metrics": {
+        "withML": {
+          "beforeActionMisses": 0,
+          "commonFalseStartsPerNormalHour": 23.25581395348837,
+          "commonNormalFalseStarts": 30,
+          "events": 72,
+          "falseStarts": 30,
+          "falseStartsPerNormalHour": 23.25581395348837,
+          "inoperableEvents": 0,
+          "labeledFrames": 8496,
+          "lateEvents": 0,
+          "medianTimelyObservedLeadSeconds": 5.5,
+          "medianTimelyReceivedLeadSeconds": 5.4575,
+          "missedEvents": 0,
+          "normalReadySeconds": 4644.0,
+          "readiness": 0.963276836158192,
+          "readyFrames": 8184,
+          "timelyEvents": 72,
+          "unlabeledStarts": 8
+        },
+        "withoutML": {
+          "beforeActionMisses": 0,
+          "commonFalseStartsPerNormalHour": 23.25581395348837,
+          "commonNormalFalseStarts": 30,
+          "events": 72,
+          "falseStarts": 30,
+          "falseStartsPerNormalHour": 23.25581395348837,
+          "inoperableEvents": 0,
+          "labeledFrames": 8496,
+          "lateEvents": 0,
+          "medianTimelyObservedLeadSeconds": 5.5,
+          "medianTimelyReceivedLeadSeconds": 5.4575,
+          "missedEvents": 0,
+          "normalReadySeconds": 4644.0,
+          "readiness": 0.963276836158192,
+          "readyFrames": 8184,
+          "timelyEvents": 72,
+          "unlabeledStarts": 8
+        }
+      },
+      "staleFrames": 0
+    }
+  },
+  "controlSeeds": [
+    4101,
+    4124
+  ],
+  "controls": {
+    "commonReadyNormalSeconds": 2700.0,
+    "falseStartsByKind": {
+      "bias": {
+        "withML": 0,
+        "withoutML": 0
+      },
+      "clean": {
+        "withML": 0,
+        "withoutML": 0
+      },
+      "missing": {
+        "withML": 0,
+        "withoutML": 0
+      },
+      "pulse2": {
+        "withML": 5,
+        "withoutML": 5
+      },
+      "pulse3": {
+        "withML": 5,
+        "withoutML": 5
+      },
+      "spike": {
+        "withML": 0,
+        "withoutML": 0
+      }
+    },
+    "metrics": {
+      "withML": {
+        "beforeActionMisses": 0,
+        "commonFalseStartsPerNormalHour": 13.333333333333334,
+        "commonNormalFalseStarts": 10,
+        "events": 0,
+        "falseStarts": 10,
+        "falseStartsPerNormalHour": 13.333333333333334,
+        "inoperableEvents": 0,
+        "labeledFrames": 2832,
+        "lateEvents": 0,
+        "medianTimelyObservedLeadSeconds": null,
+        "medianTimelyReceivedLeadSeconds": null,
+        "missedEvents": 0,
+        "normalReadySeconds": 2700.0,
+        "readiness": 0.963276836158192,
+        "readyFrames": 2728,
+        "timelyEvents": 0,
+        "unlabeledStarts": 3
+      },
+      "withoutML": {
+        "beforeActionMisses": 0,
+        "commonFalseStartsPerNormalHour": 13.333333333333334,
+        "commonNormalFalseStarts": 10,
+        "events": 0,
+        "falseStarts": 10,
+        "falseStartsPerNormalHour": 13.333333333333334,
+        "inoperableEvents": 0,
+        "labeledFrames": 2832,
+        "lateEvents": 0,
+        "medianTimelyObservedLeadSeconds": null,
+        "medianTimelyReceivedLeadSeconds": null,
+        "missedEvents": 0,
+        "normalReadySeconds": 2700.0,
+        "readiness": 0.963276836158192,
+        "readyFrames": 2728,
+        "timelyEvents": 0,
+        "unlabeledStarts": 3
+      }
+    }
+  },
+  "eventSeeds": [
+    4201,
+    4272
+  ],
+  "framesSha256": "90d4e1a47d819b19abab2bb35f64791cf04f8502e28568d1e38bc302b8ed4b65",
+  "holdReasons": [
+    "NO_INCREMENTAL_GAIN"
+  ],
+  "mode": "SHADOW",
+  "modelSha256": "1703a1d22e4f78114a8a21ec057f40455251bb56dd7125ba6be04fabb02ccb5b",
+  "promotionEligible": false,
+  "sampleIntervalSeconds": 1,
+  "schema": "flow-ablation-1",
+  "source": "PAIRED_SYNTHETIC_DEVELOPMENT"
+}
