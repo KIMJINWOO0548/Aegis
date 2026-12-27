@@ -8,6 +8,7 @@ from uuid import UUID
 from pydantic import TypeAdapter
 
 from aegis.contracts import ModeId, UtcTimestamp
+from aegis.equipment_advisory import INSPECTIONS
 from aegis.equipment_diagnosis import (
     FEATURE_SCHEMA_VERSION,
     FEATURE_UNITS,
@@ -74,7 +75,6 @@ _REASONS = (
     "INSUFFICIENT_EXCITATION",
     "AMBIGUOUS",
 )
-_INSPECTIONS = ("INSPECT_VALVE", "INSPECT_SUPPLY", "VERIFY_SENSOR", "CHECK_LOAD")
 
 
 def _identity(value):
@@ -213,25 +213,25 @@ def _valid_advisory(advisory, diagnosis):
         or advisory["evidence"] != []
     ):
         return False
-    state, action = advisory["state"], advisory["action"]
-    if state == "EVALUATION_ONLY":
+    fault = diagnosis["faultClass"]
+    inspection = INSPECTIONS.get(fault)
+    state, reason = advisory["state"], advisory["reason"]
+    if inspection is not None:
+        kind, procedure = inspection
         return (
-            advisory["reason"] == "REVIEW_ONLY"
+            state == "EVALUATION_ONLY"
+            and reason == "REVIEW_ONLY"
             and _identity(advisory["proposalId"])
-            and isinstance(action, dict)
-            and action.keys() == {"kind", "procedureId"}
-            and action["kind"] in _INSPECTIONS
-            and _identity(action["procedureId"])
+            and advisory["action"] == {"kind": kind, "procedureId": procedure}
         )
+    if advisory["proposalId"] is not None or advisory["action"] is not None:
+        return False
+    if fault in ("NORMAL_STEADY", "NORMAL_SETPOINT_TRANSIENT"):
+        return state == "NO_ACTION" and reason == "NORMAL_OPERATION"
     return (
-        advisory["proposalId"] is None
-        and action is None
-        and (
-            state == "NO_ACTION"
-            and advisory["reason"] == "NORMAL_OPERATION"
-            or state == "BLOCKED"
-            and advisory["reason"] == "INSUFFICIENT_EVIDENCE"
-        )
+        fault == "UNRESOLVED"
+        and state == "BLOCKED"
+        and reason == "INSUFFICIENT_EVIDENCE"
     )
 
 

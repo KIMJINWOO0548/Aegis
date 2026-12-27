@@ -32,11 +32,14 @@ def configured():
 
 
 def collector(options=None, *, evaluate=False):
-    now = [datetime.now(UTC) - timedelta(seconds=2)]
+    start = datetime.now(UTC) - timedelta(seconds=2)
+    now = [start]
     collector = Collector(
         SOURCES,
         {"AEGIS_EMULATOR_TOKEN": TOKEN, **(options or {})},
         utc_now=lambda: now[0],
+        # HTTP client startup must not age a sample on the simulated timeline.
+        monotonic=lambda: (now[0] - start).total_seconds(),
         evaluate=evaluate,
     )
     return collector, now
@@ -115,6 +118,15 @@ def test_shadow_opt_in_does_not_enable_or_change_existing_alerts(tmp_path):
     )
     assert response.status_code == 200
     assert response.json()["flowForecast"] == result
+    shadow_now[0] += timedelta(seconds=4)
+    expired = client.get(
+        f"/v1/devices/{DEVICE}/diagnostics", headers={"X-Aegis-Token": TOKEN}
+    )
+    assert expired.status_code == 200
+    forecast_after_expiry = expired.json()["flowForecast"]
+    assert forecast_after_expiry["reason"] == "INACTIVE"
+    assert forecast_after_expiry["riskScore"] is None
+    assert forecast_after_expiry["evidence"] == []
 
 
 def test_unapproved_artifact_and_scoring_failure_are_local_to_shadow(monkeypatch):

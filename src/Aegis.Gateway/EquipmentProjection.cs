@@ -113,17 +113,24 @@ public sealed partial class DashboardCache
             || advisory["expectedEffect"] is not null || advisory["evidence"] is not JsonArray { Count: 0 })
             return null;
 
+        var fault = JsonText(diagnosis["faultClass"]);
         var state = JsonText(advisory["state"]);
         var reason = JsonText(advisory["reason"]);
         if (state == "EVALUATION_ONLY")
         {
             if (reason != "REVIEW_ONLY" || !EquipmentIdentifier(advisory["proposalId"])
-                || advisory["action"] is not JsonObject { Count: 2 } action || !EquipmentIdentifier(action["procedureId"])
-                || JsonText(action["kind"]) is not ("INSPECT_VALVE" or "INSPECT_SUPPLY" or "VERIFY_SENSOR" or "CHECK_LOAD"))
+                || advisory["action"] is not JsonObject { Count: 2 } action
+                || (fault, JsonText(action["kind"]), JsonText(action["procedureId"])) is not (
+                    ("VALVE_TRACKING_FAULT", "INSPECT_VALVE", "review-valve-travel")
+                    or ("SUPPLY_PRESSURE_FAULT", "INSPECT_SUPPLY", "review-supply-pressure")
+                    or ("SENSOR_FAULT", "VERIFY_SENSOR", "verify-instrument-reading")
+                    or ("DOWNSTREAM_LOAD_CHANGE", "CHECK_LOAD", "review-downstream-load")))
                 return null;
         }
         else if (advisory["proposalId"] is not null || advisory["action"] is not null
-            || (state, reason) is not (("NO_ACTION", "NORMAL_OPERATION") or ("BLOCKED", "INSUFFICIENT_EVIDENCE")))
+            || (fault, state, reason) is not (
+                ("NORMAL_STEADY" or "NORMAL_SETPOINT_TRANSIENT", "NO_ACTION", "NORMAL_OPERATION")
+                or ("UNRESOLVED", "BLOCKED", "INSUFFICIENT_EVIDENCE")))
             return null;
 
         return advisory.DeepClone().AsObject();

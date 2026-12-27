@@ -125,6 +125,12 @@ static class RawAndCacheChecks
         finally { Directory.Delete(directory, true); }
     }
 
+    private static JsonObject ReadyForecast(string stamp) =>
+        new() { ["schemaVersion"] = "flow-forecast-1", ["modelVersion"] = "flow-risk-logistic-v1",
+            ["mode"] = "SHADOW", ["state"] = "READY", ["observedAtUtc"] = stamp, ["riskScore"] = 0d, ["threshold"] = .55d,
+            ["evidence"] = new JsonArray(new JsonObject { ["featureId"] = "pressureDeltaKpa", ["value"] = -.5d,
+                ["unit"] = "kPa", ["contribution"] = -.75d }), ["reason"] = null };
+
     private static async Task CheckFlowForecast(Action<bool, string> check, GatewaySettings settings, IHubContext<DashboardHub> hub)
     {
         var observedAt = DateTimeOffset.UtcNow;
@@ -150,10 +156,7 @@ static class RawAndCacheChecks
             && forecast["evidence"] is JsonArray { Count: 0 }, name);
 
         check(await Refresh() is null, "legacy diagnostics omit optional shadow forecast");
-        var live = new JsonObject { ["schemaVersion"] = "flow-forecast-1", ["modelVersion"] = "flow-risk-logistic-v1",
-            ["mode"] = "SHADOW", ["state"] = "READY", ["observedAtUtc"] = stamp, ["riskScore"] = 0d, ["threshold"] = .55d,
-            ["evidence"] = new JsonArray(new JsonObject { ["featureId"] = "pressureDeltaKpa", ["value"] = -.5d,
-                ["unit"] = "kPa", ["contribution"] = -.75d }), ["reason"] = null };
+        var live = ReadyForecast(stamp);
         source.FlowForecast = live;
         check(JsonNode.DeepEquals(await Refresh(), live), "fresh coherent shadow forecast retains zero risk and signed evidence");
         check(JsonSerializer.Serialize(cache.Latest.Inference).Contains("NOT_REGISTERED"), "shadow forecast does not activate generic inference");
@@ -271,6 +274,56 @@ static class RawAndCacheChecks
         var offline = await Refresh();
         check(cache.Latest.UpstreamState == "UNAVAILABLE" && offline?["equipmentDiagnosis"] is null && offline?["controlAdvisory"] is null
             && cache.Latest.Devices[0].Observations.Count == observations.Count, "upstream failure clears v3 and preserves observation history");
+
+        source.UpstreamOffline = false;
+        var flow = observations.Single(row => row?["signalKey"]?.GetValue<string>() == "actualFlowLpm")!.AsObject();
+        flow["quality"] = "GOOD";
+        flow["value"] = 1d;
+        source.FlowForecast = ReadyForecast(stamp);
+        diagnosis["reason"] = null;
+        diagnosis["evidence"] = new JsonArray(new JsonObject { ["featureId"] = "flowDeltaLpm", ["value"] = 1, ["unit"] = "L/min" });
+
+        async Task CheckPolicy(string fault, string state, string reason, bool accepted,
+            string? kind = null, string? procedure = null, string mode = "SHADOW")
+        {
+            diagnosis["faultClass"] = fault;
+            advisory["mode"] = mode;
+            advisory["state"] = state;
+            advisory["reason"] = reason;
+            advisory["proposalId"] = kind is null ? null : "p-599";
+            advisory["action"] = kind is null ? null : new JsonObject { ["kind"] = kind, ["procedureId"] = procedure };
+            var result = await Refresh();
+            check(cache.Latest.UpstreamState == "CONNECTED" && JsonNode.DeepEquals(result?["equipmentDiagnosis"], diagnosis)
+                && JsonNode.DeepEquals(result?["flowForecast"], source.FlowForecast)
+                && JsonNode.DeepEquals(result?["controlAdvisory"], accepted ? advisory : null),
+                $"advisory projection for {fault} / {state} / {reason} / {kind} / {procedure} / {mode}, expected accepted={accepted}");
+        }
+
+        const string review = "EVALUATION_ONLY", reviewReason = "REVIEW_ONLY";
+        await CheckPolicy("VALVE_TRACKING_FAULT", review, reviewReason, true, "INSPECT_VALVE", "review-valve-travel");
+        await CheckPolicy("SUPPLY_PRESSURE_FAULT", review, reviewReason, true, "INSPECT_SUPPLY", "review-supply-pressure");
+        await CheckPolicy("SENSOR_FAULT", review, reviewReason, true, "VERIFY_SENSOR", "verify-instrument-reading");
+        await CheckPolicy("DOWNSTREAM_LOAD_CHANGE", review, reviewReason, true, "CHECK_LOAD", "review-downstream-load");
+        await CheckPolicy("NORMAL_STEADY", "NO_ACTION", "NORMAL_OPERATION", true);
+        await CheckPolicy("NORMAL_SETPOINT_TRANSIENT", "NO_ACTION", "NORMAL_OPERATION", true);
+        await CheckPolicy("UNRESOLVED", "BLOCKED", "INSUFFICIENT_EVIDENCE", true);
+        await CheckPolicy("SENSOR_FAULT", review, reviewReason, false, "INSPECT_VALVE", "review-valve-travel");
+        await CheckPolicy("SENSOR_FAULT", review, reviewReason, false, "VERIFY_SENSOR", "review-valve-travel");
+        await CheckPolicy("SENSOR_FAULT", review, reviewReason, false, "INSPECT_VALVE", "verify-instrument-reading");
+        await CheckPolicy("SENSOR_FAULT", review, reviewReason, false, "VERIFY_SENSOR", "verify-instrument-reading", "ADVISORY");
+        await CheckPolicy("NORMAL_STEADY", "BLOCKED", "INSUFFICIENT_EVIDENCE", false);
+        await CheckPolicy("UNRESOLVED", "NO_ACTION", "NORMAL_OPERATION", false);
+        await CheckPolicy("SENSOR_FAULT", "NO_ACTION", "NORMAL_OPERATION", false);
+        await CheckPolicy("NORMAL_SETPOINT_TRANSIENT", review, reviewReason, false, "VERIFY_SENSOR", "verify-instrument-reading");
+
+        diagnosis["state"] = "WARMING";
+        diagnosis["faultClass"] = null;
+        diagnosis["reason"] = "WARMUP";
+        diagnosis["evidence"] = new JsonArray();
+        diagnosis["validUntilUtc"] = null;
+        var warming = await Refresh();
+        check(JsonNode.DeepEquals(warming?["equipmentDiagnosis"], diagnosis) && warming?["controlAdvisory"] is null,
+            "warming diagnosis has no advisory");
     }
 
     private static void Insert(SqliteConnection database, SqliteTransaction? transaction, string run, int sequence, DateTimeOffset at, double actual, bool expanded)

@@ -58,7 +58,14 @@ export const equipmentFeatures = {
   valveTrackingErrorPct:{label:'밸브 추종 편차',unit:'%'},setpointDeltaLpm:{label:'설정 유량 변화',unit:'L/min'},
   badMeasurementCount:{label:'품질 이상 신호 수',unit:'count'},
 } as const;
-export const shadowInspectionKinds = ['INSPECT_VALVE','INSPECT_SUPPLY','VERIFY_SENSOR','CHECK_LOAD'] as const;
+const shadowInspections = {
+  VALVE_TRACKING_FAULT:{kind:'INSPECT_VALVE',procedureId:'review-valve-travel'},
+  SUPPLY_PRESSURE_FAULT:{kind:'INSPECT_SUPPLY',procedureId:'review-supply-pressure'},
+  SENSOR_FAULT:{kind:'VERIFY_SENSOR',procedureId:'verify-instrument-reading'},
+  DOWNSTREAM_LOAD_CHANGE:{kind:'CHECK_LOAD',procedureId:'review-downstream-load'},
+} as const;
+type ShadowInspection = typeof shadowInspections[keyof typeof shadowInspections];
+export const shadowInspectionKinds = Object.values(shadowInspections).map(({kind})=>kind);
 const equipmentReasons = ['WARMUP','DISCONTINUITY','INACTIVE','INVALID_FRAME','MISSING_INPUT','SIGNAL_QUALITY',
   'UNAPPROVED_SETPOINT','INSUFFICIENT_EXCITATION','AMBIGUOUS'] as const;
 type EquipmentFrameRef = {deviceId:string;runId:string;sequence:string;deviceStateVersion:number;modeId:string;observedAtUtc:string};
@@ -70,8 +77,9 @@ export type EquipmentDiagnosis = {schemaVersion:'equipment-diagnosis-1';diagnosi
 );
 export type ControlAdvisory = {schemaVersion:'control-advisory-1';mode:'SHADOW';policyVersion:'equipment-guardrails-v1';
   diagnosisRef:string;frameRef:EquipmentFrameRef;expectedEffect:null;evidence:[];validUntilUtc:string} & (
-  | {state:'EVALUATION_ONLY';proposalId:string;action:{kind:typeof shadowInspectionKinds[number];procedureId:string};reason:'REVIEW_ONLY'}
-  | {state:'NO_ACTION'|'BLOCKED';proposalId:null;action:null;reason:'NORMAL_OPERATION'|'INSUFFICIENT_EVIDENCE'}
+  | {state:'EVALUATION_ONLY';proposalId:string;action:ShadowInspection;reason:'REVIEW_ONLY'}
+  | {state:'NO_ACTION';proposalId:null;action:null;reason:'NORMAL_OPERATION'}
+  | {state:'BLOCKED';proposalId:null;action:null;reason:'INSUFFICIENT_EVIDENCE'}
 );
 export interface Device {deviceId:string;equipmentId:string|null;moduleId:string|null;connection:{state:string;lastReceivedAtUtc?:string;acceptedBatches?:number;rejectedBatches?:number;droppedBatches?:number;droppedPackets?:number;reasonCode?:string;pollLatencyMs?:number}|null;ingestion:{archiveEnabled:boolean;lastCommittedSequence:number|null;lastObservedAtUtc:string|null;pendingBatches:number|null;observedLagMs:number|null;acceptedSignalValues?:number;collectionStatus?:CollectionStatus}|null;observations:Observation[];diagnostics:{evaluation:string;enabled:boolean;issues:{signalKey:string;reasonCode:string;message:string}[];earlyWarning?:FlowEarlyWarning;flowForecast?:FlowForecast;equipmentDiagnosis?:EquipmentDiagnosis;controlAdvisory?:ControlAdvisory}|null;warnings:{id:string;state:string;createdAtUtc:string}[];review:Review|null;engineState:string;nativeSequence:number|null;nativeFlow?:NativeFlowEvidence|null}
 export interface InferenceStatus {
@@ -151,11 +159,15 @@ function validControlAdvisory(value:unknown,diagnosis:EquipmentDiagnosis|undefin
   if(frame.deviceId!==diagnosis.frameRef.deviceId||frame.runId!==diagnosis.frameRef.runId||frame.sequence!==diagnosis.frameRef.sequence
     ||frame.deviceStateVersion!==diagnosis.frameRef.deviceStateVersion||frame.modeId!==diagnosis.frameRef.modeId
     ||frame.observedAtUtc!==diagnosis.frameRef.observedAtUtc)return false;
-  if(value.state==='EVALUATION_ONLY')return frame.modeId==='PRODUCTION'&&value.reason==='REVIEW_ONLY'&&identity(value.proposalId)
-    &&record(value.action)&&Object.keys(value.action).length===2&&identity(value.action.procedureId)
-    &&shadowInspectionKinds.includes(value.action.kind as typeof shadowInspectionKinds[number]);
-  return value.proposalId===null&&value.action===null&&(value.state==='NO_ACTION'&&value.reason==='NORMAL_OPERATION'
-    ||value.state==='BLOCKED'&&value.reason==='INSUFFICIENT_EVIDENCE');
+  const fault=diagnosis.faultClass;
+  if(fault==='NORMAL_STEADY'||fault==='NORMAL_SETPOINT_TRANSIENT')return value.state==='NO_ACTION'
+    &&value.reason==='NORMAL_OPERATION'&&value.proposalId===null&&value.action===null;
+  if(fault==='UNRESOLVED')return value.state==='BLOCKED'
+    &&value.reason==='INSUFFICIENT_EVIDENCE'&&value.proposalId===null&&value.action===null;
+  const expected=shadowInspections[fault];
+  return value.state==='EVALUATION_ONLY'&&frame.modeId==='PRODUCTION'&&value.reason==='REVIEW_ONLY'&&identity(value.proposalId)
+    &&record(value.action)&&Object.keys(value.action).length===2
+    &&value.action.kind===expected.kind&&value.action.procedureId===expected.procedureId;
 }
 
 function validFlowEarlyWarning(value:unknown):value is FlowEarlyWarning {
@@ -286,6 +298,13 @@ export function parseSnapshot(value:unknown):Snapshot {
 }
 export const signalLabels:Record<string,string>={setpointFlowLpm:'설정 유량',actualFlowLpm:'실측 유량',supplyPressureKpa:'공급 압력',valveCommandPct:'밸브 명령',valveFeedbackPct:'밸브 피드백',motorCurrentAmp:'모터 전류',temperatureC:'온도',cycleCount:'사이클 수'};
 export const fresh=(stamp:string,now:number)=>now-Date.parse(stamp)<3000&&now-Date.parse(stamp)>=-1000;
+// Compare wire timestamps beyond Date.parse's millisecond precision on interval edges.
+export function compareObservationTime(ms:number, stamp:string|undefined, boundary:string, edge=Date.parse(boundary)) {
+  if (ms !== edge || !stamp || stamp === boundary) return ms - edge;
+  const tail = (value:string) => (/\.(\d+)/.exec(value)?.[1] ?? '').slice(3).replace(/0+$/, '');
+  const a = tail(stamp), b = tail(boundary);
+  return a === b ? 0 : a < b ? -1 : 1;
+}
 export function currentEquipmentDiagnosis(snapshot:Snapshot|null,device:Device|undefined,now:number,transport:boolean,paused:boolean) {
   const diagnosis=device?.diagnostics?.equipmentDiagnosis;
   return diagnosis&&!paused&&isCurrent(snapshot,device,now,transport)&&fresh(diagnosis.frameRef.observedAtUtc,now)
@@ -338,6 +357,7 @@ export function tagState(snapshot:Snapshot|null,device:Device|undefined,observat
 }
 export interface Point {
   t:number;v:number|null;id:string;
+  observedAtUtc?:string; thresholds?:Observation['thresholds']; unit?:string;
   quality?:Observation['quality']; receivedValue?:number|null; receivedAtUtc?:string;
   marker?:'gap'|'transport'; detectedAt?:number;
 }
@@ -371,7 +391,9 @@ export function appendHistory(history:History,snapshot:Snapshot):History {
       const lastObservation=interruption?points.at(-2):previous;
       if(points.some(point=>!point.marker&&point.id===o.observationId)||(lastObservation&&t<=lastObservation.t))continue;
       const fixture=snapshot.upstreamState==='CONNECTED'&&snapshot.sourceMode==='FIXTURES'&&o.quality==='GOOD'&&fresh(o.observedAtUtc,at);
-      const point:Point={t,v:fixture||observationCurrent(snapshot,d,o,at)?o.value:null,id:o.observationId,quality:o.quality,receivedValue:o.value,receivedAtUtc:o.receivedAtUtc};
+      const point:Point={t,v:fixture||observationCurrent(snapshot,d,o,at)?o.value:null,id:o.observationId,
+        observedAtUtc:o.observedAtUtc,unit:o.unit,thresholds:o.thresholds,
+        quality:o.quality,receivedValue:o.value,receivedAtUtc:o.receivedAtUtc};
       const gap:Point[]=[];
       let retained=points;
       if(interruption&&interruption.t>=t){
