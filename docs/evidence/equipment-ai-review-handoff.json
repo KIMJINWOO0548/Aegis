@@ -1,0 +1,99 @@
+{
+  "schema": "review-handoff-audit-1",
+  "mode": "SHADOW",
+  "source": "SYNTHETIC",
+  "promotionEligible": false,
+  "records": 51,
+  "normal": 9,
+  "unresolved": 10,
+  "drafts": 32,
+  "combinations": 236,
+  "itemOccurrences": 380,
+  "reviewedItems": 41,
+  "comparison": {
+    "everyItem": {
+      "included": 380,
+      "extra": 285,
+      "missed": 0,
+      "contradicted": 95,
+      "insufficient": 95,
+      "pending": 95
+    },
+    "anySupported": {
+      "included": 149,
+      "extra": 54,
+      "missed": 0,
+      "contradicted": 18,
+      "insufficient": 18,
+      "pending": 18
+    },
+    "allSupported": {
+      "included": 41,
+      "extra": 0,
+      "missed": 54,
+      "contradicted": 0,
+      "insufficient": 0,
+      "pending": 0
+    },
+    "perItem": {
+      "included": 95,
+      "extra": 0,
+      "missed": 0,
+      "contradicted": 0,
+      "insufficient": 0,
+      "pending": 0
+    }
+  },
+  "sourceCases": 192,
+  "warnings": {
+    "주계": {
+      "affectedDrafts": 17,
+      "unrelatedDrafts": 15,
+      "ignoredWarningExtra": 17,
+      "wholeDraftMissed": 3,
+      "bySourceExtra": 0,
+      "bySourceMissed": 0
+    },
+    "기준 유량": {
+      "affectedDrafts": 32,
+      "unrelatedDrafts": 0,
+      "ignoredWarningExtra": 35,
+      "wholeDraftMissed": 6,
+      "bySourceExtra": 0,
+      "bySourceMissed": 0
+    },
+    "공급압": {
+      "affectedDrafts": 9,
+      "unrelatedDrafts": 23,
+      "ignoredWarningExtra": 9,
+      "wholeDraftMissed": 3,
+      "bySourceExtra": 0,
+      "bySourceMissed": 0
+    },
+    "하류 압력": {
+      "affectedDrafts": 9,
+      "unrelatedDrafts": 23,
+      "ignoredWarningExtra": 9,
+      "wholeDraftMissed": 6,
+      "bySourceExtra": 0,
+      "bySourceMissed": 0
+    },
+    "밸브 명령": {
+      "affectedDrafts": 6,
+      "unrelatedDrafts": 26,
+      "ignoredWarningExtra": 6,
+      "wholeDraftMissed": 6,
+      "bySourceExtra": 0,
+      "bySourceMissed": 0
+    },
+    "위치 피드백": {
+      "affectedDrafts": 6,
+      "unrelatedDrafts": 26,
+      "ignoredWarningExtra": 6,
+      "wholeDraftMissed": 6,
+      "bySourceExtra": 0,
+      "bySourceMissed": 0
+    }
+  },
+  "transcriptSha256": "5178845df58b308260e4bfd60e4de221cb26c252ec4299d71d5618607d317d72"
+}

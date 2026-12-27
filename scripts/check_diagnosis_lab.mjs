@@ -14,6 +14,7 @@ import { spawn } from "node:child_process";
 import { createRequire } from "node:module";
 import { once } from "node:events";
 import assert from "node:assert/strict";
+import { checkWorkbench, workbenchSnapshot } from "./check_workbench.mjs";
 
 const { values: opts } = parseArgs({
   options: {
@@ -22,14 +23,17 @@ const { values: opts } = parseArgs({
     output: { type: "string" },
     dist: { type: "string" },
     lighthouse: { type: "boolean" },
+    workbench: { type: "boolean" },
+    "capture-only": { type: "boolean" },
     "trace-frames": { type: "boolean" },
+    "review-handoff": { type: "boolean" },
     "clock-python": { type: "string" },
     help: { type: "boolean", short: "h" },
   },
 });
 if (opts.help || !opts.chrome || !opts["lighthouse-dir"] || !opts.output) {
   console.log(
-    "node scripts/check_diagnosis_lab.mjs --lighthouse-dir <installed lighthouse folder> --chrome <executable> --output <parent folder> [--dist <built UI folder>] [--lighthouse | --trace-frames [--clock-python <python executable>]]",
+    "node scripts/check_diagnosis_lab.mjs --lighthouse-dir <installed lighthouse folder> --chrome <executable> --output <parent folder> [--dist <built UI folder>] [--workbench [--capture-only]] [--lighthouse | --review-handoff | --trace-frames [--clock-python <python executable>]]",
   );
   console.log(
     "Alternatively set LIGHTHOUSE_DIR and CHROME_PATH. Each invocation creates a new check-* output folder.",
@@ -37,7 +41,11 @@ if (opts.help || !opts.chrome || !opts["lighthouse-dir"] || !opts.output) {
   process.exit(opts.help ? 0 : 2);
 }
 assert.ok(!(opts.lighthouse && opts["trace-frames"]), "Choose one measurement mode");
+assert.ok(!opts.workbench || !opts["trace-frames"], "Choose one fixture");
+assert.ok(!opts["capture-only"] || (opts.workbench && opts.dist && !opts.lighthouse), "Capture a baseline with --workbench --dist");
 assert.ok(!opts["clock-python"] || opts["trace-frames"], "Clock requires --trace-frames");
+assert.ok(!opts["review-handoff"] || !(opts.workbench || opts.lighthouse || opts["trace-frames"]), "Review requires interactive Lab");
+const handoffs = [];
 const root = fileURLToPath(new URL("../", import.meta.url));
 const dist = fs.realpathSync(opts.dist ?? path.join(root, "ui/dist"));
 const chrome = fs.realpathSync(opts.chrome);
@@ -232,7 +240,7 @@ const server = createServer((req, res) => {
     });
   if (req.method !== "GET") return send("text/plain", "Read-only", 405);
   if (p === "/api/session") return send("text/plain", "", 204);
-  if (p === "/api/dashboard") return json(dashboard());
+  if (p === "/api/dashboard") return json(opts.workbench ? workbenchSnapshot(dashboard(), 0) : dashboard());
   if (p === "/")
     return send(
       "text/html; charset=utf-8",
@@ -315,6 +323,18 @@ async function smoke(browser, mobile) {
     if (state.startsWith("trace-")) {
       const visible = state === "trace-live" || state === "trace-following";
       assert.equal(await page.$$eval("[data-raw-signal]", rows => rows.length), visible ? 5 : 0);
+    } else if (state.startsWith("detection-")) {
+      const selected = state.slice("detection-".length);
+      const study = readJSON(path.join(root, "docs/evidence/equipment-ai-flow-ablation.json"));
+      const condition = study.conditions[selected];
+      assert.equal(await page.$eval(".fd-panel[data-condition]", el => el.dataset.condition), selected);
+      const pair = await page.$$eval(".fd-panel[data-condition] > table tbody tr:first-child td", cells => cells.map(td => td.textContent));
+      assert.deepEqual(pair, ["withoutML", "withML"].map(name => {
+        const metrics = condition.metrics[name];
+        return `${metrics.timelyEvents}/${metrics.events}`;
+      }));
+      assert.ok((await page.$eval(".fd-legend", el => el.textContent)).includes(`${condition.comparison.earlier}건 빨라짐`));
+      assert.equal(await page.$$eval(".fd-panel details tbody tr", rows => rows.length), condition.changed.length);
     } else if (state.startsWith("checks-")) {
       const key = await page.$eval(".fck-lab", (el) => el.dataset.key);
       assert.equal(await page.$$eval(".fck-candidates li", rows => rows.length), checkReport.nodes[key].candidates.length);
@@ -518,6 +538,7 @@ async function smoke(browser, mobile) {
     await expectKey("1---");
     await click(page, "기록 확인");
     await expectKey("11--");
+    assert.equal(await page.$(".fck-review"), null);
     assert.ok(await page.$('.fck-profiles[data-status="PENDING"][data-known="2"]'));
     assert.deepEqual(await page.$$eval(".fck-temporal", rows => rows.map(row => row.dataset.signature)),
       ["OFFSET_LOW", "DROP"]);
@@ -526,6 +547,37 @@ async function smoke(browser, mobile) {
     await expectKey("1100");
     assert.ok(await page.$('.fck-profiles[data-status="MATCH"][data-known="4"]'));
     await capture("checks-audited");
+    await page.click(".fck-review summary");
+    const reviewValues = () => page.$$eval(".fck-review select", fields => fields.map(field => field.value));
+    assert.deepEqual(await reviewValues(), ["PENDING", "PENDING"]);
+    await page.select('[data-review="meter"] select', "CONTRADICTED");
+    await page.select('[data-review="supply"] select', "SUPPORTED");
+    assert.deepEqual(await reviewValues(), ["CONTRADICTED", "SUPPORTED"]);
+    await page.$eval(".fck-review", el => el.scrollIntoView({block: "start"}));
+    await capture("checks-review");
+    const downloads = path.join(out, profile);
+    fs.mkdirSync(downloads, { recursive: true });
+    const cdp = await page.createCDPSession();
+    await cdp.send("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: downloads });
+    await page.click(".fck-review button");
+    const file = path.join(downloads, "aegis-review-pressure-and-sensor-1701.json");
+    for (let i = 0; i < 50 && !fs.existsSync(file); i++) await new Promise(resolve => setTimeout(resolve, 100));
+    const draft = readJSON(file);
+    assert.equal(draft.mode, "SHADOW");
+    assert.equal(draft.source, "SYNTHETIC");
+    assert.equal(draft.case, "pressure-and-sensor");
+    assert.equal(draft.seed, 1701);
+    assert.match(draft.windowSha256, /^[0-9a-f]{64}$/);
+    assert.deepEqual(draft.items.map(item => [item.id, item.review]), [["meter", "CONTRADICTED"], ["supply", "SUPPORTED"]]);
+    assert.equal(draft.intervention, "UNVERIFIED");
+    assert.equal(draft.recovery, "UNVERIFIED");
+    await cdp.detach();
+    await click(page, "이전 단계");
+    await expectKey("11--");
+    assert.equal(await page.$(".fck-review"), null);
+    await click(page, "나머지 근거 대조");
+    await expectKey("1100");
+    assert.deepEqual(await reviewValues(), ["PENDING", "PENDING"]);
     await click(page, "처음부터");
     await expectKey("----");
     assert.equal(await page.$(".fck-profiles"), null);
@@ -537,8 +589,32 @@ async function smoke(browser, mobile) {
     await expectKey("----");
     await page.select(selector, "sensor-missing");
     await expectKey("????");
+    assert.equal(await page.$(".fck-review"), null);
     assert.equal(await page.$(".fck-options button"), null);
     await capture("checks-unavailable", false);
+    if (opts["review-handoff"]) {
+      const { checkReviewHandoff } = await import("./check_review_handoff.mjs");
+      const temporal = readJSON(path.join(root, "docs/evidence/equipment-ai-v4-flow-profiles.json"));
+      handoffs.push(await checkReviewHandoff(page, checkReport, temporal, fs.readFileSync(file, "utf8")));
+    }
+    assert.equal(await page.evaluate(() =>
+      performance.getEntriesByType("resource").some(entry => entry.name.includes("FlowDetection-"))), false);
+    await click(page, "감지 비교");
+    await page.waitForSelector(".fd-study select", { visible: true });
+    const controls = () => page.$eval(".fd-panel[aria-label='정상 대조군']", el => el.textContent);
+    const fixed = await controls();
+    await capture("detection-original");
+    for (const condition of ["missing", "delayed", "expired", "original"]) {
+      await page.select(".fd-study select", condition);
+      await page.waitForSelector(`.fd-panel[data-condition="${condition}"]`);
+      assert.equal(await controls(), fixed);
+      if (condition === "expired") {
+        await page.focus(".fd-panel summary");
+        await page.keyboard.press("Enter");
+        await page.waitForSelector(".fd-panel details[open] tbody tr", { visible: true });
+      }
+      await capture(`detection-${condition}`, condition === "expired");
+    }
     await checkTrace(page, mobile, capture);
     if (handshakes <= initial) errors.push(`no synthetic SignalR handshake for ${profile}`);
   } catch (e) {
@@ -556,7 +632,7 @@ async function smoke(browser, mobile) {
 async function audit() {
   const file = path.join(out, "lighthouse.json");
   const params = [
-    `${origin}/?lab=1`,
+    opts.workbench ? origin : `${origin}/?lab=1`,
     "--preset=desktop",
     "--only-categories=performance,accessibility",
     "--output=json",
@@ -575,7 +651,7 @@ async function audit() {
   assert.equal(code, 0, "Lighthouse failed");
   const report = readJSON(file);
   assert.ok(!report.runtimeError, report.runtimeError?.message);
-  assert.ok(labReady && handshakes, "Lighthouse did not reach the lab or establish SignalR");
+  assert.ok((opts.workbench || labReady) && handshakes, "Lighthouse did not reach the dashboard or establish SignalR");
   console.log({
     performance: report.categories.performance.score,
     accessibility: report.categories.accessibility.score,
@@ -607,6 +683,10 @@ try {
         traceReport = await runTraceFrames({ browser, origin, wss, traceSnapshot, click, errors, python: opts["clock-python"] });
         if (handshakes !== 1 || !traceReport.pause || traceReport.runs.length !== traceReport.conditions.length)
           errors.push("Incomplete trace frame check");
+      } else if (opts.workbench) {
+        for (const mobile of [false, true]) {
+          cuts.push(await checkWorkbench({browser, origin, mobile, dashboard, wss, click, settle, out, captureOnly: opts["capture-only"]}));
+        }
       } else {
         await smoke(browser, false);
         await smoke(browser, true);
@@ -615,7 +695,12 @@ try {
       await browser.close();
     }
 
-    if (!opts["trace-frames"]) assert.equal(cuts.length, 54, "Some interactive checks did not run");
+    if (!opts["trace-frames"]) assert.equal(cuts.length, opts.workbench ? 2 : 66, "Some interactive checks did not run");
+    if (opts["review-handoff"] && !errors.length) {
+      assert.equal(handoffs.length, 2);
+      assert.deepEqual(handoffs[0], handoffs[1], "Desktop and mobile exports differ");
+      fs.writeFileSync(path.join(out, "review-handoff.json"), JSON.stringify(handoffs[0], null, 2) + "\n", {flag:"wx"});
+    }
   }
 } catch (error) {
   errors.push(opts["trace-frames"] ? "TRACE_HARNESS_ERROR" : String(error.stack ?? error));

@@ -1,0 +1,231 @@
+{
+  "schemaVersion": "trace-delivery-review-1",
+  "measuredDateKst": "2026-12-27",
+  "scope": "Synthetic diagnostic pulse timing. No browser, gateway, worker, hardware or archive.",
+  "platform": {
+    "os": "Windows",
+    "node": "26.13.1",
+    "python": "3.12.10"
+  },
+  "sourceSha256": {
+    "clock": "3306f86ae7d284b853272dd709e41edb2f3a1377e749ff202d6c3742abab7b6c",
+    "receiver": "a6db7499aae412ec4f57a84b5d0222b4fcdf60424bb1321db8cd3891e65b3fb0",
+    "probe": "7761b22ee4f985effb7cb400b17ad1f57b424530fe5596c65d455daeaa32c494",
+    "analysis": "22badd4ac8c847414dfbc8300901e5266b6902bddbcdecf11f1545af247ab166"
+  },
+  "order": [
+    "initialPipe",
+    "memory",
+    "repeatPipe"
+  ],
+  "hz": 60,
+  "slots": 2700,
+  "warmupMs": 3000,
+  "windowMs": 15000,
+  "initialPipe": [
+    {
+      "accepted": 893,
+      "acceptedHz": 59.53333333333333,
+      "skipped": 7,
+      "generatedTogether": 6,
+      "receivedTogether": 0,
+      "rateLimited": 1,
+      "splitWrites": 0,
+      "p95LatenessMs": 3.4472333337671444,
+      "maxLatenessMs": 37.73786666703563,
+      "writeMaxMs": 1.406499999575317,
+      "receiveGapMaxMs": 52.31960000000072,
+      "dispatchGapP95Ms": 18.531300000000556,
+      "dispatchGapMaxMs": 52.31960000000072,
+      "outside": 3
+    },
+    {
+      "accepted": 575,
+      "acceptedHz": 38.333333333333336,
+      "skipped": 322,
+      "generatedTogether": 287,
+      "receivedTogether": 0,
+      "rateLimited": 35,
+      "splitWrites": 0,
+      "p95LatenessMs": 43.29060000018217,
+      "maxLatenessMs": 101.66476666624294,
+      "writeMaxMs": 8.902200001102756,
+      "receiveGapMaxMs": 108.01989999999932,
+      "dispatchGapP95Ms": 52.9916000000012,
+      "dispatchGapMaxMs": 108.01989999999932,
+      "outside": 215
+    },
+    {
+      "accepted": 899,
+      "acceptedHz": 59.93333333333333,
+      "skipped": 1,
+      "generatedTogether": 0,
+      "receivedTogether": 0,
+      "rateLimited": 1,
+      "splitWrites": 0,
+      "p95LatenessMs": 1.798899999630521,
+      "maxLatenessMs": 15.195233333118722,
+      "writeMaxMs": 2.3063999997248175,
+      "receiveGapMaxMs": 32.16680000000633,
+      "dispatchGapP95Ms": 17.624800000005052,
+      "dispatchGapMaxMs": 32.16680000000633,
+      "outside": 1
+    },
+    {
+      "accepted": 828,
+      "acceptedHz": 55.2,
+      "skipped": 72,
+      "generatedTogether": 55,
+      "receivedTogether": 0,
+      "rateLimited": 17,
+      "splitWrites": 0,
+      "p95LatenessMs": 19.575533332073974,
+      "maxLatenessMs": 86.91323333308355,
+      "writeMaxMs": 11.571799999728682,
+      "receiveGapMaxMs": 103.13500000000931,
+      "dispatchGapP95Ms": 27.252700000011828,
+      "dispatchGapMaxMs": 103.13500000000931,
+      "outside": 47
+    }
+  ],
+  "memory": [
+    {
+      "source": {
+        "scheduled": 900,
+        "generations": 831,
+        "generatedTogether": 69,
+        "p95LatenessMs": 23.63336666664236,
+        "maxLatenessMs": 149.07640000055835
+      }
+    },
+    {
+      "source": {
+        "scheduled": 900,
+        "generations": 573,
+        "generatedTogether": 327,
+        "p95LatenessMs": 43.98063333331538,
+        "maxLatenessMs": 119.24953333303438
+      }
+    },
+    {
+      "source": {
+        "scheduled": 900,
+        "generations": 623,
+        "generatedTogether": 277,
+        "p95LatenessMs": 42.627366666662965,
+        "maxLatenessMs": 143.25663333305147
+      }
+    },
+    {
+      "source": {
+        "scheduled": 900,
+        "generations": 802,
+        "generatedTogether": 98,
+        "p95LatenessMs": 29.691000000821077,
+        "maxLatenessMs": 136.0841333332537
+      }
+    }
+  ],
+  "repeatPipe": [
+    {
+      "source": {
+        "scheduled": 900,
+        "generations": 688,
+        "generatedTogether": 212,
+        "p95LatenessMs": 40.97486666675468,
+        "maxLatenessMs": 119.12299999930838
+      },
+      "delivery": {
+        "accepted": 659,
+        "acceptedHz": 43.93333333333333,
+        "skipped": 241,
+        "generatedTogether": 212,
+        "receivedTogether": 0,
+        "rateLimited": 29,
+        "splitWrites": 0,
+        "p95LatenessMs": 40.97486666675468,
+        "maxLatenessMs": 119.12299999930838,
+        "writeMaxMs": 20.252899999832152,
+        "receiveGapMaxMs": 124.72310000000107,
+        "dispatchGapP95Ms": 46.310199999999895,
+        "dispatchGapMaxMs": 124.72310000000107,
+        "outside": 168
+      }
+    },
+    {
+      "source": {
+        "scheduled": 900,
+        "generations": 836,
+        "generatedTogether": 64,
+        "p95LatenessMs": 19.259966666019864,
+        "maxLatenessMs": 56.87966666616012
+      },
+      "delivery": {
+        "accepted": 807,
+        "acceptedHz": 53.8,
+        "skipped": 93,
+        "generatedTogether": 64,
+        "receivedTogether": 0,
+        "rateLimited": 29,
+        "splitWrites": 0,
+        "p95LatenessMs": 19.259966666019864,
+        "maxLatenessMs": 56.87966666616012,
+        "writeMaxMs": 11.838799999168259,
+        "receiveGapMaxMs": 68.22320000000036,
+        "dispatchGapP95Ms": 30.59820000000036,
+        "dispatchGapMaxMs": 68.22320000000036,
+        "outside": 71
+      }
+    },
+    {
+      "source": {
+        "scheduled": 900,
+        "generations": 715,
+        "generatedTogether": 185,
+        "p95LatenessMs": 38.197866667422204,
+        "maxLatenessMs": 110.4475333345672
+      },
+      "delivery": {
+        "accepted": 675,
+        "acceptedHz": 45,
+        "skipped": 226,
+        "generatedTogether": 186,
+        "receivedTogether": 0,
+        "rateLimited": 40,
+        "splitWrites": 0,
+        "p95LatenessMs": 38.197866667422204,
+        "maxLatenessMs": 110.4475333345672,
+        "writeMaxMs": 8.297300000776886,
+        "receiveGapMaxMs": 120.7387999999919,
+        "dispatchGapP95Ms": 46.28750000000582,
+        "dispatchGapMaxMs": 120.7387999999919,
+        "outside": 149
+      }
+    },
+    {
+      "source": {
+        "scheduled": 900,
+        "generations": 867,
+        "generatedTogether": 33,
+        "p95LatenessMs": 14.305566667341736,
+        "maxLatenessMs": 39.33010000109789
+      },
+      "delivery": {
+        "accepted": 847,
+        "acceptedHz": 56.46666666666667,
+        "skipped": 53,
+        "generatedTogether": 33,
+        "receivedTogether": 0,
+        "rateLimited": 20,
+        "splitWrites": 0,
+        "p95LatenessMs": 14.305566667341736,
+        "maxLatenessMs": 39.33010000109789,
+        "writeMaxMs": 7.663000000320608,
+        "receiveGapMaxMs": 51.30689999999595,
+        "dispatchGapP95Ms": 27.009900000004563,
+        "dispatchGapMaxMs": 51.30689999999595,
+        "outside": 52
+      }
+    }
+  ]
+}
